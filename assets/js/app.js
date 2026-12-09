@@ -251,7 +251,7 @@
       '<span class="pill ready">' + DATA.subjects.length + " matérias/trilhas</span></div>" +
       '<div class="filter-row">' + groups.map(group => '<button class="filter-chip ' + (group === activeFilter ? "active" : "") + '" data-action="filter-area" data-area="' + attr(group) + '">' + group + "</button>").join("") + "</div>" +
       '<div class="subject-grid">' + filtered.map(subjectCard).join("") + "</div>" +
-      '<p class="footer-note">Inglês, Espanhol e Francês aparecem como trilhas alternativas. Estude a opção indicada na sua inscrição.</p>";
+      '<p class="footer-note">Inglês, Espanhol e Francês aparecem como trilhas alternativas. Estude a opção indicada na sua inscrição.</p>';
   }
 
   function renderSubject() {
@@ -453,7 +453,11 @@
       '<label style="display:block;font-size:11px;font-weight:700;margin:14px 0 6px">Seu texto</label><textarea id="essayText" rows="14" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;resize:vertical" placeholder="Escreva sua introdução, desenvolvimento e conclusão..."></textarea>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="button" data-action="save-essay">Salvar rascunho</button><button class="button secondary" data-action="clear-essay">Limpar campos</button></div>' +
       '<div class="source-note" style="margin-top:14px">A plataforma não atribui nota automática à redação. A avaliação exige leitura humana e aplicação criteriosa do barema.</div></section>' +
-      (state.essayDrafts.length ? '<section class="panel lesson-section"><h2>Rascunhos salvos</h2>' + state.essayDrafts.slice().reverse().map((draft, index) => '<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>' + escapeHtml(draft.title) + '</strong><span>' + new Date(draft.updatedAt).toLocaleString("pt-BR") + " · " + draft.text.length + " caracteres</span></div><button class=\"button outline small\" data-action=\"load-essay\" data-index=\"" + (state.essayDrafts.length - 1 - index) + '\">Abrir</button></div>').join("") + "</section>" : "");
+      (state.essayDrafts.length ? '<section class="panel lesson-section"><h2>Rascunhos salvos</h2>' +
+        state.essayDrafts.slice().reverse().map((draft, index) => {
+          const originalIndex = state.essayDrafts.length - 1 - index;
+          return `<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>${escapeHtml(draft.title)}</strong><span>${new Date(draft.updatedAt).toLocaleString("pt-BR")} · ${draft.text.length} caracteres</span></div><button class="button outline small" data-action="load-essay" data-index="${originalIndex}">Abrir</button></div>`;
+        }).join("") + "</section>" : "");
   }
 
   function renderPerformance() {
@@ -461,7 +465,7 @@
     const stats = overallStats();
     const subjectRows = DATA.subjects.map(subject => {
       const s = subjectStats(subject);
-      return '<div class="activity-item"><div style="flex:1"><strong>' + escapeHtml(subject.name) + '</strong><span>' + s.completed + " de " + s.total + " assuntos dominados</span><div class=\"progress-line\" style=\"margin-top:7px\"><span style=\"width:" + s.percent + '%"></span></div></div><strong>' + s.percent + "%</strong></div>";
+      return '<div class="activity-item"><div style="flex:1"><strong>' + escapeHtml(subject.name) + '</strong><span>' + s.completed + " de " + s.total + ' assuntos dominados</span><div class="progress-line" style="margin-top:7px"><span style="width:' + s.percent + '%"></span></div></div><strong>' + s.percent + "%</strong></div>";
     }).join("");
     const attempts = state.attempts.slice(-8).reverse();
     app.innerHTML =

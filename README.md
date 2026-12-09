@@ -24,7 +24,7 @@ python -m http.server 8000
 
 ### Opção 2 — PHP / XAMPP
 
-Copie a pasta para `C:\\xampp\\htdocs\\Studing` e acesse:
+Copie a pasta para `C:\xampp\htdocs\Studing` e acesse:
 
 ```
 http://localhost/Studing/
@@ -48,7 +48,9 @@ Depois abra http://localhost:8000.
 - Avaliação final por assunto nos tópicos que já possuem questões cadastradas.
 - Registro de progresso, notas, favoritos e configurações no navegador (localStorage).
 - Biblioteca de links externos para estudo complementar.
-- Design responsivo para computador e celular.\n- Instalação como PWA e cache dos arquivos principais para acesso offline depois da primeira visita (em servidor local).\n- Teste de integridade do catálogo e das aulas com Node.js.
+- Design responsivo para computador e celular.
+- Instalação como PWA e cache dos arquivos principais para acesso offline depois da primeira visita (em servidor local).
+- Teste de integridade do catálogo e das aulas com Node.js.
 
 ## Armazenamento e privacidade
 
@@ -65,7 +67,17 @@ O catálogo foi estruturado a partir do Anexo II (Conteúdo Programático) e Ane
 
 Os links de vídeos e materiais externos são sugestões de estudo, não endosso institucional. A plataforma é independente e não é mantida pela UNEB.
 
-## Verificação rápida\n\nCom Node.js instalado, execute:\n\n\`\`\`bash\nnode tests/sanity.js\n\`\`\`\n\nO teste verifica identificadores únicos, referências entre aulas e tópicos, exemplos, questões, gabaritos, obras literárias e sintaxe do JavaScript principal.\n\n## Próximas evoluções
+## Verificação rápida
+
+Com Node.js instalado, execute:
+
+\`\`\`bash
+node tests/sanity.js
+\`\`\`
+
+O teste verifica identificadores únicos, referências entre aulas e tópicos, exemplos, questões, gabaritos, obras literárias e sintaxe do JavaScript principal.
+
+## Próximas evoluções
 
 - Ampliar as aulas completas em todos os tópicos.
 - Aumentar o banco de questões autorais e comentadas.

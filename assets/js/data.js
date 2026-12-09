@@ -538,11 +538,11 @@
       summary: ["Descrição = características.", "Narração = acontecimentos.", "Argumentação = opinião defendida por razões.", "Injunção = instruções ou comandos."],
       flashcards: [["Qual pergunta ajuda a reconhecer descrição?", "Como é?"], ["O que caracteriza narração?", "A sequência de acontecimentos."], ["O que é argumentar?", "Defender uma ideia com justificativas."], ["Onde a injunção aparece?", "Em receitas, manuais, regras e instruções."]],
       questions: [
-        { q: "“A rua era estreita, silenciosa e cercada por casas antigas.” Qual tipologia predomina?", a: ["Narração", "Descrição", "Injunção", "Argumentação"], correct: 1, why: "O trecho apresenta características da rua, sem narrar uma sequência de acontecimentos." },
-        { q: "“Desligue o aparelho antes de limpar.” A intenção principal é:", a: ["Contar um fato", "Descrever um objeto", "Dar uma instrução", "Defender uma opinião"], correct: 2, why: "O verbo no imperativo orienta uma ação; trata-se de injunção." },
-        { q: "Qual trecho apresenta argumentação?", a: ["O céu estava escuro.", "Pedro abriu a porta.", "A praça precisa de iluminação porque isso aumenta a segurança.", "Coloque a tampa no recipiente."], correct: 2, why: "Há uma tese — a praça precisa de iluminação — acompanhada de justificativa." },
-        { q: "Uma notícia que relata o que aconteceu em uma cidade apresenta, principalmente, qual tipologia?", a: ["Narração", "Injunção", "Descrição", "Poética"], correct: 0, why: "O relato de acontecimentos organizados no tempo é narrativo, embora possa incluir outras tipologias." },
-        { q: "Por que um texto pode apresentar mais de uma tipologia?", a: ["Porque todo texto é uma lista.", "Porque diferentes partes podem cumprir funções diferentes.", "Porque tipologia depende apenas do tamanho.", "Porque descrição e narração são sinônimos."], correct: 1, why: "Um texto pode combinar relato, descrição, argumentos e instruções. Identifique a função predominante no trecho." }
+        { q: "“A rua era estreita, silenciosa e cercada por casas antigas.” Qual tipologia predomina?", options: ["Narração", "Descrição", "Injunção", "Argumentação"], correct: 1, why: "O trecho apresenta características da rua, sem narrar uma sequência de acontecimentos." },
+        { q: "“Desligue o aparelho antes de limpar.” A intenção principal é:", options: ["Contar um fato", "Descrever um objeto", "Dar uma instrução", "Defender uma opinião"], correct: 2, why: "O verbo no imperativo orienta uma ação; trata-se de injunção." },
+        { q: "Qual trecho apresenta argumentação?", options: ["O céu estava escuro.", "Pedro abriu a porta.", "A praça precisa de iluminação porque isso aumenta a segurança.", "Coloque a tampa no recipiente."], correct: 2, why: "Há uma tese — a praça precisa de iluminação — acompanhada de justificativa." },
+        { q: "Uma notícia que relata o que aconteceu em uma cidade apresenta, principalmente, qual tipologia?", options: ["Narração", "Injunção", "Descrição", "Poética"], correct: 0, why: "O relato de acontecimentos organizados no tempo é narrativo, embora possa incluir outras tipologias." },
+        { q: "Por que um texto pode apresentar mais de uma tipologia?", options: ["Porque todo texto é uma lista.", "Porque diferentes partes podem cumprir funções diferentes.", "Porque tipologia depende apenas do tamanho.", "Porque descrição e narração são sinônimos."], correct: 1, why: "Um texto pode combinar relato, descrição, argumentos e instruções. Identifique a função predominante no trecho." }
       ]
     },
     "hist-antiguidade": {
@@ -567,11 +567,11 @@
       summary: ["Antiguidade Oriental: observe rios, agricultura, poder e religião.", "Grécia: estude pólis, cidadania e diversidade política.", "Roma: estude expansão, instituições, direito e administração.", "Compare sociedades e contextos; não generalize."],
       flashcards: [["O que é uma pólis?", "Uma cidade-Estado grega, com instituições e organização próprias."], ["A cidadania ateniense era universal?", "Não. Era restrita a determinados grupos."], ["Por que rios eram importantes em sociedades antigas?", "Ajudavam na agricultura, no transporte e na organização econômica."], ["O que marcou a expansão romana?", "Conquistas, alianças e administração de vastos territórios."]],
       questions: [
-        { q: "Qual elemento foi importante para a organização de várias sociedades da Antiguidade Oriental?", a: ["A industrialização mecanizada", "A agricultura em áreas fluviais", "A internet", "O trabalho assalariado industrial"], correct: 1, why: "Rios como Nilo, Tigre e Eufrates tiveram importância para agricultura, transporte e organização de comunidades." },
-        { q: "A pólis grega pode ser entendida como:", a: ["Uma cidade-Estado", "Um império industrial", "Uma colônia medieval", "Uma organização feudal"], correct: 0, why: "A pólis era uma comunidade política organizada em torno de uma cidade e seu território." },
-        { q: "A democracia ateniense antiga era:", a: ["Universal e igualitária", "Restrita a determinados cidadãos", "Idêntica à democracia atual", "Baseada no voto de todos os habitantes"], correct: 1, why: "Mulheres, escravizados e estrangeiros não participavam da cidadania política ateniense." },
-        { q: "Qual comparação é historicamente mais adequada?", a: ["Todas as sociedades antigas eram iguais.", "Egito, Grécia e Roma tinham instituições e trajetórias próprias.", "Roma não possuía organização política.", "A Antiguidade não conheceu comércio."], correct: 1, why: "A análise histórica exige reconhecer diferenças entre períodos e sociedades." },
-        { q: "O estudo das relações de poder na Antiguidade deve observar:", a: ["Somente os nomes dos governantes.", "Terra, tributos, leis, religião, guerra e trabalho.", "Apenas a arquitetura.", "Somente a localização geográfica."], correct: 1, why: "O edital propõe analisar relações de poder e relações socioculturais e econômicas." }
+        { q: "Qual elemento foi importante para a organização de várias sociedades da Antiguidade Oriental?", options: ["A industrialização mecanizada", "A agricultura em áreas fluviais", "A internet", "O trabalho assalariado industrial"], correct: 1, why: "Rios como Nilo, Tigre e Eufrates tiveram importância para agricultura, transporte e organização de comunidades." },
+        { q: "A pólis grega pode ser entendida como:", options: ["Uma cidade-Estado", "Um império industrial", "Uma colônia medieval", "Uma organização feudal"], correct: 0, why: "A pólis era uma comunidade política organizada em torno de uma cidade e seu território." },
+        { q: "A democracia ateniense antiga era:", options: ["Universal e igualitária", "Restrita a determinados cidadãos", "Idêntica à democracia atual", "Baseada no voto de todos os habitantes"], correct: 1, why: "Mulheres, escravizados e estrangeiros não participavam da cidadania política ateniense." },
+        { q: "Qual comparação é historicamente mais adequada?", options: ["Todas as sociedades antigas eram iguais.", "Egito, Grécia e Roma tinham instituições e trajetórias próprias.", "Roma não possuía organização política.", "A Antiguidade não conheceu comércio."], correct: 1, why: "A análise histórica exige reconhecer diferenças entre períodos e sociedades." },
+        { q: "O estudo das relações de poder na Antiguidade deve observar:", options: ["Somente os nomes dos governantes.", "Terra, tributos, leis, religião, guerra e trabalho.", "Apenas a arquitetura.", "Somente a localização geográfica."], correct: 1, why: "O edital propõe analisar relações de poder e relações socioculturais e econômicas." }
       ]
     },
     "geo-cartografia": {
@@ -596,11 +596,11 @@
       summary: ["Escala: relação mapa-terreno.", "Latitude: norte ou sul do Equador.", "Longitude: leste ou oeste de Greenwich.", "Projeções: sempre envolvem distorções."],
       flashcards: [["O que significa escala 1:100.000?", "1 unidade no mapa representa 100.000 unidades no terreno."], ["Latitude é medida a partir de qual linha?", "Do Equador."], ["Longitude usa qual referência?", "O meridiano de Greenwich."], ["Toda projeção cartográfica distorce algo?", "Sim, em alguma medida."]],
       questions: [
-        { q: "Em uma escala 1:100.000, 2 cm no mapa representam:", a: ["200 m", "2 km", "20 km", "200 km"], correct: 1, why: "2 × 100.000 = 200.000 cm = 2.000 m = 2 km." },
-        { q: "A latitude indica a posição em relação:", a: ["Ao meridiano de Greenwich", "À Linha do Equador", "Ao Trópico de Capricórnio apenas", "Ao nível do mar"], correct: 1, why: "A latitude mede posições ao norte ou ao sul do Equador." },
-        { q: "A longitude é indicada a leste ou oeste de:", a: ["Equador", "Trópico de Câncer", "Meridiano de Greenwich", "Círculo Polar Ártico"], correct: 2, why: "Greenwich é a referência convencional para a longitude." },
-        { q: "Por que projeções cartográficas apresentam distorções?", a: ["Porque a Terra é plana.", "Porque é preciso representar uma superfície curva em um plano.", "Porque os mapas não usam escala.", "Porque as coordenadas mudam diariamente."], correct: 1, why: "A transformação de uma superfície curva em uma plana não preserva todas as propriedades ao mesmo tempo." },
-        { q: "Qual conjunto ajuda a interpretar corretamente um mapa?", a: ["Título, legenda, escala e orientação", "Somente as cores", "Somente a data", "Apenas o nome do autor"], correct: 0, why: "Esses elementos informam o tema, os símbolos, as distâncias e a orientação da representação." }
+        { q: "Em uma escala 1:100.000, 2 cm no mapa representam:", options: ["200 m", "2 km", "20 km", "200 km"], correct: 1, why: "2 × 100.000 = 200.000 cm = 2.000 m = 2 km." },
+        { q: "A latitude indica a posição em relação:", options: ["Ao meridiano de Greenwich", "À Linha do Equador", "Ao Trópico de Capricórnio apenas", "Ao nível do mar"], correct: 1, why: "A latitude mede posições ao norte ou ao sul do Equador." },
+        { q: "A longitude é indicada a leste ou oeste de:", options: ["Equador", "Trópico de Câncer", "Meridiano de Greenwich", "Círculo Polar Ártico"], correct: 2, why: "Greenwich é a referência convencional para a longitude." },
+        { q: "Por que projeções cartográficas apresentam distorções?", options: ["Porque a Terra é plana.", "Porque é preciso representar uma superfície curva em um plano.", "Porque os mapas não usam escala.", "Porque as coordenadas mudam diariamente."], correct: 1, why: "A transformação de uma superfície curva em uma plana não preserva todas as propriedades ao mesmo tempo." },
+        { q: "Qual conjunto ajuda a interpretar corretamente um mapa?", options: ["Título, legenda, escala e orientação", "Somente as cores", "Somente a data", "Apenas o nome do autor"], correct: 0, why: "Esses elementos informam o tema, os símbolos, as distâncias e a orientação da representação." }
       ]
     },
     "mat-porcentagem": {
@@ -626,11 +626,11 @@
       summary: ["x% = x/100.", "Porcentagem de uma quantidade = taxa decimal × quantidade.", "Desconto: subtraia a parte calculada.", "Acréscimo: some a parte calculada."],
       flashcards: [["25% em forma decimal?", "0,25."], ["10% de 250?", "25."], ["Como calcular desconto?", "Calcular a porcentagem e subtrair do preço original."], ["Dois aumentos de 10% equivalem a 20%?", "Não. Em sequência, equivalem a 21%."]],
       questions: [
-        { q: "Quanto é 20% de 200?", a: ["20", "30", "40", "50"], correct: 2, why: "20% = 0,20. Então 0,20 × 200 = 40." },
-        { q: "Um produto custa R$ 80 e recebe desconto de 25%. Qual é o preço final?", a: ["R$ 20", "R$ 55", "R$ 60", "R$ 75"], correct: 2, why: "25% de 80 = 20. Preço final: 80 − 20 = R$ 60." },
-        { q: "A forma decimal de 7% é:", a: ["7,0", "0,7", "0,07", "0,007"], correct: 2, why: "7% = 7/100 = 0,07." },
-        { q: "Um valor de R$ 100 aumenta 10% e depois mais 10%. O resultado é:", a: ["R$ 110", "R$ 120", "R$ 121", "R$ 120,10"], correct: 2, why: "Primeiro vai a 110; depois 10% de 110 é 11. Total: 121." },
-        { q: "Uma conta de R$ 150 recebe acréscimo de 10%. Qual é o novo valor?", a: ["R$ 155", "R$ 160", "R$ 165", "R$ 175"], correct: 2, why: "10% de 150 = 15. Logo, 150 + 15 = R$ 165." }
+        { q: "Quanto é 20% de 200?", options: ["20", "30", "40", "50"], correct: 2, why: "20% = 0,20. Então 0,20 × 200 = 40." },
+        { q: "Um produto custa R$ 80 e recebe desconto de 25%. Qual é o preço final?", options: ["R$ 20", "R$ 55", "R$ 60", "R$ 75"], correct: 2, why: "25% de 80 = 20. Preço final: 80 − 20 = R$ 60." },
+        { q: "A forma decimal de 7% é:", options: ["7,0", "0,7", "0,07", "0,007"], correct: 2, why: "7% = 7/100 = 0,07." },
+        { q: "Um valor de R$ 100 aumenta 10% e depois mais 10%. O resultado é:", options: ["R$ 110", "R$ 120", "R$ 121", "R$ 120,10"], correct: 2, why: "Primeiro vai a 110; depois 10% de 110 é 11. Total: 121." },
+        { q: "Uma conta de R$ 150 recebe acréscimo de 10%. Qual é o novo valor?", options: ["R$ 155", "R$ 160", "R$ 165", "R$ 175"], correct: 2, why: "10% de 150 = 15. Logo, 150 + 15 = R$ 165." }
       ]
     },
     "fis-mru-mruv": {
@@ -656,11 +656,11 @@
       summary: ["MRU: velocidade constante; s = s₀ + vt.", "MRUV: aceleração constante; v = v₀ + at.", "Velocidade média = deslocamento / tempo.", "Inclinação do gráfico depende dos eixos escolhidos."],
       flashcards: [["Qual a aceleração no MRU?", "Zero."], ["Fórmula da velocidade média?", "v = Δs/Δt."], ["Fórmula da velocidade no MRUV?", "v = v₀ + at."], ["O que representa a inclinação de posição × tempo?", "A velocidade."]],
       questions: [
-        { q: "Um objeto percorre 100 m em 20 s. Sua velocidade média é:", a: ["2 m/s", "5 m/s", "20 m/s", "100 m/s"], correct: 1, why: "v = Δs/Δt = 100/20 = 5 m/s." },
-        { q: "No MRU, a velocidade:", a: ["Aumenta sempre", "Diminui sempre", "É constante", "É necessariamente zero"], correct: 2, why: "O movimento retilíneo uniforme tem velocidade constante e aceleração nula." },
-        { q: "Um móvel parte do repouso com aceleração 2 m/s². Após 4 s, sua velocidade é:", a: ["2 m/s", "4 m/s", "6 m/s", "8 m/s"], correct: 3, why: "v = 0 + 2×4 = 8 m/s." },
-        { q: "No gráfico velocidade × tempo, a inclinação representa:", a: ["Massa", "Aceleração", "Posição inicial", "Força normal"], correct: 1, why: "A variação da velocidade dividida pela variação do tempo é a aceleração." },
-        { q: "Qual cuidado é essencial em cálculos de movimento?", a: ["Ignorar unidades", "Somar metros com segundos", "Manter unidades compatíveis", "Usar sempre km/h"], correct: 2, why: "A coerência das unidades evita erros de cálculo e interpretação."]
+        { q: "Um objeto percorre 100 m em 20 s. Sua velocidade média é:", options: ["2 m/s", "5 m/s", "20 m/s", "100 m/s"], correct: 1, why: "v = Δs/Δt = 100/20 = 5 m/s." },
+        { q: "No MRU, a velocidade:", options: ["Aumenta sempre", "Diminui sempre", "É constante", "É necessariamente zero"], correct: 2, why: "O movimento retilíneo uniforme tem velocidade constante e aceleração nula." },
+        { q: "Um móvel parte do repouso com aceleração 2 m/s². Após 4 s, sua velocidade é:", options: ["2 m/s", "4 m/s", "6 m/s", "8 m/s"], correct: 3, why: "v = 0 + 2×4 = 8 m/s." },
+        { q: "No gráfico velocidade × tempo, a inclinação representa:", options: ["Massa", "Aceleração", "Posição inicial", "Força normal"], correct: 1, why: "A variação da velocidade dividida pela variação do tempo é a aceleração." },
+        { q: "Qual cuidado é essencial em cálculos de movimento?", options: ["Ignorar unidades", "Somar metros com segundos", "Manter unidades compatíveis", "Usar sempre km/h"], correct: 2, why: "A coerência das unidades evita erros de cálculo e interpretação."}
       ]
     },
     "qui-atomo": {
@@ -686,11 +686,11 @@
       summary: ["Z = prótons.", "A = prótons + nêutrons.", "Nêutrons = A − Z.", "Átomo neutro: prótons = elétrons.", "Íon: ganhou ou perdeu elétrons."],
       flashcards: [["O que define o elemento químico?", "O número de prótons (Z)."], ["Como calcular nêutrons?", "A − Z."], ["O que é isótopo?", "Átomo do mesmo elemento com diferente número de nêutrons."], ["O que é cátion?", "Íon com carga positiva, geralmente por perda de elétrons."]],
       questions: [
-        { q: "Um átomo tem número de massa 23 e número atômico 11. Quantos nêutrons possui?", a: ["11", "12", "23", "34"], correct: 1, why: "Nêutrons = A − Z = 23 − 11 = 12." },
-        { q: "O número atômico corresponde à quantidade de:", a: ["Nêutrons", "Prótons", "Prótons + nêutrons", "Camadas eletrônicas"], correct: 1, why: "O número atômico Z é definido pelo número de prótons." },
-        { q: "Um átomo eletricamente neutro possui:", a: ["Mais prótons que elétrons", "Mais elétrons que prótons", "Igual número de prótons e elétrons", "Nenhum elétron"], correct: 2, why: "As cargas positivas dos prótons equilibram as cargas negativas dos elétrons." },
-        { q: "Dois átomos do mesmo elemento com diferentes números de nêutrons são:", a: ["Isótopos", "Isóbaros obrigatoriamente", "Íons iguais", "Moléculas"], correct: 0, why: "Isótopos possuem o mesmo Z e diferentes números de massa." },
-        { q: "Quando um átomo perde elétrons, tende a formar:", a: ["Ânion", "Cátion", "Nêutron", "Isótopo"], correct: 1, why: "A perda de cargas negativas deixa o íon com carga positiva."]
+        { q: "Um átomo tem número de massa 23 e número atômico 11. Quantos nêutrons possui?", options: ["11", "12", "23", "34"], correct: 1, why: "Nêutrons = A − Z = 23 − 11 = 12." },
+        { q: "O número atômico corresponde à quantidade de:", options: ["Nêutrons", "Prótons", "Prótons + nêutrons", "Camadas eletrônicas"], correct: 1, why: "O número atômico Z é definido pelo número de prótons." },
+        { q: "Um átomo eletricamente neutro possui:", options: ["Mais prótons que elétrons", "Mais elétrons que prótons", "Igual número de prótons e elétrons", "Nenhum elétron"], correct: 2, why: "As cargas positivas dos prótons equilibram as cargas negativas dos elétrons." },
+        { q: "Dois átomos do mesmo elemento com diferentes números de nêutrons são:", options: ["Isótopos", "Isóbaros obrigatoriamente", "Íons iguais", "Moléculas"], correct: 0, why: "Isótopos possuem o mesmo Z e diferentes números de massa." },
+        { q: "Quando um átomo perde elétrons, tende a formar:", options: ["Ânion", "Cátion", "Nêutron", "Isótopo"], correct: 1, why: "A perda de cargas negativas deixa o íon com carga positiva."}
       ]
     },
     "bio-composicao-celula": {
@@ -716,11 +716,11 @@
       summary: ["Membrana: controla trocas.", "Citoplasma: meio interno e reações.", "DNA: informação hereditária.", "Ribossomos: proteínas.", "Mitocôndrias: respiração celular."],
       flashcards: [["Qual função da membrana plasmática?", "Controlar a entrada e a saída de substâncias."], ["Onde ocorre a síntese de proteínas?", "Nos ribossomos."], ["Qual organela participa da respiração celular?", "A mitocôndria."], ["O que é organismo unicelular?", "Um ser vivo formado por uma única célula."]],
       questions: [
-        { q: "Qual estrutura controla a entrada e saída de substâncias da célula?", a: ["Membrana plasmática", "Parede do núcleo", "Cromossomo", "Ribossomo"], correct: 0, why: "A membrana plasmática tem permeabilidade seletiva e regula as trocas com o meio." },
-        { q: "A síntese de proteínas ocorre nos:", a: ["Lisossomos", "Ribossomos", "Centríolos", "Vacúolos"], correct: 1, why: "Ribossomos traduzem a informação do RNA mensageiro para formar proteínas." },
-        { q: "Uma bactéria é, em geral, um organismo:", a: ["Pluricelular e eucariótico", "Unicelular e procariótico", "Acelular", "Formado por tecidos"], correct: 1, why: "Bactérias são organismos unicelulares procariontes, sem núcleo delimitado por membrana." },
-        { q: "Qual organela está associada à respiração celular?", a: ["Mitocôndria", "Ribossomo", "Complexo de Golgi", "Parede celular"], correct: 0, why: "A mitocôndria participa de etapas importantes da respiração celular aeróbica." },
-        { q: "Qual sequência representa níveis de organização biológica?", a: ["Órgão → célula → tecido", "Célula → tecido → órgão → sistema", "Sistema → célula → tecido", "Tecido → organismo → célula"], correct: 1, why: "Células podem formar tecidos, tecidos formam órgãos e órgãos trabalham em sistemas."]
+        { q: "Qual estrutura controla a entrada e saída de substâncias da célula?", options: ["Membrana plasmática", "Parede do núcleo", "Cromossomo", "Ribossomo"], correct: 0, why: "A membrana plasmática tem permeabilidade seletiva e regula as trocas com o meio." },
+        { q: "A síntese de proteínas ocorre nos:", options: ["Lisossomos", "Ribossomos", "Centríolos", "Vacúolos"], correct: 1, why: "Ribossomos traduzem a informação do RNA mensageiro para formar proteínas." },
+        { q: "Uma bactéria é, em geral, um organismo:", options: ["Pluricelular e eucariótico", "Unicelular e procariótico", "Acelular", "Formado por tecidos"], correct: 1, why: "Bactérias são organismos unicelulares procariontes, sem núcleo delimitado por membrana." },
+        { q: "Qual organela está associada à respiração celular?", options: ["Mitocôndria", "Ribossomo", "Complexo de Golgi", "Parede celular"], correct: 0, why: "A mitocôndria participa de etapas importantes da respiração celular aeróbica." },
+        { q: "Qual sequência representa níveis de organização biológica?", options: ["Órgão → célula → tecido", "Célula → tecido → órgão → sistema", "Sistema → célula → tecido", "Tecido → organismo → célula"], correct: 1, why: "Células podem formar tecidos, tecidos formam órgãos e órgãos trabalham em sistemas."}
       ]
     },
     "eng-textos-verbais": {
@@ -746,11 +746,11 @@
       summary: ["Skimming: ideia geral.", "Scanning: informação específica.", "Context clues: pistas do contexto.", "Leia conectores e identifique a relação entre ideias."],
       flashcards: [["O que é skimming?", "Leitura rápida para captar o tema geral."], ["O que é scanning?", "Busca por informação específica."], ["Actually significa atualmente?", "Não. Geralmente significa na verdade."], ["Although expressa qual relação?", "Concessão ou contraste."]],
       questions: [
-        { q: "In reading strategies, skimming is used to:", a: ["Translate every word", "Find one exact date", "Understand the general idea", "Identify verb conjugations only"], correct: 2, why: "Skimming is a quick reading strategy to understand the overall topic." },
-        { q: "The word “actually” usually means:", a: ["Atualmente", "Na verdade", "Acontecer", "Atualização"], correct: 1, why: "Actually is a false cognate in many contexts; it means “na verdade”." },
-        { q: "In “I stayed home because it was raining”, because indicates:", a: ["Contrast", "Cause", "Time", "Comparison"], correct: 1, why: "Because introduces the reason for staying home." },
-        { q: "Scanning is most useful when the question asks for:", a: ["The general theme", "A specific name or date", "The author's biography", "A complete translation"], correct: 1, why: "Scanning searches rapidly for a specific detail." },
-        { q: "In “Although it was late, they continued studying”, although expresses:", a: ["Contrast or concession", "Cause", "Addition", "Purpose"], correct: 0, why: "Although introduces a concessive contrast: apesar de estar tarde, continuaram estudando."]
+        { q: "In reading strategies, skimming is used to:", options: ["Translate every word", "Find one exact date", "Understand the general idea", "Identify verb conjugations only"], correct: 2, why: "Skimming is a quick reading strategy to understand the overall topic." },
+        { q: "The word “actually” usually means:", options: ["Atualmente", "Na verdade", "Acontecer", "Atualização"], correct: 1, why: "Actually is a false cognate in many contexts; it means “na verdade”." },
+        { q: "In “I stayed home because it was raining”, because indicates:", options: ["Contrast", "Cause", "Time", "Comparison"], correct: 1, why: "Because introduces the reason for staying home." },
+        { q: "Scanning is most useful when the question asks for:", options: ["The general theme", "A specific name or date", "The author's biography", "A complete translation"], correct: 1, why: "Scanning searches rapidly for a specific detail." },
+        { q: "In “Although it was late, they continued studying”, although expresses:", options: ["Contrast or concession", "Cause", "Addition", "Purpose"], correct: 0, why: "Although introduces a concessive contrast: apesar de estar tarde, continuaram estudando."}
       ]
     },
     "red-tese": {
@@ -775,11 +775,11 @@
       summary: ["Tema = assunto.", "Tese = posição defendida.", "Argumentos = razões que sustentam a tese.", "Conclusão = fechamento coerente do raciocínio."],
       flashcards: [["Tema e tese são iguais?", "Não. Tema é o assunto; tese é o ponto de vista sobre ele."], ["Para que serve a tese?", "Para orientar a argumentação do texto."], ["O que sustenta a tese?", "Argumentos, explicações, exemplos e informações pertinentes."]],
       questions: [
-        { q: "Qual frase apresenta uma tese?", a: ["A educação.", "A importância da escola.", "A ampliação de bibliotecas escolares é necessária para democratizar o acesso à leitura.", "Um livro sobre história."], correct: 2, why: "A frase apresenta um ponto de vista defendível e indica uma direção argumentativa." },
-        { q: "O tema de uma redação é:", a: ["A posição do autor", "O assunto sobre o qual se escreve", "A conclusão obrigatória", "O título do texto"], correct: 1, why: "O tema delimita o assunto proposto; a tese é a posição construída sobre ele." },
-        { q: "Uma boa tese deve:", a: ["Ser vaga e contraditória", "Apresentar um ponto de vista claro e desenvolvível", "Repetir apenas o enunciado", "Evitar qualquer argumento"], correct: 1, why: "A tese precisa orientar os argumentos e permitir progressão coerente." },
-        { q: "Se a tese anuncia dois argumentos, o desenvolvimento deve:", a: ["Ignorá-los", "Apresentar e explicar esses eixos", "Mudar de tema", "Repetir a introdução sem acrescentar nada"], correct: 1, why: "Os parágrafos precisam demonstrar e desenvolver os argumentos anunciados." },
-        { q: "A conclusão deve:", a: ["Contradizer a tese", "Introduzir um tema totalmente diferente", "Fechar o raciocínio de forma coerente", "Apagar os argumentos"], correct: 2, why: "A conclusão deve manter coerência com a tese e com a argumentação construída."]
+        { q: "Qual frase apresenta uma tese?", options: ["A educação.", "A importância da escola.", "A ampliação de bibliotecas escolares é necessária para democratizar o acesso à leitura.", "Um livro sobre história."], correct: 2, why: "A frase apresenta um ponto de vista defendível e indica uma direção argumentativa." },
+        { q: "O tema de uma redação é:", options: ["A posição do autor", "O assunto sobre o qual se escreve", "A conclusão obrigatória", "O título do texto"], correct: 1, why: "O tema delimita o assunto proposto; a tese é a posição construída sobre ele." },
+        { q: "Uma boa tese deve:", options: ["Ser vaga e contraditória", "Apresentar um ponto de vista claro e desenvolvível", "Repetir apenas o enunciado", "Evitar qualquer argumento"], correct: 1, why: "A tese precisa orientar os argumentos e permitir progressão coerente." },
+        { q: "Se a tese anuncia dois argumentos, o desenvolvimento deve:", options: ["Ignorá-los", "Apresentar e explicar esses eixos", "Mudar de tema", "Repetir a introdução sem acrescentar nada"], correct: 1, why: "Os parágrafos precisam demonstrar e desenvolver os argumentos anunciados." },
+        { q: "A conclusão deve:", options: ["Contradizer a tese", "Introduzir um tema totalmente diferente", "Fechar o raciocínio de forma coerente", "Apagar os argumentos"], correct: 2, why: "A conclusão deve manter coerência com a tese e com a argumentação construída."}
       ]
     }
   };

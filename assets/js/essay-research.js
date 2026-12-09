@@ -279,4 +279,128 @@
       }
     ]
   };
+
+  const essayAnnotations = [
+  [
+    "Contraste entre a promessa nacional e a realidade do trabalho de cuidado; tese com dois eixos causais.",
+    "Defina trabalho de cuidado já na introdução e explicite como a omissão pública e a divisão desigual do trabalho se reforçam. Revise a regência citada pelo comentário do INEP."
+  ],
+  [
+    "Direito formal versus experiência concreta; repertório jurídico conduz ao problema social.",
+    "Indique com precisão quais direitos se relacionam ao cuidado e explique por que a ausência de valorização impede sua efetivação."
+  ],
+  [
+    "Conceito filosófico usado para interpretar a naturalização de uma desigualdade.",
+    "Explique o conceito de Arendt com cuidado e delimite a analogia: banalização do mal não é sinônimo genérico de qualquer injustiça."
+  ],
+  [
+    "Repertório literário como imagem inicial de trabalho doméstico e papéis sociais.",
+    "Use a obra como ponto de partida, mas sustente a análise com mecanismos sociais concretos e não apenas com a personagem."
+  ],
+  [
+    "Princípio constitucional como parâmetro para avaliar a realidade.",
+    "Saia da noção abstrata de dignidade e mostre quais tarefas, responsabilidades e condições materiais tornam o cuidado invisível."
+  ],
+  [
+    "Perspectiva histórica de longa duração para explicar a divisão do trabalho.",
+    "Mostre a continuidade por mecanismos específicos, evitando afirmar que a sociedade atual é idêntica à colonial."
+  ],
+  [
+    "Cultura popular como repertório para a tensão entre carreira e cuidado.",
+    "Explique a cena escolhida e conecte-a ao trabalho de cuidado no Brasil; não faça resumo da série."
+  ],
+  [
+    "Narrativa de série como contraponto a papéis sociais historicamente atribuídos.",
+    "Separe ficção de evidência social: a personagem ilustra a questão, mas a argumentação precisa demonstrar sua dimensão coletiva."
+  ],
+  [
+    "Cinema brasileiro como ilustração de trabalho doméstico e desigualdade de classe.",
+    "Diferencie trabalho doméstico remunerado de cuidado familiar não remunerado e explique como classe e gênero se cruzam."
+  ],
+  [
+    "Repertório histórico-cultural retomado para criar unidade entre início e fechamento.",
+    "Não dependa da frase famosa: apresente evidências atuais e construa argumentos que funcionem mesmo sem conhecer a referência."
+  ],
+  [
+    "Constituição como critério de cidadania e reconhecimento de direitos.",
+    "Nomeie as comunidades e os direitos envolvidos e reconheça a diversidade de povos tradicionais, sem tratá-los como grupo homogêneo."
+  ],
+  [
+    "Poema modernista usado para discutir colonização e apagamento cultural.",
+    "Explique o recurso do poema e amplie a discussão para a pluralidade de povos tradicionais, com exemplos concretos."
+  ],
+  [
+    "Distância entre reconhecimento legal e respeito social cotidiano.",
+    "Mostre como o direito formal falha na prática e quais instituições, políticas e atitudes produzem essa distância."
+  ],
+  [
+    "Repertório poético conectado a comunidades além do exemplo indígena.",
+    "Mantenha a diversidade sem generalizar: diferencie modos de vida, territórios e reivindicações de cada comunidade."
+  ],
+  [
+    "Pensamento de Ailton Krenak para relacionar território, cultura e natureza.",
+    "Evite idealizar os povos tradicionais como se fossem todos iguais ou como se existissem apenas para conservar a natureza."
+  ],
+  [
+    "Agenda internacional como ponte entre direitos culturais e sustentabilidade.",
+    "Confira os objetivos citados e explique a relação concreta com território e saberes tradicionais no Brasil."
+  ],
+  [
+    "Canção como ideal de convivência usado em contraste com a exclusão real.",
+    "Transforme a oposição ideal/realidade em causas verificáveis, como discriminação, invisibilidade institucional e disputa territorial."
+  ],
+  [
+    "Exemplo específico de saber tradicional para tornar o tema concreto.",
+    "Mostre como o ofício envolve conhecimento, trabalho, transmissão cultural e território; não o reduza a uma imagem folclórica."
+  ],
+  [
+    "História das missões religiosas como contexto de apagamento cultural.",
+    "Diferencie períodos, ordens e experiências dos povos indígenas; não atribua um único percurso a todos os territórios."
+  ],
+  [
+    "Representação romântica do indígena contrastada com a exploração histórica.",
+    "Explique como a idealização literária foi construída e por que ela não representa a diversidade das experiências indígenas."
+  ],
+  [
+    "Conceito de reconhecimento social para explicar a invisibilidade documental.",
+    "Diferencie reconhecimento simbólico, redistribuição e acesso material a direitos; conecte o conceito a efeitos concretos da falta de registro."
+  ],
+  [
+    "Referência à democracia e à representatividade para discutir a exclusão documental.",
+    "Mostre a cadeia causal entre ausência de registro, acesso a serviços e participação cidadã, sem confundir democracia ideal e prática institucional."
+  ],
+  [
+    "Comparação histórica entre cidadania grega e direitos contemporâneos.",
+    "Explique as diferenças entre cidadania antiga restrita e cidadania moderna; use a comparação como contraste, não como equivalência."
+  ],
+  [
+    "Obra de Portinari como imagem de vulnerabilidade e invisibilidade social.",
+    "Descreva apenas elementos que realmente aparecem na obra e depois demonstre a relação específica com registro civil."
+  ],
+  [
+    "Literatura de Graciliano Ramos para discutir desumanização e identidade.",
+    "Apresente o contexto da obra e explique o vínculo com identificação civil sem afirmar que as personagens vivem a mesma situação jurídica."
+  ],
+  [
+    "Constituição de 1988 como parâmetro para apontar barreiras à cidadania.",
+    "Identifique direitos concretos afetados e mostre como a falta de documentação cria obstáculos práticos, em vez de apenas afirmar exclusão."
+  ],
+  [
+    "Conceito de subcidadania como chave sociológica para explicar exclusão.",
+    "Defina o conceito e demonstre como desigualdade, burocracia e desinformação se articulam; evite usar o termo como rótulo."
+  ],
+  [
+    "Filosofia da imaginação usada para apresentar o valor cultural do cinema.",
+    "Explique por que a referência filosófica é pertinente e chegue rapidamente ao acesso ao cinema, sem deixar a introdução abstrata."
+  ],
+  [
+    "Cinema e geografia urbana conectados à concentração territorial dos equipamentos culturais.",
+    "Acrescente mobilidade, transporte, distribuição territorial e renda para não reduzir o acesso apenas à localização das salas."
+  ],
+  [
+    "Dado estatístico como ponto de partida para investigar preço e localização.",
+    "Confira fonte, ano, amostra e metodologia do dado. Explique o que ele permite concluir e não o use como prova de causalidade sozinho."
+  ]
+];
+  D.essayLibrary.essays = D.essayLibrary.essays.map((essay, index) => ({ ...essay, analysisFocus: essayAnnotations[index][0], howToImprove: essayAnnotations[index][1] }));
 })();

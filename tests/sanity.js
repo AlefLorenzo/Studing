@@ -21,6 +21,7 @@ function runSyntax(source, label) {
 
 vm.runInNewContext(read("assets/js/data.js"), sandbox, { filename: "data.js" });
 vm.runInNewContext(read("assets/js/advanced.js"), sandbox, { filename: "advanced.js" });
+vm.runInNewContext(read("assets/js/lesson-standard.js"), sandbox, { filename: "lesson-standard.js" });
 vm.runInNewContext(read("assets/js/learning.js"), sandbox, { filename: "learning.js" });
 
 const data = windowObject.UNEB_STUDY_DATA;
@@ -79,17 +80,32 @@ for (const [topicId, formulaList] of Object.entries(learning.formulas)) {
 const allLessons = Object.entries(data.lessons);
 assert(allLessons.length >= 17, "A quantidade de aulas didáticas publicadas está abaixo da meta desta fase.");
 
+const standardLessonIds = [
+  "port-text-tipologias", "lit-colonial", "red-leitura-tema",
+  "eng-textos-verbais", "esp-textos-verbais", "fra-textos-verbais",
+  "hist-antiguidade", "geo-cartografia", "mat-probabilidade",
+  "fis-si", "qui-transformacoes", "bio-procariota-eucariota"
+];
+
 for (const [topicId, lesson] of allLessons) {
+  const isStandardChapter = standardLessonIds.includes(topicId);
   assert(topicIds.has(topicId), "Aula aponta para tópico inexistente: " + topicId);
   assert(lesson.title && lesson.intro && lesson.simple, "Aula sem título ou introdução: " + topicId);
   assert(Array.isArray(lesson.explanation) && lesson.explanation.length >= 3, "Aula sem explicação suficiente: " + topicId);
-  assert(Array.isArray(lesson.examples) && lesson.examples.length >= 5, "Aula precisa de cinco exemplos: " + topicId);
-  assert(Array.isArray(lesson.questions) && lesson.questions.length >= 5, "Aula precisa de cinco questões: " + topicId);
+  assert(Array.isArray(lesson.examples) && lesson.examples.length >= (isStandardChapter ? 11 : 5), "Quantidade insuficiente de exemplos: " + topicId);
+  assert(Array.isArray(lesson.questions) && lesson.questions.length >= (isStandardChapter ? 3 : 5), "Quantidade insuficiente de questões: " + topicId);
 
+  for (const example of lesson.examples) {
+    assert(Array.isArray(example) && example.length >= 3 && example[0] && example[1] && example[2], "Exemplo sem situação ou resolução: " + topicId);
+  }
   for (const question of lesson.questions) {
     assert(question.q && Array.isArray(question.options), "Questão malformada: " + topicId);
     assert(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < question.options.length, "Gabarito inválido: " + topicId);
     assert(question.why, "Questão sem comentário: " + topicId);
+  }
+  if (isStandardChapter) {
+    assert(lesson.why && lesson.origin && Array.isArray(lesson.howItWorks) && lesson.howItWorks.length >= 4, "Capítulo sem origem, finalidade ou funcionamento: " + topicId);
+    assert(lesson.questions.every(question => question.options.length === 5), "Capítulo-modelo precisa de cinco alternativas: " + topicId);
   }
 }
 
@@ -137,12 +153,15 @@ const appSource = read("assets/js/app.js");
 runSyntax(appSource, "app.js");
 runSyntax(read("sw.js"), "sw.js");
 runSyntax(read("assets/js/advanced.js"), "advanced.js");
+runSyntax(read("assets/js/lesson-standard.js"), "lesson-standard.js");
 runSyntax(read("assets/js/learning.js"), "learning.js");
 
 const indexHtml = read("index.html");
 assert(indexHtml.indexOf('src="assets/js/data.js"') < indexHtml.indexOf('src="assets/js/advanced.js"'), "advanced.js deve ser carregado depois de data.js.");
-assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/learning.js"'), "learning.js deve ser carregado depois de advanced.js.");
+assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de advanced.js.");
+assert(indexHtml.indexOf('src="assets/js/lesson-standard.js"') < indexHtml.indexOf('src="assets/js/learning.js"'), "learning.js deve ser carregado depois de lesson-standard.js.");
 assert(indexHtml.indexOf('src="assets/js/learning.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de learning.js.");
+assert(read("sw.js").includes("./assets/js/lesson-standard.js"), "Service worker não está armazenando lesson-standard.js.");
 assert(read("sw.js").includes("./assets/js/learning.js"), "Service worker não está armazenando learning.js.");
 assert(read("sw.js").includes("./assets/js/advanced.js"), "Service worker não está armazenando advanced.js.");
 
@@ -152,6 +171,7 @@ console.log("Tópicos catalogados: " + totalTopics);
 console.log("Módulos com guias explicativos: " + totalModules);
 console.log("Fórmulas com origem, dedução e símbolos explicados: " + totalFormulaEntries);
 console.log("Aulas didáticas publicadas: " + allLessons.length);
+console.log("Capítulos-modelo com 11+ exemplos: " + standardLessonIds.length);
 console.log("Aulas avançadas no padrão UNEB: " + advancedIds.length);
 console.log("Questões avançadas com cinco alternativas e comentários: " + advancedIds.reduce((sum, id) => sum + data.lessons[id].questions.length, 0));
 console.log("Obras literárias do Anexo III: " + data.books.length);

@@ -877,6 +877,7 @@
     selectedSubject = id;
     view = "subject";
     quiz = null;
+    closeSidebarOnMobile();
     updateNav();
     render();
   }
@@ -888,6 +889,7 @@
     selectedSubject = item.subject.id;
     view = "topic";
     quiz = null;
+    closeSidebarOnMobile();
     updateNav();
     render();
   }
@@ -1016,21 +1018,40 @@
     } else if (action === "essay-perspective") {
       selectedEssayPerspective = button.dataset.id || "educacional";
       renderEssay();
+    } else if (action === "analyze-essay") {
+      analyzeEssayDraft();
+    } else if (action === "score-essay") {
+      const review = state.essayReviews?.[0];
+      if (!review) return;
+      const limits = DATA.essayWorkshop.examContract.rubric.map(item => item[1]);
+      const scores = limits.map((limit,index) => {
+        const value = Number(document.getElementById("essay-rubric-" + index)?.value || 0);
+        return Math.max(0, Math.min(limit, Number.isFinite(value) ? value : 0));
+      });
+      review.rubricScores = scores;
+      review.rubricTotal = Number(scores.reduce((sum,value)=>sum+value,0).toFixed(1));
+      saveState();
+      renderEssay();
+      showToast("Autoavaliação somada. A nota é orientativa e preenchida por você.");
     } else if (action === "save-essay") {
       const title = document.getElementById("essayTitle")?.value.trim();
       const text = document.getElementById("essayText")?.value.trim();
       if (!title || !text) { showToast("Informe o tema e escreva seu rascunho antes de salvar."); return; }
-      state.essayDrafts.push({ title, text, updatedAt: new Date().toISOString() });
+      essayWorkingDraft = { title, text };
+      const draft = { title, text, updatedAt: new Date().toISOString() };
+      const existing = state.essayDrafts.findIndex(item => item.title === title && item.text === text);
+      if (existing >= 0) state.essayDrafts[existing] = draft;
+      else state.essayDrafts.push(draft);
       saveState(); showToast("Rascunho salvo neste navegador."); renderEssay();
     } else if (action === "clear-essay") {
-      const title = document.getElementById("essayTitle"); const text = document.getElementById("essayText");
-      if (title) title.value = ""; if (text) text.value = "";
+      essayWorkingDraft = { title: "", text: "" };
+      renderEssay();
     } else if (action === "load-essay") {
       const draft = state.essayDrafts[Number(button.dataset.index)];
       if (draft) {
-        const title = document.getElementById("essayTitle"); const text = document.getElementById("essayText");
-        if (title) title.value = draft.title; if (text) text.value = draft.text;
-        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        essayWorkingDraft = { title: draft.title, text: draft.text };
+        renderEssay();
+        document.getElementById("essay-practice")?.scrollIntoView({ behavior:"smooth", block:"start" });
         showToast("Rascunho carregado nos campos.");
       }
     }
@@ -1043,6 +1064,9 @@
       saveState();
       showToast("Leitura atualizada.");
       renderLibrary();
+    } else if (target.id === "essayLibraryYear") {
+      essayReviewFilterYear = target.value;
+      filterEssayCards();
     } else if (target.id === "importFile") {
       importDataFile(target.files[0]);
       target.value = "";
@@ -1066,7 +1090,16 @@
   document.addEventListener("click", handleClick);
   document.addEventListener("change", handleChange);
   document.addEventListener("input", event => {
-    if (event.target && event.target.id === "essayText") updateEssayCounters();
+    const target = event.target;
+    if (!target) return;
+    if (target.id === "essayText") {
+      essayWorkingDraft.text = target.value;
+      updateEssayCounters();
+    } else if (target.id === "essayTitle") {
+      essayWorkingDraft.title = target.value;
+    } else if (target.id === "essayLibrarySearch") {
+      filterEssayCards();
+    }
   });
   if (searchInput) {
     let searchDelay;

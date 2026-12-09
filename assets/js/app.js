@@ -148,7 +148,7 @@
       if (sidebarBackdrop) sidebarBackdrop.classList.toggle("visible", open);
     } else {
       appShell.classList.toggle("sidebar-hidden", !open);
-      closeSidebarOnMobile();
+      sidebar.classList.remove("open");
       if (sidebarBackdrop) sidebarBackdrop.classList.remove("visible");
     }
     if (menuToggle) {
@@ -176,7 +176,7 @@
     selectedSubject = null;
     searchTerm = "";
     if (searchInput) searchInput.value = "";
-    sidebar.classList.remove("open");
+    closeSidebarOnMobile();
     updateNav();
     render();
   }

@@ -21,11 +21,25 @@ function runSyntax(source, label) {
 
 vm.runInNewContext(read("assets/js/data.js"), sandbox, { filename: "data.js" });
 vm.runInNewContext(read("assets/js/advanced.js"), sandbox, { filename: "advanced.js" });
+vm.runInNewContext(read("assets/js/essay-research.js"), sandbox, { filename: "essay-research.js" });
 vm.runInNewContext(read("assets/js/lesson-standard.js"), sandbox, { filename: "lesson-standard.js" });
 vm.runInNewContext(read("assets/js/learning.js"), sandbox, { filename: "learning.js" });
 
 const data = windowObject.UNEB_STUDY_DATA;
 assert(data && Array.isArray(data.subjects), "Catálogo de matérias não carregou.");
+
+assert(data.essayLibrary && Array.isArray(data.essayLibrary.essays), "Biblioteca de redações não carregou.");
+assert(data.essayLibrary.essays.length >= 30, "A biblioteca precisa conter pelo menos 30 redações.");
+const essayIds = new Set();
+for (const essay of data.essayLibrary.essays) {
+  assert(essay.id && !essayIds.has(essay.id), "ID de redação ausente ou duplicado.");
+  essayIds.add(essay.id);
+  assert(essay.author && essay.year && essay.theme && essay.url, "Referência de redação incompleta: " + essay.id);
+  assert(essay.score && essay.repertoire && essay.opening && essay.strength && essay.studyQuestion && essay.watchOut, "Ficha de análise incompleta: " + essay.id);
+  assert(/^https:\/\//.test(essay.url), "Fonte externa inválida: " + essay.id);
+}
+assert(data.essayLibrary.sourceUrl && data.essayLibrary.sourceNote, "A biblioteca precisa informar origem e limites de uso.");
+
 
 const subjectIds = new Set();
 const topicIds = new Set();
@@ -158,12 +172,16 @@ runSyntax(read("assets/js/learning.js"), "learning.js");
 
 const indexHtml = read("index.html");
 assert(indexHtml.indexOf('src="assets/js/data.js"') < indexHtml.indexOf('src="assets/js/advanced.js"'), "advanced.js deve ser carregado depois de data.js.");
+assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/essay-research.js"'), "essay-research.js deve ser carregado depois de advanced.js.");
+assert(indexHtml.indexOf('src="assets/js/essay-research.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de essay-research.js.");
 assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de advanced.js.");
 assert(indexHtml.indexOf('src="assets/js/lesson-standard.js"') < indexHtml.indexOf('src="assets/js/learning.js"'), "learning.js deve ser carregado depois de lesson-standard.js.");
 assert(indexHtml.indexOf('src="assets/js/learning.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de learning.js.");
 assert(read("sw.js").includes("./assets/js/lesson-standard.js"), "Service worker não está armazenando lesson-standard.js.");
 assert(read("sw.js").includes("./assets/js/learning.js"), "Service worker não está armazenando learning.js.");
 assert(read("sw.js").includes("./assets/js/advanced.js"), "Service worker não está armazenando advanced.js.");
+assert(read("sw.js").includes("./assets/js/essay-research.js"), "Service worker não está armazenando essay-research.js.");
+assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v6"'), "Cache PWA não foi atualizado para a interface de redação.");
 
 console.log("UNEB PREPARA — verificação de integridade");
 console.log("Matérias: " + subjectIds.size);
@@ -179,4 +197,5 @@ console.log("Tipos textuais ensinados: " + essay.types.length);
 console.log("Perspectivas argumentativas: " + essay.perspectives.length);
 console.log("Modelo de redação comentado linha por linha: " + lineCount + " linhas");
 console.log("Provas anteriores indexadas: " + data.examResearch.papers.length);
+console.log("Redações reais de nota máxima catalogadas com ficha de análise: " + data.essayLibrary.essays.length);
 console.log("Sintaxe, ordem de carregamento e estrutura: OK");

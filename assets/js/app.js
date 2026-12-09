@@ -209,41 +209,27 @@
   }
 
   function renderHome() {
-    const stats = overallStats();
     const recent = state.lastOpened ? findTopic(state.lastOpened) : null;
     const nextTopic = recent || allTopics().find(item => !state.progress[item.id]?.completed);
-    setBreadcrumb("Início / Painel de estudos");
-    const firstSubjects = DATA.subjects.slice(0, 6);
+    setBreadcrumb("Início / Matérias");
     app.innerHTML =
-      '<section class="hero"><div><div class="eyebrow">Sua jornada começa aqui</div>' +
-      "<h1>Aprenda com calma.<br>Avance com confiança.</h1>" +
-      "<p>Estude os conteúdos do Vestibular UNEB 2027 em uma trilha organizada: do primeiro conceito aos exercícios de revisão. Seu progresso fica salvo neste navegador.</p>" +
-      '<button class="button" data-action="' + (nextTopic ? "open-topic" : "open-subjects") + '" data-id="' + (nextTopic ? attr(nextTopic.id) : "") + '">' +
-      (recent ? "Continuar de onde parei" : "Começar a estudar") + " →</button></div>" +
-      '<div class="hero-side"><div class="hero-stat"><strong>' + stats.total + '</strong><span>assuntos no programa catalogado</span></div>' +
-      '<div class="hero-stat"><strong>' + stats.ready + '</strong><span>aulas didáticas já incluídas nesta versão</span></div></div></section>' +
-      '<section class="stats-grid">' +
-      statCard("Assuntos dominados", stats.completed + " / " + stats.total, "Conclua aulas e avaliações", "✓") +
-      statCard("Em andamento", stats.started, "Assuntos que você já iniciou", "↗") +
-      statCard("Avaliações feitas", stats.attempts, "Tentativas registradas", "✎") +
-      statCard("Média das provas", stats.average === null ? "—" : stats.average + "%", "Considera suas avaliações realizadas", "∑") +
-      "</section>" +
-      '<div class="section-title"><div><h2>Continue sua preparação</h2><p>Escolha uma matéria para abrir os módulos e assuntos.</p></div><button class="text-link" data-view="subjects">Ver todas as matérias →</button></div>' +
-      '<section class="subject-grid">' + firstSubjects.map(subjectCard).join("") + "</section>" +
-      '<div class="grid-2" style="margin-top:20px">' +
-      '<section class="panel"><div class="panel-header"><h3>Última atividade</h3><span class="pill">Seu histórico</span></div>' +
-      (recent ? '<div class="activity-item"><span class="activity-dot"></span><div><strong>' + escapeHtml(recent.title) + '</strong><span>' + escapeHtml(recent.subject.name) + ' · último assunto aberto</span></div></div>' :
-      '<div class="empty-state">Seu histórico aparecerá aqui quando você abrir uma aula.</div>') +
-      '<div style="margin-top:13px"><button class="button secondary small" data-view="revision">Abrir minha revisão</button></div></section>' +
-      '<section class="panel"><div class="panel-header"><h3>Formato das provas</h3><span class="pill">Edital 2027</span></div>' +
-      '<div class="activity-list"><div class="activity-item"><span class="activity-dot"></span><div><strong>13/12/2026 · Primeiro dia</strong><span>Português/Literatura, língua estrangeira, Ciências Humanas e Redação · 4h30</span></div></div>' +
-      '<div class="activity-item"><span class="activity-dot"></span><div><strong>14/12/2026 · Segundo dia</strong><span>Matemática e Ciências da Natureza · 4h</span></div></div></div>' +
-      '<p style="font-size:10px;margin:12px 0 0">A distribuição oficial é por áreas integradas. Consulte o edital e os comunicados da UNEB.</p></section></div>' +
-      '<section class="panel study-method-panel" style="margin-top:20px"><div class="panel-header"><div><h3>' + escapeHtml(DATA.studyMethod.title) + '</h3><p>Um ciclo prático para transformar leitura em conhecimento que você consegue recuperar e aplicar.</p></div><span class="pill ready">Aprendizagem ativa</span></div>' +
-      '<div class="study-cycle-grid">' + DATA.studyMethod.cycles.map((step, index) => '<article class="study-cycle-card"><span class="study-cycle-number">' + String(index + 1).padStart(2, "0") + '</span><strong>' + escapeHtml(step[0]) + '</strong><p>' + escapeHtml(step[1]) + '</p></article>').join("") + '</div>' +
-      '<div class="section-title"><div><h3>Como diagnosticar seus erros</h3><p>Classifique o motivo do erro antes de simplesmente refazer a questão.</p></div></div>' +
-      '<div class="error-diagnosis-grid">' + DATA.studyMethod.errorTypes.map(item => '<div class="error-diagnosis-card"><strong>' + escapeHtml(item[0]) + '</strong><span>' + escapeHtml(item[1]) + '</span></div>').join("") + '</div></section>' +
-      '<div class="footer-note">Plataforma independente de estudos. Não é mantida pela UNEB.</div>';
+      '<div class="home-study-page">' +
+      '<header class="home-study-heading"><div class="eyebrow">UNEB PREPARA · VESTIBULAR 2027</div>' +
+      '<h1>Escolha um assunto e comece a estudar.</h1>' +
+      '<p>Conteúdo organizado em capítulos, explicações progressivas, exemplos resolvidos e exercícios para praticar.</p>' +
+      (nextTopic ? '<button class="button home-continue-button" data-action="open-topic" data-id="' + attr(nextTopic.id) + '">' +
+        (recent ? 'Continuar: ' : 'Começar por: ') + escapeHtml(nextTopic.title) + ' →</button>' : '') +
+      '</header>' +
+      '<section class="home-subject-section"><div class="home-section-heading"><div><div class="eyebrow">Programa de estudo</div><h2>Matérias</h2></div>' +
+      '<span>' + DATA.subjects.length + ' disciplinas e trilhas</span></div>' +
+      '<div class="home-subject-list">' + DATA.subjects.map(subject =>
+        '<button class="home-subject-row" data-action="open-subject" data-id="' + attr(subject.id) + '">' +
+        '<span class="home-subject-mark">' + escapeHtml(subject.icon || "•") + '</span>' +
+        '<span class="home-subject-copy"><strong>' + escapeHtml(subject.name) + '</strong><small>' + escapeHtml(subject.description) + '</small></span>' +
+        '<span class="home-subject-area">' + escapeHtml(subject.area) + '</span><span class="home-subject-arrow">→</span></button>'
+      ).join("") + '</div>' +
+      '<p class="home-language-note">Inglês, Espanhol e Francês são trilhas alternativas. Estude a língua escolhida na inscrição.</p></section>' +
+      '</div>';
   }
 
   function statCard(label, value, note, icon) {
@@ -256,10 +242,15 @@
     const groups = ["Todas", "Linguagens", "Ciências Humanas", "Matemática", "Ciências da Natureza"];
     const filtered = DATA.subjects.filter(subject => activeFilter === "Todas" || subject.area === activeFilter);
     app.innerHTML =
-      '<div class="page-heading"><div><div class="eyebrow">Trilha completa</div><h1>Matérias e assuntos</h1><p class="subheading">Abra uma disciplina para percorrer os módulos e encontrar cada tópico previsto no programa.</p></div>' +
-      '<span class="pill ready">' + DATA.subjects.length + " matérias/trilhas</span></div>" +
+      '<div class="page-heading"><div><div class="eyebrow">Programa de estudo</div><h1>Matérias</h1>' +
+      '<p class="subheading">Escolha uma disciplina para abrir seu conteúdo, percorrer os módulos e estudar cada assunto.</p></div></div>' +
       '<div class="filter-row">' + groups.map(group => '<button class="filter-chip ' + (group === activeFilter ? "active" : "") + '" data-action="filter-area" data-area="' + attr(group) + '">' + group + "</button>").join("") + "</div>" +
-      '<div class="subject-grid">' + filtered.map(subjectCard).join("") + "</div>" +
+      '<div class="home-subject-list">' + filtered.map(subject =>
+        '<button class="home-subject-row" data-action="open-subject" data-id="' + attr(subject.id) + '">' +
+        '<span class="home-subject-mark">' + escapeHtml(subject.icon || "•") + '</span>' +
+        '<span class="home-subject-copy"><strong>' + escapeHtml(subject.name) + '</strong><small>' + escapeHtml(subject.description) + '</small></span>' +
+        '<span class="home-subject-area">' + escapeHtml(subject.area) + '</span><span class="home-subject-arrow">→</span></button>'
+      ).join("") + '</div>' +
       '<p class="footer-note">Inglês, Espanhol e Francês aparecem como trilhas alternativas. Estude a opção indicada na sua inscrição.</p>';
   }
 

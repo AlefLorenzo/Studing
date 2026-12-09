@@ -594,72 +594,221 @@
       '<p class="footer-note">A plataforma não hospeda cópias dos livros. Procure edições legítimas em bibliotecas, livrarias e acervos autorizados.</p>';
   }
 
+  function analyzeEssayText(theme, essayText) {
+    const text = String(essayText || "").trim();
+    const lines = text ? text.split(/\r?\n/).filter(line => line.trim()) : [];
+    const paragraphs = text ? text.split(/\n\s*\n/).map(part => part.trim()).filter(Boolean) : [];
+    const words = text.match(/[A-Za-zÀ-ÿ0-9]+(?:[-'][A-Za-zÀ-ÿ0-9]+)*/g) || [];
+    const lower = text.toLocaleLowerCase("pt-BR");
+    const stopWords = new Set(("para como mais muito muita muitas muitos uma umas uns um de da do das dos no na nos nas em por com sem que se ao aos à às o a os as e ou mas porque pois ser ter estar foi são é isso essa esse este esta esse sua seu suas seus eles elas entre sobre também já ainda quando onde qual quais pelo pela pelos pelas".split(/\s+/)));
+    const themeWords = (String(theme || "").toLocaleLowerCase("pt-BR").match(/[a-zà-ÿ]{4,}/g) || [])
+      .filter(word => !stopWords.has(word));
+    const missingThemeWords = [...new Set(themeWords)].filter(word => !lower.includes(word));
+    const connectors = ["além disso","por outro lado","contudo","entretanto","portanto","desse modo","assim","por conseguinte","uma vez que","visto que","em razão de","sob esse viés","nesse sentido","por exemplo","consequentemente","todavia","além do mais"];
+    const connectorCount = connectors.reduce((sum, term) => sum + (lower.split(term).length - 1), 0);
+    const evidenceTerms = ["segundo","conforme","de acordo com","pesquisa","levantamento","dado","dados","artigo","lei","constituição","obra","estudo","relatório","exemplo","pesquisador","historiador","filósofo"];
+    const evidenceFound = evidenceTerms.filter(term => lower.includes(term));
+    const thesisTerms = ["é necessário","é preciso","defendo","considera-se","torna-se evidente","é fundamental","deve ser","deve-se","constitui","representa um desafio","é um problema"];
+    const thesisFound = thesisTerms.filter(term => lower.includes(term));
+    const proposalTerms = ["deve","devem","precisa","precisam","cabe ao","cabe à","é necessário","por meio de","a fim de","para que","com o objetivo de","implementar","fortalecer","ampliar","garantir"];
+    const lastParagraph = (paragraphs[paragraphs.length - 1] || lines.slice(-5).join(" ")).toLocaleLowerCase("pt-BR");
+    const proposalFound = proposalTerms.filter(term => lastParagraph.includes(term));
+    const frequencies = new Map();
+    for (const word of words) {
+      const token = word.toLocaleLowerCase("pt-BR");
+      if (token.length < 5 || stopWords.has(token)) continue;
+      frequencies.set(token, (frequencies.get(token) || 0) + 1);
+    }
+    const repeatedWords = [...frequencies.entries()].filter(([, count]) => count >= 4).sort((a,b) => b[1]-a[1]).slice(0,5);
+    const feedback = [];
+    if (lines.length < 20) feedback.push({kind:"attention",title:"Extensão abaixo do limite",detail:"O rascunho tem " + lines.length + " linhas digitadas. A UNEB 2027 estabelece de 20 a 30 linhas; desenvolva as ideias sem repetir conteúdo apenas para preencher espaço."});
+    else if (lines.length > 30) feedback.push({kind:"attention",title:"Extensão acima do limite",detail:"O rascunho tem " + lines.length + " linhas digitadas. Revise repetições e priorize as informações que realmente sustentam sua tese."});
+    else feedback.push({kind:"good",title:"Extensão dentro da faixa",detail:"O texto tem " + lines.length + " linhas digitadas, dentro da faixa de 20 a 30. A contagem real na folha pode variar com a letra e a diagramação."});
+    if (paragraphs.length >= 3 && paragraphs.length <= 6) feedback.push({kind:"good",title:"Parágrafos identificados",detail:"Foram identificados " + paragraphs.length + " blocos de parágrafo separados por linha em branco. Confira se cada um tem uma função clara."});
+    else feedback.push({kind:"attention",title:"Revise a divisão dos parágrafos",detail:"Foram identificados " + paragraphs.length + " blocos. Separe introdução, desenvolvimento e conclusão com uma linha em branco no editor e verifique se cada parágrafo desenvolve uma ideia central."});
+    if (themeWords.length) {
+      if (!missingThemeWords.length) feedback.push({kind:"good",title:"Vocabulário do tema aparece no texto",detail:"As principais palavras do tema informado aparecem no rascunho. Isso é apenas uma verificação lexical; não comprova, por si só, que o comando foi respondido."});
+      else feedback.push({kind:"attention",title:"Confira a aderência ao recorte",detail:"Alguns termos centrais do tema não foram encontrados literalmente: " + missingThemeWords.slice(0,6).join(", ") + ". Eles podem estar expressos por sinônimos, mas confira se o texto discute todos os aspectos pedidos."});
+    }
+    if (thesisFound.length) feedback.push({kind:"good",title:"Há marcas linguísticas de posicionamento",detail:"O sistema encontrou expressões como " + thesisFound.slice(0,3).join(", ") + ". Leia a introdução e confirme se elas formam uma tese específica, discutível e ligada ao tema."});
+    else feedback.push({kind:"attention",title:"Verifique se a tese está explícita",detail:"A busca não encontrou alguns marcadores comuns de posicionamento. Sua tese pode estar escrita de outra forma; confira se o leitor consegue identificar claramente o que você defende."});
+    if (connectorCount >= 3) feedback.push({kind:"good",title:"Há conectores identificáveis",detail:"Foram encontrados " + connectorCount + " usos de conectores da lista de verificação. Confira se cada um expressa a relação lógica correta; quantidade não substitui coesão."});
+    else feedback.push({kind:"attention",title:"Revise as relações entre as ideias",detail:"Poucos conectores da lista foram encontrados. Verifique se a relação entre causa, consequência, contraste, explicação e conclusão está clara. Não acrescente conectivos mecanicamente."});
+    if (evidenceFound.length) feedback.push({kind:"good",title:"Existem marcas de sustentação",detail:"O texto contém referências como " + evidenceFound.slice(0,4).join(", ") + ". Verifique se cada dado, lei, obra ou exemplo é correto e realmente explica o argumento."});
+    else feedback.push({kind:"attention",title:"Procure sustentar as afirmações",detail:"Não foram identificadas marcas explícitas de dados, fontes, exemplos ou repertório. Um argumento pode usar raciocínio próprio, mas precisa de explicação e sustentação suficiente."});
+    if (proposalFound.length) feedback.push({kind:"good",title:"A conclusão contém marcas de encaminhamento",detail:"Foram encontradas expressões como " + proposalFound.slice(0,4).join(", ") + ". Verifique se o encaminhamento responde aos argumentos e é viável, específico e coerente."});
+    else feedback.push({kind:"attention",title:"Revise a conclusão",detail:"A última parte não apresentou marcadores frequentes de encaminhamento. A UNEB avalia a capacidade de concluir com propostas coerentes; confira se seu fechamento responde ao problema discutido."});
+    if (repeatedWords.length) feedback.push({kind:"attention",title:"Observe repetições lexicais",detail:"Palavras que aparecem quatro vezes ou mais: " + repeatedWords.map(([word,count]) => word + " (" + count + ")").join(", ") + ". Algumas repetições são necessárias; troque apenas as que prejudicam a fluidez."});
+    else feedback.push({kind:"good",title:"Nenhuma repetição excessiva detectada por esta regra",detail:"A busca não encontrou palavras de conteúdo repetidas quatro vezes ou mais. Ainda revise retomadas, pronomes e sinônimos."});
+    return {
+      stats:{lines:lines.length,words:words.length,paragraphs:paragraphs.length,connectors:connectorCount,evidence:evidenceFound.length},
+      feedback,
+      limitations:"Este diagnóstico é local e heurístico: identifica sinais de estrutura e vocabulário, mas não compreende integralmente o sentido, não confirma fatos, não corrige ortografia como um revisor humano e não atribui nota oficial."
+    };
+  }
+
+  function renderEssayReview(review) {
+    if (!review) return "";
+    const stats = review.analysis.stats;
+    const savedScores = review.rubricScores || [0,0,0,0];
+    const rubric = DATA.essayWorkshop.examContract.rubric;
+    const feedback = review.analysis.feedback.map(item =>
+      '<article class="essay-feedback-item ' + (item.kind === "good" ? "is-good" : "is-attention") + '">' +
+      '<strong>' + escapeHtml(item.title) + '</strong><p>' + escapeHtml(item.detail) + '</p></article>'
+    ).join("");
+    const scoreBlock = review.rubricTotal === undefined ? "" :
+      '<div class="essay-score-result"><span>Sua autoavaliação orientativa</span><strong>' + review.rubricTotal.toFixed(1).replace(".", ",") + ' / 10,0</strong><small>Nota preenchida por você; não é uma nota automática nem oficial.</small></div>';
+    return '<section class="essay-review-panel" id="essay-review-result"><div class="eyebrow">Relatório do rascunho</div>' +
+      '<h2>' + escapeHtml(review.title) + '</h2>' +
+      '<div class="essay-review-stats"><div><strong>' + stats.lines + '</strong><span>linhas digitadas</span></div><div><strong>' + stats.words + '</strong><span>palavras</span></div><div><strong>' + stats.paragraphs + '</strong><span>parágrafos detectados</span></div><div><strong>' + stats.connectors + '</strong><span>conectores encontrados</span></div></div>' +
+      '<h3>O que merece sua atenção</h3><div class="essay-feedback-list">' + feedback + '</div>' +
+      '<div class="essay-limitation-note">' + escapeHtml(review.analysis.limitations) + '</div>' +
+      '<details class="essay-self-rubric"><summary>Preencher minha autoavaliação pelo barema da UNEB</summary><div class="essay-rubric-inputs">' +
+      rubric.map((item,index) => '<label><span><strong>' + escapeHtml(item[0]) + '</strong><small>Máximo: ' + item[1].toFixed(1).replace(".",",") + '</small></span><input type="number" id="essay-rubric-' + index + '" min="0" max="' + item[1] + '" step="0.5" value="' + (Number(savedScores[index]) || 0) + '"></label>').join("") +
+      '</div><button class="button essay-score-button" data-action="score-essay">Somar minha autoavaliação</button>' + scoreBlock + '</details></section>';
+  }
+
   function renderEssay() {
     setBreadcrumb("Estudar / Redação");
     const workshop = DATA.essayWorkshop;
+    const library = DATA.essayLibrary || { essays: [], sourceUrl: "", sourceNote: "" };
     const rubric = workshop.examContract.rubric;
     const selectedType = workshop.types.find(item => item.id === selectedEssayFormat) || workshop.types[0];
     const perspective = workshop.perspectives.find(item => item.id === selectedEssayPerspective) || workshop.perspectives[0];
     const typeCards = workshop.types.map(item =>
       '<button class="essay-type-card ' + (item.id === selectedType.id ? "active" : "") + '" data-action="essay-format" data-id="' + attr(item.id) + '">' +
-      '<span class="essay-type-kicker">' + (item.id === "dissertativo" ? "PRIORIDADE NA PROVA" : "AMPLIAÇÃO DE REPERTÓRIO") + '</span>' +
+      '<span class="essay-type-kicker">' + (item.id === "dissertativo" ? "FORMATO PRIORITÁRIO" : "CONHECIMENTO TEXTUAL") + '</span>' +
       '<strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.role) + '</span></button>'
     ).join("");
-    const typeDetails = '<section class="panel lesson-section essay-detail"><div class="eyebrow">Tipo textual selecionado</div><h2>' + escapeHtml(selectedType.name) + '</h2>' +
-      '<p>' + escapeHtml(selectedType.purpose) + '</p><div class="explain-grid">' +
-      selectedType.structure.map((item, index) => '<div class="explain-card"><span class="pill">Etapa ' + (index + 1) + '</span><p>' + escapeHtml(item) + '</p></div>').join("") +
-      '</div><div class="source-note" style="margin-top:13px"><strong>Exemplo:</strong> ' + escapeHtml(selectedType.example) + '<br><br><strong>Perspectiva:</strong> ' + escapeHtml(selectedType.perspective) + '</div></section>';
+    const typeDetails = '<section class="essay-reading-block essay-detail"><div class="eyebrow">Tipo textual selecionado</div><h2>' + escapeHtml(selectedType.name) + '</h2>' +
+      '<p>' + escapeHtml(selectedType.purpose) + '</p><ol class="essay-steps">' +
+      selectedType.structure.map(item => '<li>' + escapeHtml(item) + '</li>').join("") +
+      '</ol><div class="essay-note"><strong>Exemplo de aplicação:</strong> ' + escapeHtml(selectedType.example) + '<p><strong>Perspectiva:</strong> ' + escapeHtml(selectedType.perspective) + '</p></div></section>';
     const perspectiveButtons = workshop.perspectives.map(item =>
       '<button class="filter-chip ' + (item.id === perspective.id ? "active" : "") + '" data-action="essay-perspective" data-id="' + attr(item.id) + '">' + escapeHtml(item.name) + '</button>'
     ).join("");
     const lineStudy = workshop.lineModel.paragraphs.map((paragraph, paragraphIndex) =>
-      '<section class="panel lesson-section"><div class="line-paragraph-heading"><span class="pill">Parágrafo ' + (paragraphIndex + 1) + '</span><h3>' + escapeHtml(paragraph.label) + '</h3></div>' +
+      '<details class="essay-model-paragraph"><summary><span class="line-number">0' + (paragraphIndex + 1) + '</span><strong>' + escapeHtml(paragraph.label) + '</strong><small>' + paragraph.lines.length + ' linhas · analisar</small></summary><div>' +
       paragraph.lines.map((line, lineIndex) => {
         const number = workshop.lineModel.paragraphs.slice(0, paragraphIndex).reduce((sum, previous) => sum + previous.lines.length, 0) + lineIndex + 1;
-        return '<details class="line-study"><summary><span class="line-number">' + String(number).padStart(2, "0") + '</span><span class="line-text">' + escapeHtml(line[0]) + '</span><span class="line-open">Analisar</span></summary>' +
-          '<div class="line-analysis"><strong>Função desta linha</strong><p>' + escapeHtml(line[1]) + '</p></div></details>';
-      }).join("") + '</section>'
+        return '<details class="line-study"><summary><span class="line-number">' + String(number).padStart(2, "0") + '</span><span class="line-text">' + escapeHtml(line[0]) + '</span><span class="line-open">Ver comentário</span></summary>' +
+          '<div class="line-analysis"><strong>Função e intenção</strong><p>' + escapeHtml(line[1]) + '</p></div></details>';
+      }).join("") + '</div></details>'
     ).join("");
-    const drafts = state.essayDrafts.length ? '<section class="panel lesson-section"><h2>Seus rascunhos</h2>' +
-      state.essayDrafts.slice().reverse().map((draft, index) => {
+    const essayCards = library.essays.map((essay,index) =>
+      '<details class="essay-reference-card" data-year="' + essay.year + '" data-search="' + attr((essay.author + " " + essay.theme + " " + essay.repertoire + " " + essay.opening).toLocaleLowerCase("pt-BR")) + '">' +
+      '<summary><span class="essay-reference-number">' + String(index + 1).padStart(2,"0") + '</span><span class="essay-reference-main"><strong>' + escapeHtml(essay.author) + '</strong><small>ENEM ' + essay.year + ' · ' + escapeHtml(essay.repertoire) + '</small></span><span class="essay-reference-score">1000 ENEM</span></summary>' +
+      '<div class="essay-reference-body"><p class="essay-reference-theme"><strong>Tema:</strong> ' + escapeHtml(essay.theme) + '</p>' +
+      '<p><strong>Abordagem de abertura:</strong> ' + escapeHtml(essay.opening) + '</p>' +
+      '<p><strong>O que observar:</strong> ' + escapeHtml(essay.strength) + '</p>' +
+      '<p><strong>Pergunta de análise:</strong> ' + escapeHtml(essay.studyQuestion) + '</p>' +
+      '<p class="essay-reference-caution"><strong>Cuidado ao adaptar:</strong> ' + escapeHtml(essay.watchOut) + '</p>' +
+      '<a href="' + attr(essay.url) + '" target="_blank" rel="noopener">Ler redação integral e comentários publicados ↗</a></div></details>'
+    ).join("");
+    const drafts = state.essayDrafts.length ? '<section class="essay-reading-block"><h2>Seus rascunhos guardados</h2>' +
+      state.essayDrafts.slice().reverse().map((draft,index) => {
         const originalIndex = state.essayDrafts.length - 1 - index;
-        return '<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>' + escapeHtml(draft.title) + '</strong><span>' + new Date(draft.updatedAt).toLocaleString("pt-BR") + ' · ' + draft.text.length + ' caracteres</span></div><button class="button outline small" data-action="load-essay" data-index="' + originalIndex + '">Abrir</button></div>';
+        return '<div class="essay-draft-row"><div><strong>' + escapeHtml(draft.title) + '</strong><small>' + new Date(draft.updatedAt).toLocaleString("pt-BR") + ' · ' + draft.text.length + ' caracteres</small></div><button class="button outline small" data-action="load-essay" data-index="' + originalIndex + '">Abrir</button></div>';
       }).join("") + '</section>' : "";
+    const lastReview = state.essayReviews?.[0] || null;
+    const reviewHtml = renderEssayReview(lastReview);
+    const reviewFilter = '<div class="essay-library-tools"><input id="essayLibrarySearch" type="search" placeholder="Buscar por autor, tema ou repertório..." aria-label="Buscar redação">' +
+      '<select id="essayLibraryYear" aria-label="Filtrar por ano"><option>Todos</option><option>2023</option><option>2022</option><option>2021</option><option>2019</option></select>' +
+      '<span id="essayLibraryCount">' + library.essays.length + ' redações</span></div>';
 
-    app.innerHTML =
-      '<div class="page-heading"><div><div class="eyebrow">Oficina de escrita</div><h1>Laboratório de Redação</h1><p class="subheading">Aprenda a planejar, argumentar, organizar cada parágrafo e revisar um texto. O objetivo é construir uma resposta própria, não decorar um modelo.</p></div><span class="pill ready">Método orientado pela UNEB</span></div>' +
-      '<section class="panel essay-contract"><div class="eyebrow">Primeiro: entenda o formato da prova</div><h2>' + escapeHtml(workshop.examContract.title) + '</h2><p>' + escapeHtml(workshop.examContract.summary) + '</p>' +
-      '<div class="essay-contract-grid">' + workshop.examContract.points.map((point, index) => '<div class="essay-contract-item"><span>' + (index + 1) + '</span><p>' + escapeHtml(point) + '</p></div>').join("") + '</div>' +
-      '<div class="source-note"><strong>Atenção:</strong> ' + escapeHtml(workshop.examContract.caveat) + '</div></section>' +
-      '<div class="section-title"><div><h2>Tipos textuais: aprenda a diferença</h2><p>A prova pede um formato específico; conhecer outros tipos ajuda a interpretar textos e desenvolver recursos de escrita.</p></div></div>' +
-      '<div class="essay-type-grid">' + typeCards + '</div>' + typeDetails +
-      '<section class="panel lesson-section"><div class="eyebrow">Gêneros textuais</div><h2>Tipo textual não é a mesma coisa que gênero</h2><p>O tipo indica a organização predominante do texto. O gênero é uma forma social de comunicação, com finalidade, público e convenções próprias. Um artigo de opinião, por exemplo, costuma ser argumentativo; uma reportagem pode combinar exposição, narração e descrição.</p>' +
-      '<div class="essay-genre-grid">' + workshop.genres.map(genre => '<article class="essay-genre-card"><strong>' + escapeHtml(genre.name) + '</strong><p>' + escapeHtml(genre.detail) + '</p><span>' + escapeHtml(genre.use) + '</span></article>').join("") + '</div></section>' +
-      '<section class="panel lesson-section"><div class="eyebrow">Perspectivas argumentativas</div><h2>O mesmo tema pode ser analisado por vários ângulos</h2><p>Escolha uma perspectiva para estudar como ela produz uma tese e quais argumentos podem sustentá-la.</p>' +
-      '<div class="filter-row">' + perspectiveButtons + '</div>' +
-      '<div class="perspective-panel"><h3>' + escapeHtml(perspective.name) + '</h3><p><strong>Pergunta orientadora:</strong> ' + escapeHtml(perspective.question) + '</p>' +
-      '<div class="source-note"><strong>Tese possível:</strong> ' + escapeHtml(perspective.thesis) + '</div><h4>Linhas de argumentação</h4><ol>' +
-      perspective.arguments.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol><p class="caution-text"><strong>Cuidado com simplificações:</strong> ' + escapeHtml(perspective.caution) + '</p></div></section>' +
-      '<section class="panel lesson-section"><div class="eyebrow">Aberturas diferentes</div><h2>Quatro maneiras de iniciar sem usar uma fórmula decorada</h2>' +
-      '<div class="intro-alternative-grid">' + workshop.introductionAlternatives.map(item => '<article class="intro-alternative"><span class="pill">' + escapeHtml(item.perspective) + '</span><p>“' + escapeHtml(item.text) + '”</p><small>' + escapeHtml(item.explanation) + '</small></article>').join("") + '</div></section>' +
-      '<div class="section-title"><div><h2>Redação comentada linha por linha</h2><p>Exemplo autoral de 22 linhas sobre o tema oficial da UNEB 2026. Abra cada linha para entender sua função.</p></div><span class="pill">22 linhas</span></div>' +
-      '<section class="panel lesson-section model-intro"><div class="eyebrow">Tema de treino baseado na proposta oficial de 2026</div><h2>' + escapeHtml(workshop.lineModel.theme) + '</h2><p>' + escapeHtml(workshop.lineModel.note) + '</p><div class="line-count-badge">22 <span>linhas de exemplo</span></div></section>' +
-      lineStudy +
-      '<section class="panel lesson-section"><div class="eyebrow">Barema do edital</div><h2>Como a redação é avaliada</h2><p>Use os critérios como lista de verificação durante a revisão, sem transformar a escrita em uma fórmula rígida.</p>' +
-      rubric.map(item => '<div class="rubric-row"><span>' + escapeHtml(item[0]) + '</span><strong>' + item[1].toFixed(1).replace(".", ",") + '</strong><div class="rubric-bar"><span style="width:' + (item[1] * 10) + '%"></span></div></div>').join("") +
-      '<div class="rubric-total"><strong>Total</strong><strong>10,0 pontos</strong></div></section>' +
-      '<section class="panel lesson-section"><div class="eyebrow">Temas de edições anteriores</div><h2>Treine com propostas reais</h2><div class="past-paper-grid">' +
-      workshop.practiceThemes.map(item => '<article class="resource-card"><span class="pill">' + escapeHtml(item.year) + '</span><strong>' + escapeHtml(item.theme) + '</strong><span>' + escapeHtml(item.focus) + '</span><a href="' + attr(item.url) + '" target="_blank" rel="noopener">Abrir caderno oficial ↗</a></article>').join("") +
+    app.innerHTML = '<div class="essay-page">' +
+      '<header class="essay-page-heading"><div><div class="eyebrow">Oficina de escrita e argumentação</div><h1>Aprenda a pensar, planejar e escrever.</h1>' +
+      '<p>Estude redações reais de alto desempenho, compreenda como os argumentos são construídos e desenvolva um texto próprio para qualquer tema — sem depender de fórmulas decoradas.</p></div>' +
+      '<div class="essay-heading-meta"><strong>' + library.essays.length + '</strong><span>redações reais<br>para analisar</span></div></header>' +
+      '<nav class="essay-section-nav" aria-label="Seções da oficina"><a href="#essay-method">Método</a><a href="#essay-types">Tipos de texto</a><a href="#essay-library">30 redações</a><a href="#essay-model">Modelo comentado</a><a href="#essay-practice">Treinar e corrigir</a></nav>' +
+
+      '<section class="essay-exam-contract" id="essay-exam"><div class="eyebrow">O que vale na sua prova</div><h2>A redação da UNEB tem um barema próprio.</h2>' +
+      '<p>O Vestibular UNEB 2027 avalia a redação de 0 a 10 pontos. Use os quatro critérios oficiais como guia principal da sua escrita e revisão.</p>' +
+      '<div class="essay-rubric-grid">' + rubric.map(item => '<div class="essay-rubric-card"><strong>' + item[1].toFixed(1).replace(".",",") + '</strong><span>' + escapeHtml(item[0]) + '</span></div>').join("") + '</div>' +
+      '<div class="essay-exam-rules"><p><strong>Extensão:</strong> 20 a 30 linhas.</p><p><strong>Risco de nota zero:</strong> fuga ao tema, texto pré-fabricado, verso, ilegibilidade e outras situações descritas no edital.</p><p><strong>Regra de ouro:</strong> responda exatamente ao comando; não tente encaixar uma redação memorizada.</p></div>' +
+      '<a href="https://editais.uneb.br/edital_082_2026" target="_blank" rel="noopener">Consultar Edital UNEB 2027 ↗</a></section>' +
+
+      '<section class="essay-reading-block" id="essay-method"><div class="eyebrow">Método transferível</div><h2>Como começar uma redação sobre qualquer tema</h2>' +
+      '<p class="essay-section-lead">O segredo não é decorar uma introdução. É transformar o comando em uma pergunta, responder com uma tese e provar essa tese em etapas.</p>' +
+      '<div class="essay-method-list">' +
+      '<details open><summary><span>01</span><strong>Leia o tema e descubra o recorte</strong></summary><div><p>Separe o assunto geral do que a proposta realmente pergunta. Marque o grupo social, o lugar, o período, o problema e o verbo do comando: discutir, analisar, explicar, avaliar ou propor.</p><p><strong>Perguntas:</strong> Sobre quem? Onde? Qual aspecto? O comando quer causas, consequências, desafios, importância, soluções ou uma combinação?</p></div></details>' +
+      '<details><summary><span>02</span><strong>Converta o comando em uma pergunta central</strong></summary><div><p>Exemplo de tema amplo: “acesso à leitura”. Pergunta possível: “Quais fatores impedem que pessoas de diferentes territórios tenham acesso contínuo a livros e bibliotecas?” A pergunta dá direção ao texto.</p></div></details>' +
+      '<details><summary><span>03</span><strong>Escolha uma tese que responda ao recorte</strong></summary><div><p>A tese precisa apresentar uma posição, não apenas repetir o tema. Exemplo: “A desigualdade de acesso à leitura decorre da distribuição territorial insuficiente de bibliotecas e da ausência de políticas contínuas de mediação”.</p><p>Essa tese anuncia dois eixos que podem ser desenvolvidos separadamente.</p></div></details>' +
+      '<details><summary><span>04</span><strong>Escolha dois argumentos diferentes, mas conectados</strong></summary><div><p>Use ângulos que ajudem a explicar o problema: histórico, institucional, educacional, econômico, cultural, tecnológico, ambiental ou territorial. Evite dois parágrafos que repetem a mesma causa com palavras diferentes.</p></div></details>' +
+      '<details><summary><span>05</span><strong>Construa cada parágrafo por raciocínio</strong></summary><div><p><strong>Afirmação:</strong> apresente a ideia central. <strong>Explicação:</strong> mostre o mecanismo e por que ocorre. <strong>Sustentação:</strong> use dado confiável, fato histórico, conceito, obra ou exemplo. <strong>Análise:</strong> explique o que a evidência demonstra. <strong>Vínculo:</strong> conecte o parágrafo à tese.</p></div></details>' +
+      '<details><summary><span>06</span><strong>Conclua respondendo ao que foi discutido</strong></summary><div><p>A conclusão precisa fechar a linha de raciocínio e, quando pertinente ao tema, apresentar propostas coerentes com as causas analisadas. Diga quem pode agir, o que deve fazer e como isso responde ao problema. Não acrescente uma solução desconectada dos argumentos.</p></div></details>' +
       '</div></section>' +
-      '<section class="panel lesson-section"><div class="eyebrow">Sua vez</div><h2>Escreva e acompanhe as linhas</h2><p>Use Enter para iniciar cada nova linha. A contagem é uma estimativa baseada nas quebras de linha digitadas; a quantidade real depende da letra e da folha oficial.</p>' +
-      '<label class="field-label" for="essayTitle">Tema do treino</label><input id="essayTitle" class="essay-input" placeholder="Digite o tema da sua redação">' +
-      '<label class="field-label" for="essayText">Seu texto</label><textarea id="essayText" class="essay-editor" rows="16" placeholder="Escreva sua introdução, seus argumentos e sua conclusão..."></textarea>' +
-      '<div class="essay-editor-footer"><span id="essayLineInfo" class="line-counter">0 linhas digitadas · meta de treino: 20–30</span><span id="essayWordInfo" class="word-counter">0 palavras</span></div>' +
-      '<div class="essay-editor-actions"><button class="button" data-action="save-essay">Salvar rascunho</button><button class="button secondary" data-action="clear-essay">Limpar campos</button></div>' +
-      '<div class="source-note" style="margin-top:14px">A contagem automática não substitui a conferência manual. O site não atribui nota automática: a qualidade argumentativa exige revisão criteriosa.</div></section>' +
-      drafts +
-      '<div class="footer-note">Estude os tipos textuais para ampliar repertório, mas siga sempre o comando específico da proposta da UNEB.</div>';
+
+      '<section class="essay-reading-block" id="essay-argumentation"><div class="eyebrow">Explicar, expor e argumentar</div><h2>Qual é a diferença entre os modos de escrever?</h2>' +
+      '<div class="essay-comparison-list">' +
+      '<article><h3>Argumentar</h3><p>Defender uma tese discutível. Você assume uma posição, apresenta razões, explica relações, seleciona evidências e mostra por que elas sustentam sua conclusão.</p><strong>Estrutura do raciocínio:</strong><p>tese → argumento → explicação → evidência ou exemplo → análise → vínculo com a tese.</p></article>' +
+      '<article><h3>Explicar</h3><p>Tornar um processo compreensível. Você define o fenômeno, mostra como funciona, identifica causas, etapas e consequências. A explicação pode aparecer dentro de um texto argumentativo para sustentar uma afirmação.</p><strong>Estrutura do raciocínio:</strong><p>fenômeno → definição → mecanismo → causa e consequência → exemplo → síntese.</p></article>' +
+      '<article><h3>Expor</h3><p>Organizar informações com clareza, sem necessariamente defender uma posição. É útil para apresentar conceitos, classificações, dados e contexto. Se o comando exigir posicionamento, acrescente uma tese.</p></article>' +
+      '<article><h3>Narrar, descrever e instruir</h3><p>Narrar é organizar acontecimentos; descrever é caracterizar; instruir é orientar ações. Esses modos podem aparecer em exemplos ou gêneros, mas não substituem o texto solicitado pelo comando da prova.</p></article>' +
+      '</div></section>' +
+
+      '<section class="essay-reading-block" id="essay-types"><div class="eyebrow">Tipos textuais e gêneros</div><h2>Conheça diferentes formas de organizar um texto</h2>' +
+      '<div class="essay-type-grid">' + typeCards + '</div>' + typeDetails +
+      '<details class="essay-method-detail"><summary>Perspectivas para desenvolver um argumento</summary><div><p>O mesmo tema pode ser examinado por mais de um ângulo. Escolha uma perspectiva que consiga demonstrar.</p><div class="filter-row">' + perspectiveButtons + '</div>' +
+      '<div class="perspective-panel"><h3>' + escapeHtml(perspective.name) + '</h3><p><strong>Pergunta orientadora:</strong> ' + escapeHtml(perspective.question) + '</p><p><strong>Tese possível:</strong> ' + escapeHtml(perspective.thesis) + '</p><h4>Linhas de argumentação</h4><ol>' + perspective.arguments.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol><p><strong>Cuidado:</strong> ' + escapeHtml(perspective.caution) + '</p></div></div></details>' +
+      '<details class="essay-method-detail"><summary>Gêneros textuais e quando aparecem</summary><div class="essay-genre-grid">' + workshop.genres.map(genre => '<article class="essay-genre-card"><strong>' + escapeHtml(genre.name) + '</strong><p>' + escapeHtml(genre.detail) + '</p><span>' + escapeHtml(genre.use) + '</span></article>').join("") + '</div></details>' +
+      '<details class="essay-method-detail"><summary>Quatro maneiras de abrir uma introdução sem decorar modelo</summary><div class="intro-alternative-grid">' + workshop.introductionAlternatives.map(item => '<article class="intro-alternative"><span class="pill">' + escapeHtml(item.perspective) + '</span><p>' + escapeHtml(item.text) + '</p><small>' + escapeHtml(item.explanation) + '</small></article>').join("") + '</div></details>' +
+      '</section>' +
+
+      '<section class="essay-reading-block" id="essay-library"><div class="eyebrow">Biblioteca de textos reais</div><h2>30 redações de nota 1000 para analisar</h2>' +
+      '<p class="essay-section-lead">São textos de participantes do ENEM divulgados nas cartilhas do INEP, com comentários de avaliação em suas fontes. Use-os para estudar repertório, tese, seleção de argumentos, coesão e conclusão. Eles não foram avaliados pelo barema da UNEB.</p>' +
+      reviewFilter + '<div class="essay-reference-list">' + essayCards + '</div>' +
+      '<p class="essay-library-source">' + escapeHtml(library.sourceNote) + ' <a href="' + attr(library.sourceUrl) + '" target="_blank" rel="noopener">Ver a coleção e suas fontes ↗</a></p></section>' +
+
+      '<section class="essay-reading-block" id="essay-model"><div class="eyebrow">Modelo autoral comentado</div><h2>Como cada parte contribui para a redação</h2>' +
+      '<p>' + escapeHtml(workshop.lineModel.theme) + '</p><p class="essay-section-lead">' + escapeHtml(workshop.lineModel.note) + '</p>' +
+      '<div class="essay-model-list">' + lineStudy + '</div></section>' +
+
+      '<section class="essay-practice-area" id="essay-practice"><div class="eyebrow">Seu laboratório de escrita</div><h2>Escreva, revise e acompanhe suas melhorias</h2>' +
+      '<p>Escolha um tema, escreva o texto e rode o diagnóstico local. Ele confere sinais de estrutura e vocabulário; não substitui uma leitura semântica feita por professor ou corretor.</p>' +
+      '<label class="field-label" for="essayTitle">Tema e comando da proposta</label><input id="essayTitle" class="essay-input" value="' + attr(essayWorkingDraft.title) + '" placeholder="Cole ou resuma aqui o tema e o que a proposta pede">' +
+      '<label class="field-label" for="essayText">Sua redação</label><textarea id="essayText" class="essay-editor" rows="18" placeholder="Escreva sua introdução, desenvolva os argumentos e conclua..." >' + escapeHtml(essayWorkingDraft.text) + '</textarea>' +
+      '<div class="essay-editor-footer"><span id="essayLineInfo" class="line-counter">0 linhas digitadas · meta: 20–30</span><span id="essayWordInfo" class="word-counter">0 palavras</span></div>' +
+      '<div class="essay-editor-actions"><button class="button" data-action="analyze-essay">Analisar meu rascunho</button><button class="button secondary" data-action="save-essay">Salvar rascunho</button><button class="button outline" data-action="clear-essay">Limpar</button></div>' +
+      '<div class="essay-correction-criteria"><h3>O que vou conferir na revisão</h3><ul><li>Se a tese responde ao tema e ao comando.</li><li>Se os argumentos são diferentes, explicados e sustentados.</li><li>Se os repertórios são pertinentes e interpretados.</li><li>Se a conclusão decorre do que foi discutido.</li><li>Se a escrita formal, a pontuação e a coesão favorecem a clareza.</li></ul></div>' +
+      '</section>' + reviewHtml + drafts +
+      '<p class="essay-final-note">A oficina reúne ferramentas de estudo e diagnóstico. Uma nota oficial só pode ser atribuída pela banca competente; a análise local não substitui uma correção humana completa.</p>' +
+      '</div>';
     updateEssayCounters();
+    filterEssayCards();
+  }
+
+  function filterEssayCards() {
+    const input = document.getElementById("essayLibrarySearch");
+    const yearSelect = document.getElementById("essayLibraryYear");
+    if (!input || !yearSelect) return;
+    const query = input.value.trim().toLocaleLowerCase("pt-BR");
+    const year = yearSelect.value;
+    const cards = [...document.querySelectorAll(".essay-reference-card")];
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesYear = year === "Todos" || card.dataset.year === year;
+      const matchesText = !query || card.dataset.search.includes(query);
+      card.hidden = !(matchesYear && matchesText);
+      if (!card.hidden) visible++;
+    });
+    const count = document.getElementById("essayLibraryCount");
+    if (count) count.textContent = visible + " de " + cards.length + " redações";
+  }
+
+  function analyzeEssayDraft() {
+    const title = document.getElementById("essayTitle")?.value.trim() || "Redação sem tema informado";
+    const text = document.getElementById("essayText")?.value.trim() || "";
+    if (text.length < 40) {
+      showToast("Escreva mais do texto antes de analisar.");
+      return;
+    }
+    essayWorkingDraft = { title, text };
+    const review = { title, text, updatedAt: new Date().toISOString(), analysis: analyzeEssayText(title, text) };
+    state.essayReviews = [review, ...(state.essayReviews || []).filter(item => item.title !== title || item.text !== text)].slice(0,10);
+    saveState();
+    renderEssay();
+    document.getElementById("essay-review-result")?.scrollIntoView({ behavior:"smooth", block:"start" });
   }
 
   function updateEssayCounters() {

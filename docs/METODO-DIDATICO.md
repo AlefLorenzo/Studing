@@ -88,7 +88,7 @@ As redações reais de nota máxima do ENEM são materiais comparativos. Cada re
 
 ### Leitura integral antes da correção
 
-Os modelos autorais completos devem aparecer antes de seus comentários. A sequência pedagógica é:
+Os modelos autorais completos devem aparecer antes de seus comentários. A biblioteca interna oferece 30 modelos integrais, selecionados por tema em um seletor compacto. A sequência pedagógica é:
 1. apresentar o tema e a redação inteira, em texto contínuo;
 2. destacar discretamente uma frase importante em cada parágrafo;
 3. convidar o estudante a identificar tese, argumentos e conclusão antes de consultar a análise;
@@ -96,7 +96,7 @@ Os modelos autorais completos devem aparecer antes de seus comentários. A sequ�
 
 A oficina mantém duas categorias separadas:
 - **Referências reais:** redações de participantes publicadas por fontes externas; o texto integral é lido na fonte original e a plataforma apresenta ficha de análise própria.
-- **Modelos autorais integrais:** textos didáticos inéditos que podem ser exibidos por completo dentro do site e comentados em seguida. Nunca devem ser apresentados como redações reais de nota máxima.
+- **Modelos autorais integrais:** 30 textos didáticos inéditos disponíveis por inteiro dentro do site, com introdução, dois desenvolvimentos e conclusão. Cada parágrafo tem trecho destacado, explicação de sua função e sugestão de aprimoramento. Nunca devem ser apresentados como redações reais de nota máxima.
 
 A análise de referência pergunta:
 - que movimento de introdução foi usado e como chega ao recorte;

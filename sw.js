@@ -1,4 +1,4 @@
-const CACHE_NAME = "uneb-prepara-v8";
+const CACHE_NAME = "uneb-prepara-v9";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const APP_FILES = [
   "./assets/js/advanced.js",
   "./assets/js/essay-research.js",
   "./assets/js/essay-models.js",
+  "./assets/js/essay-models-extra.js",
   "./assets/js/math-render.js",
   "./assets/js/lesson-standard.js",
   "./assets/js/learning.js",

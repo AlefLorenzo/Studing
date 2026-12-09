@@ -2429,3 +2429,117 @@ h1,h2,h3,h4 { font-family: Manrope, "DM Sans", sans-serif; }
     grid-column: 2;
   }
 }
+
+
+
+/* Notação matemática compacta: frações empilhadas e operadores alinhados */
+.formula-equation {
+  min-height: 76px;
+  align-items: center;
+  gap: 18px;
+}
+.formula-equation > span:first-child {
+  flex: 0 0 auto;
+}
+.formula-equation .math-display {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  color: #f2fbf6;
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+  font-size: clamp(19px, 2.1vw, 25px);
+  font-weight: 500;
+  line-height: 1.25;
+  font-variant-numeric: lining-nums;
+}
+.math-display {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 .15em;
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+  font-size: 1.08em;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+}
+.math-line {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.math-operator {
+  display: inline-block;
+  padding: 0 .12em;
+  font: inherit;
+}
+.math-group {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.math-delimiter {
+  display: inline-block;
+  padding: 0 .015em;
+}
+.math-fraction {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  justify-items: stretch;
+  align-items: center;
+  min-width: max-content;
+  margin: 0 .1em;
+  vertical-align: middle;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+.math-numerator {
+  display: block;
+  padding: 0 .22em .12em;
+  border-bottom: 1.25px solid currentColor;
+}
+.math-denominator {
+  display: block;
+  padding: .11em .22em 0;
+}
+.formula-reading-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 65px;
+  overflow-x: auto;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #f0f4ef;
+  color: #25483c;
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.35;
+  text-align: center;
+}
+.formula-reading-equation .math-display {
+  color: #25483c;
+}
+.formula-equation .math-fraction,
+.formula-reading-equation .math-fraction {
+  font-size: .98em;
+}
+@media(max-width:560px) {
+  .formula-equation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .formula-equation .math-display {
+    justify-content: flex-start;
+    width: 100%;
+    font-size: 21px;
+    overflow-x: auto;
+    padding: 3px 0 4px;
+  }
+  .formula-reading-equation {
+    justify-content: flex-start;
+    font-size: 19px;
+  }
+}

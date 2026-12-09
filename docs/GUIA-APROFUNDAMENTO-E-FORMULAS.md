@@ -1,5 +1,11 @@
 # Guia de aprofundamento e fórmulas
 
+## Padrão visual das fórmulas
+
+As expressões matemáticas devem ser exibidas em notação compacta, como em livros e cadernos: numerador e denominador em fração vertical quando houver divisão, parênteses preservados, expoentes e índices legíveis e operadores alinhados. Evite apresentar toda fração como texto corrido com uma barra simples quando ela puder ser organizada visualmente.
+
+O renderizador local transforma os campos de equação em estruturas HTML acessíveis, sem depender de CDN. A descrição textual da expressão permanece disponível para leitores de tela. Frações encadeadas, dentro de parênteses e em igualdades sucessivas devem continuar legíveis.
+
 ## Por que estudar a origem de uma fórmula?
 
 Uma fórmula é uma forma compacta de expressar uma relação. Para usá-la corretamente, o estudante precisa saber:

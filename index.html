@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f48">
+  <meta name="description" content="Plataforma local de estudos para o Vestibular UNEB 2027.">
+  <title>UNEB PREPARA — Aprenda, pratique e evolua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">UP</div>
+        <div>
+          <div class="brand-name">UNEB PREPARA</div>
+          <div class="brand-sub">Sua jornada de aprendizagem</div>
+        </div>
+      </div>
+      <nav aria-label="Navegação principal">
+        <div class="nav-label">Estudar</div>
+        <div class="nav-list">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Início</button>
+          <button class="nav-item" data-view="subjects"><span class="nav-icon">Aa</span>Matérias</button>
+          <button class="nav-item" data-view="revision"><span class="nav-icon">↻</span>Revisão</button>
+          <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>Biblioteca</button>
+          <button class="nav-item" data-view="essay"><span class="nav-icon">✎</span>Redação</button>
+        </div>
+        <div class="nav-label" style="margin-top:24px">Acompanhar</div>
+        <div class="nav-list">
+          <button class="nav-item" data-view="assessments"><span class="nav-icon">✓</span>Provas e simulados</button>
+          <button class="nav-item" data-view="performance"><span class="nav-icon">▥</span>Desempenho</button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Configurações</button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <strong>Preparação UNEB 2027</strong>
+        Conteúdo organizado a partir do edital. Plataforma independente.
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-nav-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+          <div class="mobile-brand">UNEB PREPARA</div>
+          <div class="breadcrumb" id="breadcrumb">Início / Painel de estudos</div>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-wrap" aria-label="Buscar matéria ou assunto">
+            <span class="search-symbol">⌕</span>
+            <input type="search" id="globalSearch" placeholder="Buscar matéria ou assunto..." autocomplete="off">
+          </label>
+          <button class="icon-button" id="exportButton" title="Exportar meu progresso" aria-label="Exportar progresso">⇩</button>
+        </div>
+      </header>
+      <div class="page-wrap" id="app" aria-live="polite">
+        <div class="empty-state">Carregando sua área de estudos…</div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol !== "file:") { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body>
+</html>

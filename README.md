@@ -4,7 +4,7 @@ Plataforma local de estudos para o Vestibular UNEB 2027.
 
 ## Estado do projeto
 
-Primeira versão funcional em desenvolvimento. O repositório foi iniciado com a estrutura do produto, catálogo do conteúdo programático e interface de estudo. O conteúdo didático será ampliado e revisado continuamente; um tópico no catálogo não deve ser confundido com uma aula completa já publicada.
+Primeira versão funcional publicada no repositório. Esta entrega inclui interface responsiva, catálogo de matérias e tópicos do edital, aulas didáticas iniciais, avaliações interativas, histórico local e backup/importação. O catálogo completo não deve ser confundido com aulas completas para todos os tópicos: os assuntos ainda não desenvolvidos aparecem identificados como roteiro do edital/em preparação.
 
 ## Como executar
 
@@ -48,7 +48,7 @@ Depois abra http://localhost:8000.
 - Avaliação final por assunto nos tópicos que já possuem questões cadastradas.
 - Registro de progresso, notas, favoritos e configurações no navegador (localStorage).
 - Biblioteca de links externos para estudo complementar.
-- Design responsivo para computador e celular.
+- Design responsivo para computador e celular.\n- Instalação como PWA e cache dos arquivos principais para acesso offline depois da primeira visita (em servidor local).\n- Teste de integridade do catálogo e das aulas com Node.js.
 
 ## Armazenamento e privacidade
 
@@ -65,7 +65,7 @@ O catálogo foi estruturado a partir do Anexo II (Conteúdo Programático) e Ane
 
 Os links de vídeos e materiais externos são sugestões de estudo, não endosso institucional. A plataforma é independente e não é mantida pela UNEB.
 
-## Próximas evoluções
+## Verificação rápida\n\nCom Node.js instalado, execute:\n\n\`\`\`bash\nnode tests/sanity.js\n\`\`\`\n\nO teste verifica identificadores únicos, referências entre aulas e tópicos, exemplos, questões, gabaritos, obras literárias e sintaxe do JavaScript principal.\n\n## Próximas evoluções
 
 - Ampliar as aulas completas em todos os tópicos.
 - Aumentar o banco de questões autorais e comentadas.

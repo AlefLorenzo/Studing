@@ -1,0 +1,18 @@
+{
+  "name": "UNEB PREPARA",
+  "short_name": "UNEB Prepara",
+  "description": "Plataforma local de estudos para o Vestibular UNEB 2027.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#102f48",
+  "icons": [
+    {
+      "src": "assets/icons/book.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

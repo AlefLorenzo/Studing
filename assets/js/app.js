@@ -1,0 +1,707 @@
+(function () {
+  "use strict";
+
+  const DATA = window.UNEB_STUDY_DATA;
+  const STORAGE_KEY = "uneb-prepara-progress-v1";
+  const app = document.getElementById("app");
+  const breadcrumb = document.getElementById("breadcrumb");
+  const searchInput = document.getElementById("globalSearch");
+  const toast = document.getElementById("toast");
+  const sidebar = document.getElementById("sidebar");
+
+  let view = "home";
+  let selectedSubject = null;
+  let selectedTopic = null;
+  let quiz = null;
+  let searchTerm = "";
+  let activeFilter = "Todas";
+  let toastTimer = null;
+
+  const defaultState = {
+    version: 1,
+    progress: {},
+    favorites: [],
+    attempts: [],
+    bookStatus: {},
+    essayDrafts: [],
+    language: "ingles",
+    targetScore: 80,
+    lastOpened: null,
+    settings: { compact: false }
+  };
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!saved || typeof saved !== "object") return structuredCloneSafe(defaultState);
+      return {
+        ...structuredCloneSafe(defaultState),
+        ...saved,
+        progress: saved.progress || {},
+        favorites: Array.isArray(saved.favorites) ? saved.favorites : [],
+        attempts: Array.isArray(saved.attempts) ? saved.attempts : [],
+        bookStatus: saved.bookStatus || {},
+        essayDrafts: Array.isArray(saved.essayDrafts) ? saved.essayDrafts : []
+      };
+    } catch (error) {
+      console.warn("Não foi possível ler o progresso salvo.", error);
+      return structuredCloneSafe(defaultState);
+    }
+  }
+
+  function structuredCloneSafe(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      showToast("Não foi possível salvar. Verifique o espaço de armazenamento do navegador.");
+      console.error(error);
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
+
+  function attr(value) { return escapeHtml(value); }
+
+  function allTopics() {
+    return DATA.subjects.flatMap(subject => subject.modules.flatMap(module =>
+      module.topics.map(topic => ({ ...topic, subject, module }))
+    ));
+  }
+
+  function findSubject(id) {
+    return DATA.subjects.find(subject => subject.id === id);
+  }
+
+  function findTopic(id) {
+    return allTopics().find(item => item.id === id);
+  }
+
+  function subjectStats(subject) {
+    const topics = subject.modules.flatMap(module => module.topics);
+    const completed = topics.filter(topic => state.progress[topic.id]?.completed).length;
+    const started = topics.filter(topic => state.progress[topic.id]?.started).length;
+    const scores = topics.map(topic => state.progress[topic.id]?.bestScore).filter(score => Number.isFinite(score));
+    return {
+      total: topics.length,
+      completed,
+      started,
+      percent: topics.length ? Math.round((completed / topics.length) * 100) : 0,
+      average: scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null
+    };
+  }
+
+  function overallStats() {
+    const topics = allTopics();
+    const completed = topics.filter(topic => state.progress[topic.id]?.completed).length;
+    const started = topics.filter(topic => state.progress[topic.id]?.started).length;
+    const ready = topics.filter(topic => !!DATA.lessons[topic.id]).length;
+    const attempts = state.attempts.length;
+    const scores = state.attempts.map(item => item.score);
+    const average = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+    return { total: topics.length, completed, started, ready, attempts, average };
+  }
+
+  function subjectIcon(subject) {
+    return '<span class="subject-icon" aria-hidden="true">' + escapeHtml(subject.icon || "•") + "</span>";
+  }
+
+  function subjectCard(subject) {
+    const stats = subjectStats(subject);
+    const badge = stats.percent === 100 ? "Concluída" : stats.started ? "Em andamento" : "Começar";
+    return '<button class="subject-card" data-action="open-subject" data-id="' + attr(subject.id) + '">' +
+      '<div class="subject-card-top">' + subjectIcon(subject) +
+      '<span class="subject-area">' + escapeHtml(subject.area) + "</span></div>" +
+      "<h3>" + escapeHtml(subject.name) + "</h3>" +
+      "<p>" + escapeHtml(subject.description) + "</p>" +
+      '<div class="progress-line"><span style="width:' + stats.percent + '%"></span></div>' +
+      '<div class="progress-meta"><span>' + stats.completed + " de " + stats.total + " assuntos dominados</span><strong>" + badge + "</strong></div>" +
+      "</button>";
+  }
+
+  function setView(nextView) {
+    view = nextView;
+    quiz = null;
+    selectedTopic = null;
+    selectedSubject = null;
+    searchTerm = "";
+    if (searchInput) searchInput.value = "";
+    sidebar.classList.remove("open");
+    updateNav();
+    render();
+  }
+
+  function updateNav() {
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.classList.toggle("active", button.dataset.view === view ||
+        (view === "subject" && button.dataset.view === "subjects") ||
+        (view === "topic" && button.dataset.view === "subjects"));
+    });
+  }
+
+  function setBreadcrumb(text) {
+    if (breadcrumb) breadcrumb.textContent = text;
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+
+  function markStarted(topicId) {
+    const current = state.progress[topicId] || {};
+    state.progress[topicId] = { ...current, started: true, lastOpened: new Date().toISOString() };
+    state.lastOpened = topicId;
+    saveState();
+  }
+
+  function markStudied(topicId) {
+    const current = state.progress[topicId] || {};
+    state.progress[topicId] = { ...current, started: true, studied: true, lastStudied: new Date().toISOString() };
+    saveState();
+    showToast("Estudo registrado. Faça a avaliação quando ela estiver disponível.");
+    render();
+  }
+
+  function toggleFavorite(topicId) {
+    if (state.favorites.includes(topicId)) {
+      state.favorites = state.favorites.filter(id => id !== topicId);
+      showToast("Assunto removido dos favoritos.");
+    } else {
+      state.favorites.push(topicId);
+      showToast("Assunto salvo nos favoritos.");
+    }
+    saveState();
+    render();
+  }
+
+  function render() {
+    updateNav();
+    if (view === "home") renderHome();
+    else if (view === "subjects") renderSubjects();
+    else if (view === "subject") renderSubject();
+    else if (view === "topic") renderTopic();
+    else if (view === "quiz") renderQuiz();
+    else if (view === "assessments") renderAssessments();
+    else if (view === "revision") renderRevision();
+    else if (view === "library") renderLibrary();
+    else if (view === "essay") renderEssay();
+    else if (view === "performance") renderPerformance();
+    else if (view === "settings") renderSettings();
+    else if (view === "search") renderSearch();
+    else renderHome();
+  }
+
+  function renderHome() {
+    const stats = overallStats();
+    const recent = state.lastOpened ? findTopic(state.lastOpened) : null;
+    const nextTopic = recent || allTopics().find(item => !state.progress[item.id]?.completed);
+    setBreadcrumb("Início / Painel de estudos");
+    const firstSubjects = DATA.subjects.slice(0, 6);
+    app.innerHTML =
+      '<section class="hero"><div><div class="eyebrow">Sua jornada começa aqui</div>' +
+      "<h1>Aprenda com calma.<br>Avance com confiança.</h1>" +
+      "<p>Estude os conteúdos do Vestibular UNEB 2027 em uma trilha organizada: do primeiro conceito aos exercícios de revisão. Seu progresso fica salvo neste navegador.</p>" +
+      '<button class="button" data-action="' + (nextTopic ? "open-topic" : "open-subjects") + '" data-id="' + (nextTopic ? attr(nextTopic.id) : "") + '">' +
+      (recent ? "Continuar de onde parei" : "Começar a estudar") + " →</button></div>" +
+      '<div class="hero-side"><div class="hero-stat"><strong>' + stats.total + '</strong><span>assuntos no programa catalogado</span></div>' +
+      '<div class="hero-stat"><strong>' + stats.ready + '</strong><span>aulas didáticas já incluídas nesta versão</span></div></div></section>' +
+      '<section class="stats-grid">' +
+      statCard("Assuntos dominados", stats.completed + " / " + stats.total, "Conclua aulas e avaliações", "✓") +
+      statCard("Em andamento", stats.started, "Assuntos que você já iniciou", "↗") +
+      statCard("Avaliações feitas", stats.attempts, "Tentativas registradas", "✎") +
+      statCard("Média das provas", stats.average === null ? "—" : stats.average + "%", "Considera suas avaliações realizadas", "∑") +
+      "</section>" +
+      '<div class="section-title"><div><h2>Continue sua preparação</h2><p>Escolha uma matéria para abrir os módulos e assuntos.</p></div><button class="text-link" data-view="subjects">Ver todas as matérias →</button></div>' +
+      '<section class="subject-grid">' + firstSubjects.map(subjectCard).join("") + "</section>" +
+      '<div class="grid-2" style="margin-top:20px">' +
+      '<section class="panel"><div class="panel-header"><h3>Última atividade</h3><span class="pill">Seu histórico</span></div>' +
+      (recent ? '<div class="activity-item"><span class="activity-dot"></span><div><strong>' + escapeHtml(recent.title) + '</strong><span>' + escapeHtml(recent.subject.name) + ' · último assunto aberto</span></div></div>' :
+      '<div class="empty-state">Seu histórico aparecerá aqui quando você abrir uma aula.</div>') +
+      '<div style="margin-top:13px"><button class="button secondary small" data-view="revision">Abrir minha revisão</button></div></section>' +
+      '<section class="panel"><div class="panel-header"><h3>Formato das provas</h3><span class="pill">Edital 2027</span></div>' +
+      '<div class="activity-list"><div class="activity-item"><span class="activity-dot"></span><div><strong>13/12/2026 · Primeiro dia</strong><span>Português/Literatura, língua estrangeira, Ciências Humanas e Redação · 4h30</span></div></div>' +
+      '<div class="activity-item"><span class="activity-dot"></span><div><strong>14/12/2026 · Segundo dia</strong><span>Matemática e Ciências da Natureza · 4h</span></div></div></div>' +
+      '<p style="font-size:10px;margin:12px 0 0">A distribuição oficial é por áreas integradas. Consulte o edital e os comunicados da UNEB.</p></section></div>' +
+      '<div class="footer-note">Plataforma independente de estudos. Não é mantida pela UNEB.</div>';
+  }
+
+  function statCard(label, value, note, icon) {
+    return '<div class="stat-card"><div class="stat-top"><span>' + label + '</span><span class="stat-icon">' + icon + '</span></div>' +
+      '<div class="stat-value">' + value + '</div><div class="stat-note">' + note + "</div></div>";
+  }
+
+  function renderSubjects() {
+    setBreadcrumb("Início / Matérias");
+    const groups = ["Todas", "Linguagens", "Ciências Humanas", "Matemática", "Ciências da Natureza"];
+    const filtered = DATA.subjects.filter(subject => activeFilter === "Todas" || subject.area === activeFilter);
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Trilha completa</div><h1>Matérias e assuntos</h1><p class="subheading">Abra uma disciplina para percorrer os módulos e encontrar cada tópico previsto no programa.</p></div>' +
+      '<span class="pill ready">' + DATA.subjects.length + " matérias/trilhas</span></div>" +
+      '<div class="filter-row">' + groups.map(group => '<button class="filter-chip ' + (group === activeFilter ? "active" : "") + '" data-action="filter-area" data-area="' + attr(group) + '">' + group + "</button>").join("") + "</div>" +
+      '<div class="subject-grid">' + filtered.map(subjectCard).join("") + "</div>" +
+      '<p class="footer-note">Inglês, Espanhol e Francês aparecem como trilhas alternativas. Estude a opção indicada na sua inscrição.</p>";
+  }
+
+  function renderSubject() {
+    const subject = findSubject(selectedSubject);
+    if (!subject) { setView("subjects"); return; }
+    const stats = subjectStats(subject);
+    setBreadcrumb("Matérias / " + subject.name);
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">' + escapeHtml(subject.area) + '</div><h1>' + escapeHtml(subject.name) + '</h1><p class="subheading">' + escapeHtml(subject.description) + '</p></div>' +
+      '<button class="button secondary" data-view="subjects">← Todas as matérias</button></div>' +
+      '<div class="subject-intro">' + subjectIcon(subject) + '<div style="flex:1"><h2>' + stats.completed + " de " + stats.total + " assuntos dominados</h2><p>Seu progresso nesta matéria é " + stats.percent + "%. Abra qualquer tópico para estudar, revisar e praticar.</p>" +
+      '<div class="progress-line" style="margin-top:11px"><span style="width:' + stats.percent + '%"></span></div></div></div>' +
+      subject.modules.map((module, index) => {
+        const done = module.topics.filter(topic => state.progress[topic.id]?.completed).length;
+        return '<section class="module-card"><div class="module-heading"><h3>' + escapeHtml(module.title) + '</h3><span>' + done + " / " + module.topics.length + " assuntos dominados</span></div>" +
+          '<div class="topic-list">' + module.topics.map(topic => topicRow(topic, subject)).join("") + "</div></section>";
+      }).join("") +
+      '<div class="source-note">O nome dos módulos segue a organização do conteúdo programático. A divisão em aulas e níveis é didática e não altera o texto do edital.</div>';
+  }
+
+  function topicRow(topic, subject) {
+    const progress = state.progress[topic.id] || {};
+    const lessonReady = !!DATA.lessons[topic.id];
+    return '<div class="topic-row"><span class="topic-check ' + (progress.completed ? "done" : "") + '">' + (progress.completed ? "✓" : "·") + "</span>" +
+      '<div class="topic-copy"><strong>' + escapeHtml(topic.title) + '</strong><span>' + (lessonReady ? "Aula didática e avaliação disponíveis" : "Tópico do edital · roteiro e recursos externos") + "</span></div>" +
+      '<span class="pill ' + (lessonReady ? "ready" : progress.started ? "progress" : "") + '">' + (lessonReady ? "Aula" : progress.started ? "Em estudo" : "Edital") + "</span>" +
+      '<button class="button outline small" data-action="open-topic" data-id="' + attr(topic.id) + '">Abrir →</button></div>';
+  }
+
+  function renderTopic() {
+    const item = findTopic(selectedTopic);
+    if (!item) { setView("subjects"); return; }
+    markStarted(item.id);
+    const lesson = DATA.lessons[item.id];
+    const progress = state.progress[item.id] || {};
+    const fav = state.favorites.includes(item.id);
+    const youtubeQuery = encodeURIComponent(item.subject.name + " " + item.title + " aula vestibular");
+    setBreadcrumb(item.subject.name + " / " + item.title);
+    if (!lesson) {
+      app.innerHTML = topicHeader(item, fav, progress) +
+        '<div class="lesson-layout"><div class="lesson-content">' +
+        '<section class="panel lesson-section"><div class="eyebrow">Roteiro do conteúdo programático</div><h2>O que você precisa estudar</h2>' +
+        '<p>' + escapeHtml(item.summary || "Este tópico está listado no conteúdo programático do Vestibular UNEB 2027. Use o roteiro abaixo para organizar sua leitura e aprofundar o tema com materiais complementares.") + '</p>' +
+        '<div class="source-note"><strong>Transparência do conteúdo:</strong> este tópico já está catalogado, mas a aula autoral completa e sua prova comentada ainda estão em preparação. Não exibiremos um teste genérico como se ele avaliasse este conteúdo.</div></section>' +
+        '<section class="panel lesson-section"><h2>Roteiro para estudar este assunto</h2><ol><li>Identifique os conceitos e termos centrais do tema.</li><li>Faça uma primeira leitura para compreender a ideia geral.</li><li>Registre definições, relações de causa e consequência, fórmulas ou exemplos.</li><li>Resolva exercícios em material complementar e anote as dúvidas.</li><li>Volte a este assunto para revisar quando a aula e a avaliação forem publicadas.</li></ol></section>' +
+        '<section class="panel lesson-section"><h2>Materiais para continuar</h2><p>As buscas abaixo abrem resultados relacionados ao assunto. Confira o conteúdo, o nível e a credibilidade do material antes de estudar.</p>' +
+        resourceCards(item.subject.name, item.title, youtubeQuery) + '</section>' +
+        '<section class="panel lesson-section"><h2>Registro de estudo</h2><p>Você pode registrar que percorreu o roteiro e estudou o assunto em uma fonte complementar. Isso não significa que o tópico foi dominado em uma avaliação.</p>' +
+        '<button class="button success" data-action="mark-studied" data-id="' + attr(item.id) + '">' + (progress.studied ? "Atualizar registro de estudo" : "Marcar roteiro como estudado") + "</button></section></div>" +
+        '<aside class="lesson-aside"><div class="panel"><h3>Seu progresso</h3><p style="font-size:11px">' + (progress.completed ? "Tópico dominado em avaliação." : progress.studied ? "Roteiro estudado; avaliação ainda não disponível." : "Você iniciou este assunto.") + '</p>' +
+        (progress.bestScore !== undefined ? '<div class="pill ready">Melhor nota: ' + progress.bestScore + '%</div>' : '<div class="pill">Sem avaliação registrada</div>') +
+        '</div><div class="panel"><h3>Atalhos</h3><a href="#" data-action="open-subject" data-id="' + attr(item.subject.id) + '">← Voltar à matéria</a><a href="https://editais.uneb.br/edital_082_2026" target="_blank" rel="noopener">Consultar edital oficial ↗</a></div></aside></div>';
+      return;
+    }
+
+    app.innerHTML = topicHeader(item, fav, progress) +
+      '<div class="lesson-layout"><div class="lesson-content">' +
+      '<section class="panel lesson-section"><div class="eyebrow">Comece pelo básico</div><h2>O que você vai aprender</h2><p>' + escapeHtml(lesson.intro) + '</p>' +
+      '<div class="source-note"><strong>Explicando de forma simples:</strong> ' + escapeHtml(lesson.simple) + '</div></section>' +
+      '<section class="panel lesson-section"><h2>Entenda os conceitos</h2><div class="explain-grid">' +
+      lesson.explanation.map(pair => '<div class="explain-card"><strong>' + escapeHtml(pair[0]) + '</strong><p>' + escapeHtml(pair[1]) + "</p></div>").join("") +
+      "</div></section>" +
+      '<section class="panel lesson-section"><h2>Exemplos resolvidos</h2><p>Leia cada situação e acompanhe o raciocínio até a conclusão.</p>' +
+      lesson.examples.map((example, i) => '<div class="example-card"><strong>Exemplo ' + (i + 1) + " — " + escapeHtml(example[0]) + '</strong><p><b>Situação:</b> ' + escapeHtml(example[1]) + '</p><p class="example-step"><b>Resolução:</b> ' + escapeHtml(example[2]) + "</p></div>").join("") +
+      "</section>" +
+      '<section class="panel lesson-section"><h2>Erros comuns</h2><ul>' + lesson.mistakes.map(mistake => "<li>" + escapeHtml(mistake) + "</li>").join("") + "</ul></section>" +
+      '<section class="panel lesson-section"><h2>Resumo para revisar</h2><ul>' + lesson.summary.map(point => "<li>" + escapeHtml(point) + "</li>").join("") + "</ul></section>" +
+      '<section class="panel lesson-section"><h2>Flashcards</h2><p>Toque em um cartão para revelar a resposta.</p><div class="explain-grid">' +
+      lesson.flashcards.map((card, i) => '<button class="explain-card flashcard" data-action="flip-card" data-index="' + i + '" data-id="' + attr(item.id) + '" style="text-align:left;background:#fff"><strong>' + escapeHtml(card[0]) + '</strong><p class="flash-answer" hidden>' + escapeHtml(card[1]) + '</p><span style="font-size:10px;color:#718396">Mostrar resposta ↗</span></button>').join("") +
+      "</div></section>" +
+      '<section class="panel lesson-section"><div class="eyebrow">Avaliação do assunto</div><h2>Teste o que você aprendeu</h2><p>Responda às questões autorais e veja a explicação de cada alternativa correta. Meta recomendada: ' + state.targetScore + '%.</p>' +
+      '<button class="button success" data-action="start-quiz" data-id="' + attr(item.id) + '">Iniciar avaliação · ' + lesson.questions.length + " questões</button></section>" +
+      '<div class="source-note">Aula didática autoral elaborada para revisão. As questões desta página são autorais e não devem ser confundidas com questões oficiais da UNEB.</div>' +
+      '</div><aside class="lesson-aside"><div class="panel"><h3>Seu progresso</h3><div class="pill ' + (progress.completed ? "ready" : "progress") + '">' + (progress.completed ? "Assunto dominado" : progress.studied ? "Estudado" : "Em andamento") + '</div>' +
+      (progress.bestScore !== undefined ? '<p style="font-size:11px;margin:12px 0 3px">Melhor resultado</p><strong style="font-size:25px">' + progress.bestScore + '%</strong>' : '<p style="font-size:11px;margin-top:10px">Ainda não há nota registrada.</p>') +
+      '<div style="margin-top:14px"><button class="button secondary small" data-action="mark-studied" data-id="' + attr(item.id) + '">Registrar revisão</button></div></div>' +
+      '<div class="panel"><h3>Tempo sugerido</h3><div style="font-size:20px;font-weight:800">' + escapeHtml(lesson.time) + '</div><span style="font-size:10px;color:var(--muted)">Ritmo de estudo sugerido</span></div>' +
+      '<div class="panel"><h3>Atalhos</h3><a href="#" data-action="open-subject" data-id="' + attr(item.subject.id) + '">← Voltar à matéria</a><a href="https://www.youtube.com/results?search_query=' + youtubeQuery + '" target="_blank" rel="noopener">Buscar videoaula ↗</a></div></aside></div>';
+  }
+
+  function topicHeader(item, fav, progress) {
+    return '<div class="page-heading"><div><div class="eyebrow">' + escapeHtml(item.subject.name) + ' / ' + escapeHtml(item.module.title) + '</div><h1>' + escapeHtml(item.title) + '</h1>' +
+      '<div class="topic-meta"><span class="pill">' + escapeHtml(item.subject.area) + '</span><span class="pill">' + (DATA.lessons[item.id] ? "Aula didática" : "Roteiro do edital") + '</span>' +
+      (progress.completed ? '<span class="pill ready">Dominado</span>' : "") + '</div></div>' +
+      '<button class="button outline" data-action="favorite" data-id="' + attr(item.id) + '">' + (fav ? "★ Salvo" : "☆ Favoritar") + "</button></div>";
+  }
+
+  function resourceCards(subjectName, topicTitle, query) {
+    const search = encodeURIComponent(subjectName + " " + topicTitle);
+    return '<div class="resource-grid">' +
+      '<div class="resource-card"><strong>Videoaulas no YouTube</strong><span>Busca por aulas relacionadas ao tópico.</span><a href="https://www.youtube.com/results?search_query=' + query + '" target="_blank" rel="noopener">Pesquisar videoaulas ↗</a></div>' +
+      '<div class="resource-card"><strong>Toda Matéria</strong><span>Textos e exercícios de revisão.</span><a href="https://www.google.com/search?q=site%3Atodamateria.com.br+' + search + '" target="_blank" rel="noopener">Buscar no Toda Matéria ↗</a></div>' +
+      '<div class="resource-card"><strong>Brasil Escola</strong><span>Explicações introdutórias e contextualização.</span><a href="https://www.google.com/search?q=' + search + '" target="_blank" rel="noopener">Buscar artigos ↗</a></div>' +
+      '<div class="resource-card"><strong>Khan Academy</strong><span>Prática adicional, sobretudo em Matemática e Ciências.</span><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Abrir Khan Academy ↗</a></div></div>';
+  }
+
+  function renderQuiz() {
+    if (!quiz) { setView("assessments"); return; }
+    const item = findTopic(quiz.topicId);
+    const lesson = DATA.lessons[quiz.topicId];
+    if (!item || !lesson) { setView("assessments"); return; }
+    const q = lesson.questions[quiz.index];
+    const selected = quiz.answers[quiz.index];
+    const hasAnswered = selected !== undefined;
+    const finished = quiz.finished === true;
+    setBreadcrumb("Avaliação / " + item.title);
+    if (finished) {
+      const correct = quiz.answers.reduce((sum, answer, i) => sum + (answer === lesson.questions[i].correct ? 1 : 0), 0);
+      const score = Math.round((correct / lesson.questions.length) * 100);
+      app.innerHTML =
+        '<div class="quiz-card"><div class="panel lesson-section" style="text-align:center;padding:30px"><div class="eyebrow">Resultado da avaliação</div><h1>' + score + '%</h1>' +
+        '<p>Você acertou ' + correct + " de " + lesson.questions.length + " questões em " + escapeHtml(item.title) + ".</p>" +
+        '<div class="progress-line" style="margin:20px 0"><span style="width:' + score + '%"></span></div>' +
+        '<span class="pill ' + (score >= state.targetScore ? "ready" : "progress") + '">' + (score >= state.targetScore ? "Meta atingida" : "Revisão recomendada") + '</span>' +
+        '<p style="margin-top:16px;font-size:12px">' + (score >= state.targetScore ? "Ótimo trabalho! Seu melhor resultado foi registrado. Continue praticando para manter o aprendizado." : "Revise as explicações das questões erradas e tente novamente. O assunto ainda não será marcado como dominado.") + '</p>' +
+        '<div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px"><button class="button" data-action="retry-quiz" data-id="' + attr(item.id) + '">Tentar novamente</button><button class="button secondary" data-action="open-topic" data-id="' + attr(item.id) + '">Voltar à aula</button></div></div>' +
+        '<section class="panel lesson-section"><h2>Correção comentada</h2>' + lesson.questions.map((question, i) => {
+          const ok = quiz.answers[i] === question.correct;
+          return '<div class="example-card" style="border-color:' + (ok ? "#21a179" : "#c85d5d") + '"><strong>' + (i + 1) + ". " + escapeHtml(question.q) + "</strong><p>" + (ok ? "Você acertou." : "Sua resposta: " + escapeHtml(question.options[quiz.answers[i]] || "Em branco") + ". Resposta correta: " + escapeHtml(question.options[question.correct]) + ".") + '</p><p>' + escapeHtml(question.why) + "</p></div>";
+        }).join("") + "</section></div>";
+      return;
+    }
+
+    app.innerHTML = '<div class="page-heading"><div><div class="eyebrow">Avaliação por assunto</div><h1>' + escapeHtml(item.title) + '</h1><p class="subheading">Leia com atenção e selecione uma alternativa. A correção comentada aparecerá ao concluir.</p></div>' +
+      '<button class="button outline" data-action="cancel-quiz">Sair da prova</button></div>' +
+      '<div class="quiz-card"><section class="panel lesson-section"><div class="question-number">Questão ' + (quiz.index + 1) + " de " + lesson.questions.length + '</div>' +
+      '<div class="quiz-progress"><span style="width:' + ((quiz.index + 1) / lesson.questions.length * 100) + '%"></span></div>' +
+      '<h2 class="question-title">' + escapeHtml(q.q) + '</h2>' +
+      q.options.map((option, i) => {
+        let className = "answer-option";
+        if (selected === i) className += " selected";
+        return '<button class="' + className + '" data-action="choose-answer" data-index="' + i + '">' +
+          '<span class="answer-letter">' + String.fromCharCode(65 + i) + '</span><span>' + escapeHtml(option) + "</span></button>";
+      }).join("") +
+      '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px"><span style="font-size:10px;color:var(--muted)">Uma resposta por questão</span>' +
+      '<button class="button" data-action="next-question" ' + (hasAnswered ? "" : "disabled") + ">" + (quiz.index === lesson.questions.length - 1 ? "Finalizar avaliação" : "Próxima questão") + " →</button></div></section></div>";
+  }
+
+  function renderAssessments() {
+    setBreadcrumb("Acompanhar / Provas e simulados");
+    const available = allTopics().filter(item => DATA.lessons[item.id]?.questions?.length);
+    const pendingSubjects = DATA.subjects.filter(subject => subject.modules.some(module => module.topics.some(topic => !DATA.lessons[topic.id])));
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Prática com propósito</div><h1>Provas e avaliações</h1><p class="subheading">Faça primeiro avaliações por assunto. Os simulados completos serão ampliados com o banco de questões.</p></div></div>' +
+      '<section class="panel lesson-section"><h2>Estrutura oficial da prova</h2><div class="grid-2"><div class="explain-card"><strong>13/12/2026 · Primeiro dia</strong><p>15 questões de Língua Portuguesa e Literatura Brasileira; 10 de Língua Estrangeira; 20 de Ciências Humanas; e Redação. Duração: 4h30.</p></div><div class="explain-card"><strong>14/12/2026 · Segundo dia</strong><p>15 questões de Matemática e 25 de Ciências da Natureza. Duração: 4h.</p></div></div><p style="font-size:11px;margin-top:14px">A plataforma ainda não reproduz uma prova oficial completa. As avaliações disponíveis são questões autorais para treino.</p></section>' +
+      '<div class="section-title"><div><h2>Avaliações por assunto</h2><p>' + available.length + ' assuntos com questões autorais nesta versão.</p></div></div>' +
+      '<div class="subject-grid">' + available.map(item => {
+        const progress = state.progress[item.id] || {};
+        return '<button class="subject-card" data-action="start-quiz" data-id="' + attr(item.id) + '"><div class="subject-card-top"><span class="subject-icon">✓</span><span class="pill ready">' + DATA.lessons[item.id].questions.length + ' questões</span></div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.subject.name) + '</p><div class="progress-meta"><span>' + (progress.bestScore !== undefined ? "Melhor nota: " + progress.bestScore + "%" : "Ainda não avaliado") + '</span><strong>Iniciar →</strong></div></button>';
+      }).join("") + "</div>" +
+      '<div class="section-title"><div><h2>Assuntos em preparação</h2><p>Estão no catálogo, mas ainda aguardam questões específicas e revisão comentada.</p></div></div>' +
+      '<div class="panel"><p style="font-size:12px;margin:0">' + pendingSubjects.map(subject => escapeHtml(subject.name)).join(" · ") + '</p></div>';
+  }
+
+  function renderRevision() {
+    setBreadcrumb("Estudar / Revisão");
+    const started = allTopics().filter(item => state.progress[item.id]?.started || state.progress[item.id]?.studied);
+    const weak = started.filter(item => {
+      const score = state.progress[item.id]?.bestScore;
+      return score !== undefined && score < state.targetScore;
+    });
+    const favorites = allTopics().filter(item => state.favorites.includes(item.id));
+    const list = [...new Map([...weak, ...favorites, ...started].map(item => [item.id, item])).values()];
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Revisão inteligente</div><h1>Seu espaço de revisão</h1><p class="subheading">Encontre assuntos que precisam de reforço, continue aulas iniciadas e reveja seus favoritos.</p></div></div>' +
+      '<div class="stats-grid">' + statCard("Com baixo desempenho", weak.length, "Abaixo da meta de " + state.targetScore + "%", "↻") +
+      statCard("Favoritos", favorites.length, "Assuntos salvos para rever", "★") +
+      statCard("Iniciados", started.length, "Assuntos que você já abriu", "→") +
+      statCard("Meta de domínio", state.targetScore + "%", "Você pode ajustar nas configurações", "◎") + "</div>" +
+      (list.length ? '<div class="panel"><div class="panel-header"><h3>Lista de revisão</h3><span class="pill">' + list.length + " assuntos</span></div>" +
+      '<div class="topic-list">' + list.map(item => topicRow(item, item.subject)).join("") + "</div></div>" :
+      '<div class="empty-state">Sua lista está vazia. Abra uma aula ou favorite um assunto para montar sua revisão.</div>');
+  }
+
+  function renderLibrary() {
+    setBreadcrumb("Estudar / Biblioteca");
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Materiais complementares</div><h1>Biblioteca de estudos</h1><p class="subheading">Links externos e lista de leituras indicadas no edital. Os materiais externos dependem de conexão com a internet.</p></div></div>' +
+      '<section class="panel lesson-section"><h2>Fontes de apoio</h2><div class="resource-grid">' +
+      DATA.resourceSites.map(resource => '<div class="resource-card"><strong>' + escapeHtml(resource.name) + '</strong><span>' + escapeHtml(resource.detail) + '</span><a href="' + attr(resource.url) + '" target="_blank" rel="noopener">Abrir material ↗</a></div>').join("") +
+      '</div></section><div class="section-title"><div><h2>Produções literárias — Anexo III</h2><p>O edital recomenda a leitura integral das dez obras indicadas.</p></div><span class="pill ready">10 obras</span></div>' +
+      '<div class="book-grid">' + DATA.books.map(book => {
+        const status = state.bookStatus[book.id] || "Não iniciado";
+        return '<div class="book-card"><strong>' + escapeHtml(book.title) + '</strong><span>' + escapeHtml(book.author) + '</span><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px"><span class="pill ' + (status === "Concluído" ? "ready" : "") + '">' + status + '</span><select class="book-status" data-book="' + attr(book.id) + '" aria-label="Status da leitura de ' + attr(book.title) + '"><option ' + (status === "Não iniciado" ? "selected" : "") + '>Não iniciado</option><option ' + (status === "Lendo" ? "selected" : "") + '>Lendo</option><option ' + (status === "Concluído" ? "selected" : "") + '>Concluído</option></select></div></div>';
+      }).join("") + "</div>" +
+      '<p class="footer-note">A plataforma não hospeda cópias dos livros. Procure edições legítimas em bibliotecas, livrarias e acervos autorizados.</p>';
+  }
+
+  function renderEssay() {
+    setBreadcrumb("Estudar / Redação");
+    const rubric = DATA.exam.essayRubric;
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Produção textual</div><h1>Laboratório de Redação</h1><p class="subheading">Planeje, escreva e revise seus textos usando os critérios de avaliação apresentados no edital.</p></div></div>' +
+      '<section class="panel lesson-section"><h2>Critérios de correção da UNEB</h2><p>O barema do edital atribui até 10 pontos distribuídos assim:</p>' +
+      rubric.map(item => '<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px"><span>' + escapeHtml(item.name) + '</span><strong>' + item.score.toFixed(1).replace(".", ",") + '</strong></div>').join("") +
+      '<div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:800"><span>Total</span><span>10,0</span></div></section>' +
+      '<section class="panel lesson-section"><h2>Treino de redação</h2><p>Escreva um rascunho. Ele será guardado somente neste navegador e poderá ser retomado depois.</p>' +
+      '<label style="display:block;font-size:11px;font-weight:700;margin:12px 0 6px">Tema do treino</label><input id="essayTitle" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px" placeholder="Ex.: Desafios da preservação ambiental na sociedade brasileira">' +
+      '<label style="display:block;font-size:11px;font-weight:700;margin:14px 0 6px">Seu texto</label><textarea id="essayText" rows="14" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;resize:vertical" placeholder="Escreva sua introdução, desenvolvimento e conclusão..."></textarea>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="button" data-action="save-essay">Salvar rascunho</button><button class="button secondary" data-action="clear-essay">Limpar campos</button></div>' +
+      '<div class="source-note" style="margin-top:14px">A plataforma não atribui nota automática à redação. A avaliação exige leitura humana e aplicação criteriosa do barema.</div></section>' +
+      (state.essayDrafts.length ? '<section class="panel lesson-section"><h2>Rascunhos salvos</h2>' + state.essayDrafts.slice().reverse().map((draft, index) => '<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>' + escapeHtml(draft.title) + '</strong><span>' + new Date(draft.updatedAt).toLocaleString("pt-BR") + " · " + draft.text.length + " caracteres</span></div><button class=\"button outline small\" data-action=\"load-essay\" data-index=\"" + (state.essayDrafts.length - 1 - index) + '\">Abrir</button></div>').join("") + "</section>" : "");
+  }
+
+  function renderPerformance() {
+    setBreadcrumb("Acompanhar / Desempenho");
+    const stats = overallStats();
+    const subjectRows = DATA.subjects.map(subject => {
+      const s = subjectStats(subject);
+      return '<div class="activity-item"><div style="flex:1"><strong>' + escapeHtml(subject.name) + '</strong><span>' + s.completed + " de " + s.total + " assuntos dominados</span><div class=\"progress-line\" style=\"margin-top:7px\"><span style=\"width:" + s.percent + '%"></span></div></div><strong>' + s.percent + "%</strong></div>";
+    }).join("");
+    const attempts = state.attempts.slice(-8).reverse();
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Acompanhar evolução</div><h1>Meu desempenho</h1><p class="subheading">Veja o que já estudou, acompanhe suas notas e identifique onde concentrar a revisão.</p></div></div>' +
+      '<div class="stats-grid">' + statCard("Assuntos dominados", stats.completed, "Meta de domínio atingida", "✓") +
+      statCard("Tópicos catalogados", stats.total, "Programa organizado no site", "▤") +
+      statCard("Avaliações realizadas", stats.attempts, "Histórico salvo localmente", "✎") +
+      statCard("Média geral", stats.average === null ? "—" : stats.average + "%", "Média simples das tentativas", "∑") + "</div>" +
+      '<div class="grid-2"><section class="panel"><div class="panel-header"><h3>Progresso por matéria</h3></div><div class="activity-list">' + subjectRows + "</div></section>" +
+      '<section class="panel"><div class="panel-header"><h3>Últimas avaliações</h3></div>' +
+      (attempts.length ? '<div class="activity-list">' + attempts.map(attempt => '<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>' + escapeHtml(attempt.topicTitle) + '</strong><span>' + escapeHtml(attempt.subjectName) + ' · ' + new Date(attempt.date).toLocaleDateString("pt-BR") + '</span></div><strong>' + attempt.score + '%</strong></div>').join("") + "</div>" :
+      '<div class="empty-state">Você ainda não realizou avaliações.</div>') + "</section></div>";
+  }
+
+  function renderSettings() {
+    setBreadcrumb("Configurações");
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Preferências locais</div><h1>Configurações</h1><p class="subheading">Ajuste sua trilha de língua estrangeira e a meta de domínio.</p></div></div>' +
+      '<section class="panel lesson-section"><h2>Preferências de estudo</h2>' +
+      '<div class="setting-row"><div><strong>Língua estrangeira</strong><span>Escolha a trilha que corresponde à opção da sua inscrição.</span></div>' +
+      '<select id="languageChoice"><option value="ingles" ' + (state.language === "ingles" ? "selected" : "") + '>Inglês</option><option value="espanhol" ' + (state.language === "espanhol" ? "selected" : "") + '>Espanhol</option><option value="frances" ' + (state.language === "frances" ? "selected" : "") + '>Francês</option></select></div>' +
+      '<div class="setting-row"><div><strong>Meta de domínio</strong><span>Percentual mínimo para considerar um assunto dominado.</span></div>' +
+      '<select id="targetScore"><option value="70" ' + (state.targetScore === 70 ? "selected" : "") + '>70%</option><option value="75" ' + (state.targetScore === 75 ? "selected" : "") + '>75%</option><option value="80" ' + (state.targetScore === 80 ? "selected" : "") + '>80%</option><option value="90" ' + (state.targetScore === 90 ? "selected" : "") + '>90%</option></select></div>' +
+      '<div class="setting-row"><div><strong>Salvar preferências</strong><span>As alterações são guardadas no navegador.</span></div><button class="button small" data-action="save-settings">Salvar</button></div></section>' +
+      '<section class="panel lesson-section"><h2>Backup do progresso</h2><p>Exporte um arquivo JSON para guardar seu histórico, favoritos, notas, rascunhos e status de leitura. Importe esse arquivo em outro navegador para recuperar os dados.</p>' +
+      '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="button" data-action="export-data">Exportar backup</button><button class="button secondary" data-action="import-data">Importar backup</button></div>' +
+      '<div class="source-note" style="margin-top:14px">O progresso fica neste navegador e neste dispositivo. Não há sincronização automática na nuvem.</div></section>' +
+      '<section class="panel lesson-section"><h2>Apagar progresso local</h2><p>Esta ação remove notas, assuntos concluídos, favoritos, rascunhos e status de leitura deste navegador.</p><button class="button outline" data-action="reset-data">Apagar meus dados locais</button></section>';
+  }
+
+  function renderSearch() {
+    setBreadcrumb("Busca / Resultados");
+    const query = searchTerm.toLocaleLowerCase("pt-BR");
+    const results = allTopics().filter(item =>
+      (item.title + " " + item.subject.name + " " + item.module.title + " " + item.subject.area).toLocaleLowerCase("pt-BR").includes(query)
+    ).slice(0, 80);
+    app.innerHTML =
+      '<div class="page-heading"><div><div class="eyebrow">Busca geral</div><h1>Resultados da pesquisa</h1><p class="subheading">Encontramos ' + results.length + ' assunto(s) para “' + escapeHtml(searchTerm) + '”.</p></div></div>' +
+      (results.length ? '<div class="panel"><div class="topic-list">' + results.map(item => topicRow(item, item.subject)).join("") + "</div></div>" :
+      '<div class="empty-state">Nenhum resultado. Tente pesquisar com menos palavras ou outro termo.</div>');
+  }
+
+  function openSubject(id) {
+    selectedSubject = id;
+    view = "subject";
+    quiz = null;
+    updateNav();
+    render();
+  }
+
+  function openTopic(id) {
+    selectedTopic = id;
+    const item = findTopic(id);
+    if (!item) return;
+    selectedSubject = item.subject.id;
+    view = "topic";
+    quiz = null;
+    updateNav();
+    render();
+  }
+
+  function startQuiz(id) {
+    const lesson = DATA.lessons[id];
+    if (!lesson || !lesson.questions?.length) {
+      showToast("A avaliação específica deste assunto ainda está em preparação.");
+      return;
+    }
+    quiz = { topicId: id, index: 0, answers: [], finished: false };
+    view = "quiz";
+    render();
+  }
+
+  function finishQuiz() {
+    const item = findTopic(quiz.topicId);
+    const lesson = DATA.lessons[quiz.topicId];
+    const correct = quiz.answers.reduce((sum, answer, index) => sum + (answer === lesson.questions[index].correct ? 1 : 0), 0);
+    const score = Math.round(correct / lesson.questions.length * 100);
+    const previous = state.progress[quiz.topicId] || {};
+    state.progress[quiz.topicId] = {
+      ...previous,
+      started: true,
+      bestScore: Math.max(previous.bestScore || 0, score),
+      lastScore: score,
+      attempts: (previous.attempts || 0) + 1,
+      completed: Math.max(previous.bestScore || 0, score) >= state.targetScore,
+      lastAttempt: new Date().toISOString()
+    };
+    state.attempts.push({
+      topicId: quiz.topicId,
+      topicTitle: item.title,
+      subjectId: item.subject.id,
+      subjectName: item.subject.name,
+      score,
+      correct,
+      total: lesson.questions.length,
+      date: new Date().toISOString()
+    });
+    saveState();
+    quiz.finished = true;
+    render();
+  }
+
+  function exportData() {
+    const payload = { exportedAt: new Date().toISOString(), app: "UNEB PREPARA", state };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "uneb-prepara-backup.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast("Backup exportado.");
+  }
+
+  function importDataFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        const imported = parsed.state || parsed;
+        if (!imported || typeof imported !== "object" || !imported.progress || !Array.isArray(imported.favorites)) {
+          throw new Error("Formato não reconhecido");
+        }
+        state = { ...structuredCloneSafe(defaultState), ...imported };
+        saveState();
+        showToast("Backup importado com sucesso.");
+        render();
+      } catch (error) {
+        showToast("Arquivo inválido. Selecione um backup do UNEB PREPARA.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function handleClick(event) {
+    const nav = event.target.closest("[data-view]");
+    if (nav && nav.dataset.view) {
+      setView(nav.dataset.view);
+      return;
+    }
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+
+    if (action === "open-subject") openSubject(id);
+    else if (action === "open-topic") openTopic(id);
+    else if (action === "open-subjects") setView("subjects");
+    else if (action === "filter-area") { activeFilter = button.dataset.area; renderSubjects(); }
+    else if (action === "favorite") toggleFavorite(id);
+    else if (action === "mark-studied") markStudied(id);
+    else if (action === "start-quiz" || action === "retry-quiz") startQuiz(id);
+    else if (action === "choose-answer") {
+      if (quiz && !quiz.finished) {
+        quiz.answers[quiz.index] = Number(button.dataset.index);
+        renderQuiz();
+      }
+    } else if (action === "next-question") {
+      if (quiz.answers[quiz.index] === undefined) return;
+      if (quiz.index === DATA.lessons[quiz.topicId].questions.length - 1) finishQuiz();
+      else { quiz.index += 1; renderQuiz(); }
+    } else if (action === "cancel-quiz") {
+      quiz = null; view = "assessments"; render();
+    } else if (action === "flip-card") {
+      const answer = button.querySelector(".flash-answer");
+      if (answer) answer.hidden = !answer.hidden;
+    } else if (action === "save-settings") {
+      const language = document.getElementById("languageChoice")?.value;
+      const score = Number(document.getElementById("targetScore")?.value || 80);
+      if (["ingles", "espanhol", "frances"].includes(language)) state.language = language;
+      if ([70, 75, 80, 90].includes(score)) state.targetScore = score;
+      saveState(); showToast("Preferências salvas."); render();
+    } else if (action === "export-data") exportData();
+    else if (action === "import-data") document.getElementById("importFile").click();
+    else if (action === "reset-data") {
+      if (confirm("Tem certeza? Todo o progresso local será apagado deste navegador.")) {
+        state = structuredCloneSafe(defaultState); saveState(); showToast("Dados locais apagados."); render();
+      }
+    } else if (action === "save-essay") {
+      const title = document.getElementById("essayTitle")?.value.trim();
+      const text = document.getElementById("essayText")?.value.trim();
+      if (!title || !text) { showToast("Informe o tema e escreva seu rascunho antes de salvar."); return; }
+      state.essayDrafts.push({ title, text, updatedAt: new Date().toISOString() });
+      saveState(); showToast("Rascunho salvo neste navegador."); renderEssay();
+    } else if (action === "clear-essay") {
+      const title = document.getElementById("essayTitle"); const text = document.getElementById("essayText");
+      if (title) title.value = ""; if (text) text.value = "";
+    } else if (action === "load-essay") {
+      const draft = state.essayDrafts[Number(button.dataset.index)];
+      if (draft) {
+        const title = document.getElementById("essayTitle"); const text = document.getElementById("essayText");
+        if (title) title.value = draft.title; if (text) text.value = draft.text;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        showToast("Rascunho carregado nos campos.");
+      }
+    }
+  }
+
+  function handleChange(event) {
+    const target = event.target;
+    if (target.matches(".book-status")) {
+      state.bookStatus[target.dataset.book] = target.value;
+      saveState();
+      showToast("Leitura atualizada.");
+      renderLibrary();
+    } else if (target.id === "importFile") {
+      importDataFile(target.files[0]);
+      target.value = "";
+    }
+  }
+
+  function handleSearch() {
+    searchTerm = searchInput.value.trim();
+    if (searchTerm.length >= 2) {
+      view = "search";
+      quiz = null;
+      render();
+      searchInput.focus();
+      searchInput.value = searchTerm;
+    } else if (view === "search" && !searchTerm) {
+      view = "subjects";
+      render();
+    }
+  }
+
+  document.addEventListener("click", handleClick);
+  document.addEventListener("change", handleChange);
+  if (searchInput) {
+    let searchDelay;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchDelay);
+      searchDelay = setTimeout(handleSearch, 180);
+    });
+    searchInput.addEventListener("keydown", event => {
+      if (event.key === "Escape") { searchInput.value = ""; searchTerm = ""; if (view === "search") setView("subjects"); }
+    });
+  }
+  document.getElementById("menuToggle")?.addEventListener("click", () => sidebar.classList.toggle("open"));
+  document.getElementById("exportButton")?.addEventListener("click", exportData);
+
+  render();
+})();

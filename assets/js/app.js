@@ -9,6 +9,9 @@
   const searchInput = document.getElementById("globalSearch");
   const toast = document.getElementById("toast");
   const sidebar = document.getElementById("sidebar");
+  const appShell = document.querySelector(".app-shell");
+  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const menuToggle = document.getElementById("menuToggle");
 
   let view = "home";
   let selectedSubject = null;
@@ -19,6 +22,8 @@
   let toastTimer = null;
   let selectedEssayFormat = "dissertativo";
   let selectedEssayPerspective = "educacional";
+  let essayWorkingDraft = { title: "", text: "" };
+  let essayReviewFilterYear = "Todos";
 
   const defaultState = {
     version: 1,
@@ -27,6 +32,7 @@
     attempts: [],
     bookStatus: {},
     essayDrafts: [],
+    essayReviews: [],
     language: "ingles",
     targetScore: 80,
     lastOpened: null,
@@ -44,7 +50,8 @@
         favorites: Array.isArray(saved.favorites) ? saved.favorites : [],
         attempts: Array.isArray(saved.attempts) ? saved.attempts : [],
         bookStatus: saved.bookStatus || {},
-        essayDrafts: Array.isArray(saved.essayDrafts) ? saved.essayDrafts : []
+        essayDrafts: Array.isArray(saved.essayDrafts) ? saved.essayDrafts : [],
+        essayReviews: Array.isArray(saved.essayReviews) ? saved.essayReviews : []
       };
     } catch (error) {
       console.warn("Não foi possível ler o progresso salvo.", error);
@@ -129,6 +136,37 @@
       '<div class="progress-line"><span style="width:' + stats.percent + '%"></span></div>' +
       '<div class="progress-meta"><span>' + stats.completed + " de " + stats.total + " assuntos dominados</span><strong>" + badge + "</strong></div>" +
       "</button>";
+  }
+
+  function isMobileLayout() {
+    return window.innerWidth <= 800;
+  }
+
+  function setSidebarOpen(open) {
+    if (isMobileLayout()) {
+      sidebar.classList.toggle("open", open);
+      if (sidebarBackdrop) sidebarBackdrop.classList.toggle("visible", open);
+    } else {
+      appShell.classList.toggle("sidebar-hidden", !open);
+      closeSidebarOnMobile();
+      if (sidebarBackdrop) sidebarBackdrop.classList.remove("visible");
+    }
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Ocultar menu lateral" : "Mostrar menu lateral");
+      menuToggle.title = open ? "Ocultar menu lateral" : "Mostrar menu lateral";
+    }
+  }
+
+  function toggleSidebar() {
+    const open = isMobileLayout()
+      ? !sidebar.classList.contains("open")
+      : appShell.classList.contains("sidebar-hidden");
+    setSidebarOpen(open);
+  }
+
+  function closeSidebarOnMobile() {
+    if (isMobileLayout()) setSidebarOpen(false);
   }
 
   function setView(nextView) {
@@ -891,7 +929,10 @@
       if (event.key === "Escape") { searchInput.value = ""; searchTerm = ""; if (view === "search") setView("subjects"); }
     });
   }
-  document.getElementById("menuToggle")?.addEventListener("click", () => sidebar.classList.toggle("open"));
+  menuToggle?.addEventListener("click", toggleSidebar);
+  sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") setSidebarOpen(false); });
+  window.addEventListener("resize", () => { if (!isMobileLayout()) setSidebarOpen(!appShell.classList.contains("sidebar-hidden")); else { sidebar.classList.remove("open"); sidebarBackdrop?.classList.remove("visible"); } });
   document.getElementById("exportButton")?.addEventListener("click", exportData);
 
   render();

@@ -35,7 +35,7 @@ for (const essay of data.essayLibrary.essays) {
   assert(essay.id && !essayIds.has(essay.id), "ID de redação ausente ou duplicado.");
   essayIds.add(essay.id);
   assert(essay.author && essay.year && essay.theme && essay.url, "Referência de redação incompleta: " + essay.id);
-  assert(essay.score && essay.repertoire && essay.opening && essay.strength && essay.studyQuestion && essay.watchOut, "Ficha de análise incompleta: " + essay.id);
+  assert(essay.score && essay.repertoire && essay.opening && essay.strength && essay.studyQuestion && essay.watchOut && essay.analysisFocus && essay.howToImprove, "Ficha de análise incompleta: " + essay.id);
   assert(/^https:\/\//.test(essay.url), "Fonte externa inválida: " + essay.id);
 }
 assert(data.essayLibrary.sourceUrl && data.essayLibrary.sourceNote, "A biblioteca precisa informar origem e limites de uso.");

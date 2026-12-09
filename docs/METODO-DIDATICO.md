@@ -66,6 +66,20 @@ Cada fórmula ou relação deve apresentar:
 - A Lei de Ohm é uma relação empírica que não vale para todos os componentes em qualquer condição.
 - A equação \`PV = nRT\` representa um modelo ideal de gás e tem hipóteses de aplicação.
 
+## Diretriz de interface para estudar
+
+A tela de uma aula deve priorizar a leitura do conteúdo, não a exibição simultânea de indicadores e painéis. O padrão visual adotado é semelhante ao de um capítulo de apostila:
+
+- uma coluna central de leitura, com largura confortável e texto bem espaçado;
+- sequência didática contínua: introdução, contexto, funcionamento, conceitos, fórmulas, exemplos e síntese;
+- exemplos resolvidos em blocos expansíveis para permitir estudar um de cada vez sem remover o conteúdo;
+- material complementar, erros comuns e estratégia de prova em seções recolhíveis;
+- progresso e ações de estudo discretos, sem coluna lateral permanente;
+- módulos recolhíveis na página da matéria, com os assuntos em linhas simples;
+- página inicial orientada à escolha da matéria e à continuidade do estudo, sem excesso de cartões estatísticos.
+
+Recolher visualmente uma seção não significa eliminar seu conteúdo. As explicações e os exemplos permanecem disponíveis ao estudante.
+
 ## Ciclo de aprendizagem
 
 1. **Pré-teste:** três questões para revelar conhecimentos prévios.

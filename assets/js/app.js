@@ -739,13 +739,14 @@
       '<details class="essay-reference-card" data-year="' + essay.year + '" data-search="' + attr((essay.author + " " + essay.theme + " " + essay.repertoire + " " + essay.opening + " " + essay.strength + " " + essay.studyQuestion + " " + essay.watchOut + " " + essay.analysisFocus + " " + essay.howToImprove).toLocaleLowerCase("pt-BR")) + '">' +
       '<summary><span class="essay-reference-number">' + String(index + 1).padStart(2,"0") + '</span><span class="essay-reference-main"><strong>' + escapeHtml(essay.author) + '</strong><small>ENEM ' + essay.year + ' · ' + escapeHtml(essay.repertoire) + '</small></span><span class="essay-reference-score">1000 ENEM</span></summary>' +
       '<div class="essay-reference-body"><p class="essay-reference-theme"><strong>Tema:</strong> ' + escapeHtml(essay.theme) + '</p>' +
+      '<a class="essay-original-first-link" href="' + attr(essay.url) + '" target="_blank" rel="noopener">1. Ler a redação integral original ↗</a>' +
+      '<div class="essay-reference-analysis"><div class="eyebrow">Depois da leitura · análise didática</div>' +
       '<p><strong>Abordagem de abertura:</strong> ' + escapeHtml(essay.opening) + '</p>' +
       '<p><strong>O que observar:</strong> ' + escapeHtml(essay.strength) + '</p>' +
       '<p class="essay-highlight-note"><strong>Elemento em destaque:</strong> ' + escapeHtml(essay.analysisFocus) + '</p>' +
       '<p><strong>Pergunta de análise:</strong> ' + escapeHtml(essay.studyQuestion) + '</p>' +
       '<p class="essay-reference-improvement"><strong>Como você poderia melhorar esse caminho:</strong> ' + escapeHtml(essay.howToImprove) + '</p>' +
-      '<p class="essay-reference-caution"><strong>Cuidado ao adaptar:</strong> ' + escapeHtml(essay.watchOut) + '</p>' +
-      '<a href="' + attr(essay.url) + '" target="_blank" rel="noopener">Ler redação integral e comentários publicados ↗</a></div></details>'
+      '<p class="essay-reference-caution"><strong>Cuidado ao adaptar:</strong> ' + escapeHtml(essay.watchOut) + '</p></div></div></details>'
     ).join("");
     const drafts = state.essayDrafts.length ? '<section class="essay-reading-block"><h2>Seus rascunhos guardados</h2>' +
       state.essayDrafts.slice().reverse().map((draft,index) => {
@@ -1062,6 +1063,10 @@
     } else if (action === "essay-perspective") {
       selectedEssayPerspective = button.dataset.id || "educacional";
       renderEssay();
+    } else if (action === "essay-model-select") {
+      selectedEssayModel = button.dataset.id || "care-work";
+      renderEssay();
+      document.getElementById("essay-full-model")?.scrollIntoView({ behavior:"smooth", block:"start" });
     } else if (action === "analyze-essay") {
       analyzeEssayDraft();
     } else if (action === "score-essay") {

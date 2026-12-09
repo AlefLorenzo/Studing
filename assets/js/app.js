@@ -332,7 +332,7 @@
       '<p class="formula-intro">Não memorize a expressão isoladamente. Entenda o problema que ela resolve, as ideias que a sustentam e as condições em que pode ser usada.</p>' +
       formulas.map((formula, formulaIndex) =>
         '<article class="formula-lesson"><div class="formula-lesson-head"><span class="pill">Relação ' + (formulaIndex + 1) + '</span><h3>' + escapeHtml(formula.name) + '</h3></div>' +
-        '<div class="formula-equation"><span>Expressão</span><code>' + escapeHtml(formula.equation) + '</code></div>' +
+        '<div class="formula-equation"><span>Expressão</span>' + (window.UNEB_MATH_RENDERER ? window.UNEB_MATH_RENDERER.render(formula.equation) : '<code>' + escapeHtml(formula.equation) + '</code>') + '</div>' +
         '<div class="formula-context-grid"><div><strong>Origem e desenvolvimento</strong><p>' + escapeHtml(formula.origin) + '</p></div>' +
         '<div><strong>Por que precisamos dela?</strong><p>' + escapeHtml(formula.why) + '</p></div></div>' +
         '<div class="formula-derivation"><strong>Construção passo a passo</strong><ol>' + formula.derivation.map(step => '<li>' + escapeHtml(step) + '</li>').join("") + '</ol></div>' +
@@ -449,7 +449,7 @@
       renderTopicLearning(item) +
       (conceptHtml ? '<section class="chapter-section" id="conceitos"><div class="chapter-eyebrow">Conteúdo principal</div><h2>Conceitos que você precisa compreender</h2>' + conceptHtml + '</section>' : '') +
       (lesson.formulas ? '<section class="chapter-section" id="formulas"><div class="chapter-eyebrow">Relações e expressões</div><h2>Fórmulas e como interpretá-las</h2>' +
-        lesson.formulas.map(formula => '<div class="formula-reading-block"><h3>' + escapeHtml(formula.name) + '</h3><div class="formula-reading-equation">' + escapeHtml(formula.expression) + '</div>' +
+        lesson.formulas.map(formula => '<div class="formula-reading-block"><h3>' + escapeHtml(formula.name) + '</h3><div class="formula-reading-equation">' + (window.UNEB_MATH_RENDERER ? window.UNEB_MATH_RENDERER.render(formula.expression) : escapeHtml(formula.expression)) + '</div>' +
           '<p>' + escapeHtml(formula.meaning) + '</p><p><strong>Como a relação é construída:</strong> ' + escapeHtml(formula.derivation) + '</p></div>').join("") + '</section>' : '') +
       (lesson.formulaDerivation ? '<section class="chapter-section"><h2>Dedução passo a passo</h2><p>' + escapeHtml(lesson.formulaDerivation) + '</p></section>' : '') +
       (examplesHtml ? '<section class="chapter-section" id="exemplos"><div class="chapter-eyebrow">Aplicação progressiva</div><h2>Exemplos resolvidos</h2>' +

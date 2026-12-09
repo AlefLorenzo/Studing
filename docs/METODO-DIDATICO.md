@@ -80,6 +80,22 @@ A tela de uma aula deve priorizar a leitura do conteúdo, não a exibição simu
 
 Recolher visualmente uma seção não significa eliminar seu conteúdo. As explicações e os exemplos permanecem disponíveis ao estudante.
 
+## Oficina de redação
+
+A oficina deve começar pelo edital da edição, não por modelos genéricos. O barema da UNEB 2027 é o eixo de revisão e permanece separado de matrizes de outros exames.
+
+As redações reais de nota máxima do ENEM são materiais comparativos. Cada registro deve indicar autoria, ano, tema, fonte e análise autoral de estratégia, sem apresentar a nota do ENEM como nota UNEB. O texto integral continua no endereço da fonte.
+
+A análise de referência pergunta:
+- que movimento de introdução foi usado e como chega ao recorte;
+- qual tese é anunciada e quais eixos de desenvolvimento são prometidos;
+- como o parágrafo constrói afirmação, explicação, evidência e análise;
+- como o repertório é contextualizado e conectado;
+- como a conclusão retoma a linha argumentativa;
+- que cuidado evita uma imitação superficial daquele recurso.
+
+A ferramenta local de revisão informa sinais estruturais e linguísticos simples. Ela não deve se declarar corretor semântico automático, nem atribuir nota oficial. A correção integral de conteúdo, coerência, informação, gramática e argumentação exige leitura contextual do texto.
+
 ## Ciclo de aprendizagem
 
 1. **Pré-teste:** três questões para revelar conhecimentos prévios.

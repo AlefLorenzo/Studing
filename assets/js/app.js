@@ -22,6 +22,7 @@
   let toastTimer = null;
   let selectedEssayFormat = "dissertativo";
   let selectedEssayPerspective = "educacional";
+  let selectedEssayModel = "care-work";
   let essayWorkingDraft = { title: "", text: "" };
   let essayReviewFilterYear = "Todos";
 
@@ -647,6 +648,45 @@
     };
   }
 
+  function renderCompleteEssayModel() {
+    const models = DATA.essayModels || [];
+    if (!models.length) return "";
+    const model = models.find(item => item.id === selectedEssayModel) || models[0];
+    const selector = models.map(item =>
+      '<button class="essay-model-choice ' + (item.id === model.id ? "active" : "") + '" data-action="essay-model-select" data-id="' + attr(item.id) + '">' +
+      '<span>' + escapeHtml(item.theme) + '</span><strong>' + escapeHtml(item.title) + '</strong></button>'
+    ).join("");
+    const completeText = model.paragraphs.map((paragraph,index) => {
+      const safeText = escapeHtml(paragraph.text);
+      const safeHighlight = escapeHtml(paragraph.highlight);
+      const markedText = safeHighlight && safeText.includes(safeHighlight)
+        ? safeText.replace(safeHighlight,'<mark class="essay-integral-highlight">' + safeHighlight + '</mark>')
+        : safeText;
+      return '<section class="essay-integral-paragraph"><div class="essay-paragraph-label">' +
+        escapeHtml(paragraph.label) + '</div><p>' + markedText + '</p></section>';
+    }).join("");
+    const analysis = model.paragraphs.map((paragraph,index) =>
+      '<article class="essay-paragraph-analysis"><div class="essay-paragraph-analysis-heading"><span>' + String(index+1).padStart(2,"0") +
+      '</span><h4>' + escapeHtml(paragraph.label) + '</h4></div>' +
+      '<p><strong>Trecho em destaque:</strong> “' + escapeHtml(paragraph.highlight) + '”</p>' +
+      '<p><strong>O que esse parágrafo faz:</strong> ' + escapeHtml(paragraph.comment) + '</p>' +
+      '<p><strong>Como poderia melhorar:</strong> ' + escapeHtml(paragraph.improve) + '</p></article>'
+    ).join("");
+    return '<section class="essay-reading-block essay-complete-model-section" id="essay-full-model">' +
+      '<div class="eyebrow">Primeiro, leia o texto completo</div><h2>Uma redação inteira antes de olhar os comentários</h2>' +
+      '<p class="essay-section-lead">Escolha um dos modelos autorais. Leia do início ao fim, tente identificar a tese e os argumentos por conta própria e só depois abra a análise. Estes textos são exemplos didáticos originais, não redações reais de participantes nem textos com nota oficial.</p>' +
+      '<div class="essay-model-choices">' + selector + '</div>' +
+      '<div class="essay-integral-card"><div class="essay-integral-header"><span class="pill">Modelo autoral de estudo</span>' +
+      '<h3>' + escapeHtml(model.title) + '</h3><p><strong>Proposta:</strong> ' + escapeHtml(model.theme) + '</p></div>' +
+      '<div class="essay-integral-body">' + completeText + '</div></div>' +
+      '<div class="essay-before-analysis"><strong>Antes de consultar a análise</strong><p>Você consegue localizar a tese? Quais são os dois argumentos? Que explicações e exemplos sustentam cada um? Como a conclusão responde ao desenvolvimento?</p></div>' +
+      '<details class="essay-full-analysis"><summary>Agora, veja a explicação completa, parágrafo por parágrafo</summary><div class="essay-analysis-content">' +
+      '<div class="essay-analysis-overview"><h3>Projeto de texto</h3><p><strong>Tese:</strong> ' + escapeHtml(model.thesis) + '</p><p><strong>Abordagem:</strong> ' + escapeHtml(model.strategy) + '</p></div>' +
+      '<div class="essay-paragraph-analysis-list">' + analysis + '</div>' +
+      '<div class="essay-analysis-conclusion"><h3>O que aprender com esse modelo</h3><ol><li>Leia o comando antes de escolher repertório.</li><li>Faça a tese anunciar os caminhos que realmente serão desenvolvidos.</li><li>Explique a relação de causa e consequência; não apenas liste problemas.</li><li>Use evidências e exemplos para sustentar o raciocínio, não para enfeitar o texto.</li><li>Conclua respondendo aos argumentos que você apresentou.</li></ol></div>' +
+      '</div></details></section>';
+  }
+
   function renderEssayReview(review) {
     if (!review) return "";
     const stats = review.analysis.stats;
@@ -722,13 +762,15 @@
       '<header class="essay-page-heading"><div><div class="eyebrow">Oficina de escrita e argumentação</div><h1>Aprenda a pensar, planejar e escrever.</h1>' +
       '<p>Estude redações reais de alto desempenho, compreenda como os argumentos são construídos e desenvolva um texto próprio para qualquer tema — sem depender de fórmulas decoradas.</p></div>' +
       '<div class="essay-heading-meta"><strong>' + library.essays.length + '</strong><span>redações reais<br>para analisar</span></div></header>' +
-      '<nav class="essay-section-nav" aria-label="Seções da oficina"><a href="#essay-method">Método</a><a href="#essay-types">Tipos de texto</a><a href="#essay-library">30 redações</a><a href="#essay-model">Modelo comentado</a><a href="#essay-practice">Treinar e corrigir</a></nav>' +
+      '<nav class="essay-section-nav" aria-label="Seções da oficina"><a href="#essay-method">Método</a><a href="#essay-types">Tipos de texto</a><a href="#essay-full-model">Redação completa</a><a href="#essay-library">30 referências</a><a href="#essay-model">Modelo linha a linha</a><a href="#essay-practice">Treinar e corrigir</a></nav>' +
 
       '<section class="essay-exam-contract" id="essay-exam"><div class="eyebrow">O que vale na sua prova</div><h2>A redação da UNEB tem um barema próprio.</h2>' +
       '<p>O Vestibular UNEB 2027 avalia a redação de 0 a 10 pontos. Use os quatro critérios oficiais como guia principal da sua escrita e revisão.</p>' +
       '<div class="essay-rubric-grid">' + rubric.map(item => '<div class="essay-rubric-card"><strong>' + item[1].toFixed(1).replace(".",",") + '</strong><span>' + escapeHtml(item[0]) + '</span></div>').join("") + '</div>' +
       '<div class="essay-exam-rules"><p><strong>Extensão:</strong> 20 a 30 linhas.</p><p><strong>Risco de nota zero:</strong> fuga ao tema, texto pré-fabricado, verso, ilegibilidade e outras situações descritas no edital.</p><p><strong>Regra de ouro:</strong> responda exatamente ao comando; não tente encaixar uma redação memorizada.</p></div>' +
       '<a href="https://editais.uneb.br/edital_082_2026" target="_blank" rel="noopener">Consultar Edital UNEB 2027 ↗</a></section>' +
+
+      renderCompleteEssayModel() +
 
       '<section class="essay-reading-block" id="essay-method"><div class="eyebrow">Método transferível</div><h2>Como começar uma redação sobre qualquer tema</h2>' +
       '<p class="essay-section-lead">O segredo não é decorar uma introdução. É transformar o comando em uma pergunta, responder com uma tese e provar essa tese em etapas.</p>' +

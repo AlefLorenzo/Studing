@@ -531,6 +531,26 @@
     })
   };
 
+  lessons["mat-funcao-segundo"] = chapter({
+    why: "A função quadrática foi desenvolvida para modelar relações em que a variação não é constante. Ela é útil quando uma grandeza cresce e depois diminui, ou diminui e depois cresce, como áreas com perímetro fixo, trajetórias idealizadas e problemas de máximo e mínimo.",
+    origin: "Métodos para resolver problemas equivalentes a equações quadráticas já eram conhecidos na Babilônia antiga, por procedimentos numéricos e geométricos. A escrita algébrica simbólica e a fórmula geral foram sendo desenvolvidas ao longo de muitos séculos por diferentes tradições matemáticas; não existe um único inventor da fórmula moderna.",
+    howItWorks: [
+      ["Modelo e coeficientes", "A expressão f(x)=ax²+bx+c descreve a relação. O coeficiente a determina a concavidade; b e c participam da posição do gráfico."],
+      ["Raízes e discriminante", "As raízes satisfazem f(x)=0. O discriminante Δ=b²−4ac indica se há duas, uma ou nenhuma raiz real."],
+      ["Vértice e otimização", "O vértice é o ponto de máximo quando a<0 e de mínimo quando a>0. Sua abscissa é xv=−b/(2a)."],
+      ["Forma fatorada e forma de vértice", "A forma fatorada destaca as raízes. A forma a(x−h)²+k destaca o vértice (h,k). Cada forma facilita uma leitura diferente do mesmo modelo."],
+      ["Condições do modelo", "A interpretação depende do domínio da variável. Tempo, comprimento e quantidade produzida geralmente não podem assumir qualquer valor real."]
+    ],
+    appendExamples: [
+      ["Interpretar os sinais da função", "Considere f(x)=x²−6x+8 e determine em quais intervalos a função é positiva.", "Fatore: f(x)=(x−2)(x−4). As raízes são 2 e 4. Como a=1 é positivo, a parábola abre para cima: fica positiva fora do intervalo entre as raízes e negativa entre 2 e 4."],
+      ["Altura máxima de um objeto", "A altura de uma bola é h(t)=−5t²+20t, em metros, com t em segundos. Qual é a altura máxima?", "Como a<0, o vértice é máximo. tᵥ=−20/(2·−5)=2 s. h(2)=−5·4+40=20 m. O modelo estima altura máxima de 20 metros após 2 segundos."],
+      ["Comparar aberturas", "Compare f(x)=x², g(x)=2x² e h(x)=0,5x².", "As três parábolas abrem para cima e têm vértice em (0,0). Quanto maior o valor absoluto de a, mais estreita é a parábola: g é mais estreita; h é mais aberta."],
+      ["Ler a forma de vértice", "Uma função é f(x)=2(x−3)²−8. Identifique o vértice e o valor mínimo.", "A forma a(x−h)²+k revela diretamente o vértice (h,k). Logo, V=(3,−8). Como a=2 é positivo, −8 é o valor mínimo."],
+      ["Resolver por fatoração", "Resolva x²+7x+12=0.", "Procure dois números cujo produto seja 12 e cuja soma seja 7: 3 e 4. Então (x+3)(x+4)=0, de modo que x=−3 ou x=−4. Confira substituindo cada raiz na equação."],
+      ["Respeitar o domínio físico", "A área de um retângulo é A(x)=x(10−x), em que x representa um lado e 10−x o outro. Quais valores de x fazem sentido?", "Ambos os lados precisam ser positivos: x>0 e 10−x>0. Portanto, 0<x<10. Valores fora desse intervalo podem existir na expressão algébrica, mas não representam o retângulo descrito."]
+    ]
+  });
+
   for (const [id, data] of Object.entries(lessons)) {
     const current = D.lessons[id];
     if (current) {
@@ -538,7 +558,11 @@
         current.questions.every(question => question.options?.length === 5 && question.whyOptions?.length === 5)
         ? current.questions
         : data.questions;
-      D.lessons[id] = { ...current, ...data, questions: preservedQuestions };
+      const { appendExamples, ...lessonData } = data;
+      const examples = appendExamples
+        ? [...(current.examples || []), ...appendExamples]
+        : (lessonData.examples || current.examples || []);
+      D.lessons[id] = { ...current, ...lessonData, examples, questions: preservedQuestions };
     } else {
       D.lessons[id] = data;
     }

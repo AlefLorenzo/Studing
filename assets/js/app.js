@@ -236,6 +236,10 @@
       '<div class="activity-list"><div class="activity-item"><span class="activity-dot"></span><div><strong>13/12/2026 · Primeiro dia</strong><span>Português/Literatura, língua estrangeira, Ciências Humanas e Redação · 4h30</span></div></div>' +
       '<div class="activity-item"><span class="activity-dot"></span><div><strong>14/12/2026 · Segundo dia</strong><span>Matemática e Ciências da Natureza · 4h</span></div></div></div>' +
       '<p style="font-size:10px;margin:12px 0 0">A distribuição oficial é por áreas integradas. Consulte o edital e os comunicados da UNEB.</p></section></div>' +
+      '<section class="panel study-method-panel" style="margin-top:20px"><div class="panel-header"><div><h3>' + escapeHtml(DATA.studyMethod.title) + '</h3><p>Um ciclo prático para transformar leitura em conhecimento que você consegue recuperar e aplicar.</p></div><span class="pill ready">Aprendizagem ativa</span></div>' +
+      '<div class="study-cycle-grid">' + DATA.studyMethod.cycles.map((step, index) => '<article class="study-cycle-card"><span class="study-cycle-number">' + String(index + 1).padStart(2, "0") + '</span><strong>' + escapeHtml(step[0]) + '</strong><p>' + escapeHtml(step[1]) + '</p></article>').join("") + '</div>' +
+      '<div class="section-title"><div><h3>Como diagnosticar seus erros</h3><p>Classifique o motivo do erro antes de simplesmente refazer a questão.</p></div></div>' +
+      '<div class="error-diagnosis-grid">' + DATA.studyMethod.errorTypes.map(item => '<div class="error-diagnosis-card"><strong>' + escapeHtml(item[0]) + '</strong><span>' + escapeHtml(item[1]) + '</span></div>').join("") + '</div></section>' +
       '<div class="footer-note">Plataforma independente de estudos. Não é mantida pela UNEB.</div>';
   }
 

@@ -22,11 +22,24 @@ function runSyntax(source, label) {
 vm.runInNewContext(read("assets/js/data.js"), sandbox, { filename: "data.js" });
 vm.runInNewContext(read("assets/js/advanced.js"), sandbox, { filename: "advanced.js" });
 vm.runInNewContext(read("assets/js/essay-research.js"), sandbox, { filename: "essay-research.js" });
+vm.runInNewContext(read("assets/js/math-render.js"), sandbox, { filename: "math-render.js" });
 vm.runInNewContext(read("assets/js/lesson-standard.js"), sandbox, { filename: "lesson-standard.js" });
 vm.runInNewContext(read("assets/js/learning.js"), sandbox, { filename: "learning.js" });
 
 const data = windowObject.UNEB_STUDY_DATA;
 assert(data && Array.isArray(data.subjects), "Catálogo de matérias não carregou.");
+
+assert(windowObject.UNEB_MATH_RENDERER && typeof windowObject.UNEB_MATH_RENDERER.render === "function", "Renderizador matemático não carregou.");
+const quadraticMath = windowObject.UNEB_MATH_RENDERER.render("x = (−b ± √(b² − 4ac))/(2a)");
+assert(quadraticMath.includes("math-fraction"), "A fórmula quadrática deve exibir fração empilhada.");
+assert(quadraticMath.includes("math-numerator") && quadraticMath.includes("math-denominator"), "A fração deve separar numerador e denominador.");
+const nestedMath = windowObject.UNEB_MATH_RENDERER.render("F = G · (m₁m₂/r²)");
+assert(nestedMath.includes("math-fraction"), "Frações dentro de parênteses devem ser formatadas.");
+const chainMath = windowObject.UNEB_MATH_RENDERER.render("n₁/ν₁ = n₂/ν₂");
+assert((chainMath.match(/math-fraction/g) || []).length === 2, "Equações com duas razões devem renderizar ambas as frações.");
+const compoundMath = windowObject.UNEB_MATH_RENDERER.render("v = λf = λ/T");
+assert(compoundMath.includes("math-fraction"), "Equações encadeadas devem preservar e formatar a fração final.");
+
 
 assert(data.essayLibrary && Array.isArray(data.essayLibrary.essays), "Biblioteca de redações não carregou.");
 assert(data.essayLibrary.essays.length >= 30, "A biblioteca precisa conter pelo menos 30 redações.");
@@ -174,6 +187,8 @@ const indexHtml = read("index.html");
 assert(indexHtml.indexOf('src="assets/js/data.js"') < indexHtml.indexOf('src="assets/js/advanced.js"'), "advanced.js deve ser carregado depois de data.js.");
 assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/essay-research.js"'), "essay-research.js deve ser carregado depois de advanced.js.");
 assert(indexHtml.indexOf('src="assets/js/essay-research.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de essay-research.js.");
+assert(indexHtml.indexOf('src="assets/js/learning.js"') < indexHtml.indexOf('src="assets/js/math-render.js"'), "math-render.js deve ser carregado depois de learning.js.");
+assert(indexHtml.indexOf('src="assets/js/math-render.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de math-render.js.");
 assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de advanced.js.");
 assert(indexHtml.indexOf('src="assets/js/lesson-standard.js"') < indexHtml.indexOf('src="assets/js/learning.js"'), "learning.js deve ser carregado depois de lesson-standard.js.");
 assert(indexHtml.indexOf('src="assets/js/learning.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de learning.js.");
@@ -181,6 +196,8 @@ assert(read("sw.js").includes("./assets/js/lesson-standard.js"), "Service worker
 assert(read("sw.js").includes("./assets/js/learning.js"), "Service worker não está armazenando learning.js.");
 assert(read("sw.js").includes("./assets/js/advanced.js"), "Service worker não está armazenando advanced.js.");
 assert(read("sw.js").includes("./assets/js/essay-research.js"), "Service worker não está armazenando essay-research.js.");
+assert(read("sw.js").includes("./assets/js/math-render.js"), "Service worker não está armazenando math-render.js.");
+assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v7"'), "Cache PWA não foi atualizado para a notação matemática.");
 assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v6"'), "Cache PWA não foi atualizado para a interface de redação.");
 
 console.log("UNEB PREPARA — verificação de integridade");
@@ -198,4 +215,5 @@ console.log("Perspectivas argumentativas: " + essay.perspectives.length);
 console.log("Modelo de redação comentado linha por linha: " + lineCount + " linhas");
 console.log("Provas anteriores indexadas: " + data.examResearch.papers.length);
 console.log("Redações reais de nota máxima catalogadas com ficha de análise: " + data.essayLibrary.essays.length);
+console.log("Renderização matemática compacta com frações: OK");
 console.log("Sintaxe, ordem de carregamento e estrutura: OK");

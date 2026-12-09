@@ -400,6 +400,15 @@
         ["Análise dimensional", "Verifique se as unidades de uma equação são compatíveis. Não se pode somar diretamente metros com segundos."],
         ["Algarismos significativos", "A escrita de uma medida comunica a resolução adotada. Não se deve apresentar um resultado com precisão muito maior do que os dados permitem."]
       ],
+      explanation: [
+        ["Grandeza e unidade", "Grandeza é aquilo que se mede; unidade é o padrão usado para expressar a medida. Dizer 5 m comunica comprimento, enquanto 5 s comunica tempo."],
+        ["Sete unidades de base", "O SI usa metro (m), quilograma (kg), segundo (s), ampere (A), kelvin (K), mol (mol) e candela (cd) como unidades de base."],
+        ["Grandeza derivada", "Velocidade combina comprimento e tempo (m/s); aceleração combina comprimento e tempo ao quadrado (m/s²); força usa kg·m/s²."],
+        ["Prefixos decimais", "Quilo corresponde a 10³, centi a 10⁻² e mili a 10⁻³. Eles permitem escrever valores grandes ou pequenos de forma prática."],
+        ["Precisão e exatidão", "Precisão está relacionada à repetibilidade e resolução das medidas; exatidão diz respeito à proximidade do valor medido em relação ao valor de referência."],
+        ["Algarismos significativos", "São os dígitos que comunicam a precisão de uma medida. O registro não deve sugerir mais informação do que o instrumento permite."],
+        ["Análise dimensional", "As unidades funcionam como uma verificação algébrica. Se uma expressão destinada a calcular distância terminar em segundos, há incompatibilidade."]
+      ],
       formulas: [
         {name:"Velocidade média",expression:"vₘ = Δs / Δt",meaning:"Δs é o deslocamento e Δt é o intervalo de tempo. No SI, a unidade é m/s.",derivation:"Velocidade expressa quanto o deslocamento varia por unidade de tempo. Por isso, divide-se uma grandeza de comprimento por uma de tempo: metro dividido por segundo."},
         {name:"Densidade",expression:"ρ = m / V",meaning:"m é a massa e V é o volume. No SI, kg/m³.",derivation:"Densidade compara a quantidade de massa contida em cada unidade de volume; por isso é definida como massa dividida pelo volume."},
@@ -441,6 +450,15 @@
         ["Evidências", "Mudança de cor, formação de gás, precipitado, liberação ou absorção de energia podem indicar reação, mas precisam ser interpretadas no contexto."],
         ["Conservação da massa", "Em sistema fechado, a massa total dos reagentes é igual à massa total dos produtos."],
         ["Energia", "Reações podem liberar energia (exotérmicas) ou absorvê-la (endotérmicas). A energia é transferida, não criada do nada."]
+      ],
+      explanation: [
+        ["Substância", "É um tipo de matéria com composição e propriedades características. Água pura, oxigênio e cloreto de sódio são exemplos."],
+        ["Mistura", "É formada por duas ou mais substâncias. Pode ser homogênea, quando apresenta uma fase, ou heterogênea, quando apresenta duas ou mais fases."],
+        ["Mudança de estado", "Fusão, solidificação, vaporização, condensação e sublimação alteram o estado físico sem necessariamente alterar a identidade química."],
+        ["Reação química", "Reagentes são convertidos em produtos por reorganização de átomos e ligações químicas. A equação representa essa transformação."],
+        ["Evidências experimentais", "Gás, precipitado, alteração de cor ou variação de temperatura podem indicar reação; a interpretação depende da situação e de controles."],
+        ["Conservação da massa", "Em sistema fechado, a matéria não desaparece: os átomos presentes nos reagentes são redistribuídos nos produtos."],
+        ["Energia nas reações", "Uma reação exotérmica transfere energia para o ambiente; uma endotérmica absorve energia do ambiente. A variação depende do sistema e das condições."]
       ],
       formulas: [
         {name:"Conservação da massa",expression:"massa dos reagentes = massa dos produtos",meaning:"Em uma reação realizada em sistema fechado, a massa total se conserva.",derivation:"Os átomos não desaparecem nem surgem na reação química comum; eles se reorganizam. Como a quantidade de cada tipo de átomo é conservada, a massa total também se conserva."}

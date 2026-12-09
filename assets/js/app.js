@@ -696,7 +696,7 @@
       }).join("") + '</div></details>'
     ).join("");
     const essayCards = library.essays.map((essay,index) =>
-      '<details class="essay-reference-card" data-year="' + essay.year + '" data-search="' + attr((essay.author + " " + essay.theme + " " + essay.repertoire + " " + essay.opening).toLocaleLowerCase("pt-BR")) + '">' +
+      '<details class="essay-reference-card" data-year="' + essay.year + '" data-search="' + attr((essay.author + " " + essay.theme + " " + essay.repertoire + " " + essay.opening + " " + essay.strength + " " + essay.studyQuestion + " " + essay.watchOut + " " + essay.analysisFocus + " " + essay.howToImprove).toLocaleLowerCase("pt-BR")) + '">' +
       '<summary><span class="essay-reference-number">' + String(index + 1).padStart(2,"0") + '</span><span class="essay-reference-main"><strong>' + escapeHtml(essay.author) + '</strong><small>ENEM ' + essay.year + ' · ' + escapeHtml(essay.repertoire) + '</small></span><span class="essay-reference-score">1000 ENEM</span></summary>' +
       '<div class="essay-reference-body"><p class="essay-reference-theme"><strong>Tema:</strong> ' + escapeHtml(essay.theme) + '</p>' +
       '<p><strong>Abordagem de abertura:</strong> ' + escapeHtml(essay.opening) + '</p>' +

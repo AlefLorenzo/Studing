@@ -516,7 +516,8 @@
   for (const [id, data] of Object.entries(lessons)) {
     const current = D.lessons[id];
     if (current) {
-      const preservedQuestions = Array.isArray(current.questions) && current.questions.length >= 5
+      const preservedQuestions = Array.isArray(current.questions) && current.questions.length >= 5 &&
+        current.questions.every(question => question.options?.length === 5 && question.whyOptions?.length === 5)
         ? current.questions
         : data.questions;
       D.lessons[id] = { ...current, ...data, questions: preservedQuestions };

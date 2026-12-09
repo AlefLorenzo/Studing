@@ -2,53 +2,78 @@
 
 ## Princípio
 
-O objetivo de cada aula é levar o estudante de uma compreensão inicial para a aplicação autônoma em uma questão nova. Uma página com título e resumo não é uma aula completa.
+O estudante precisa entender o conceito, sua história e finalidade, como funciona, quais são suas condições de validade e como aplicá-lo. Uma fórmula decorada ou um resumo de duas linhas não representa aprendizagem suficiente.
 
-## Ciclo recomendado
+## Estrutura de cada matéria
 
-1. **Diagnóstico:** três perguntas curtas para ativar conhecimentos prévios e revelar lacunas.
-2. **Fundamento:** definição em linguagem simples, vocabulário, analogia e pré-requisitos.
-3. **Aprofundamento:** explicação formal, relações, exceções, fórmulas ou fontes.
-4. **Exemplos graduados:** demonstração passo a passo, incluindo por que cada etapa é necessária.
-5. **Prática guiada:** exercício com pistas, seguido de exercício sem pistas.
-6. **Questão contextualizada:** problema autoral com texto, gráfico, tabela, imagem descrita ou situação realista.
-7. **Recuperação ativa:** lembrar sem olhar, depois conferir e corrigir.
-8. **Revisão espaçada:** retomada no dia seguinte, depois em alguns dias e na semana seguinte, com reforço antecipado quando houver erro.
-9. **Simulado misto:** combinar assuntos para treinar seleção do conceito adequado.
+1. **O que a área estuda:** objeto, perguntas centrais e relação com outras áreas.
+2. **Origem e desenvolvimento:** necessidades humanas, problemas científicos e mudanças históricas que contribuíram para a área.
+3. **Por que esse conhecimento é importante:** aplicações sociais, científicas, culturais e cotidianas.
+4. **Como funciona:** conceitos, processos, relações e métodos de investigação.
+5. **Conceitos centrais:** vocabulário, distinções e conexões.
+6. **Como estudar:** passos para interpretar, resolver e revisar.
+7. **Aplicações e erros comuns:** uso em novos contextos e limites de interpretação.
 
-## Estrutura mínima de uma aula completa
+## Estrutura de cada módulo
 
-- Objetivos de aprendizagem observáveis.
-- Pré-requisitos.
-- Explicação intuitiva.
-- Explicação técnica.
-- Vocabulário essencial.
-- Pelo menos cinco exemplos resolvidos de dificuldade crescente.
-- Representação visual quando acrescentar compreensão.
-- Conexões com outros assuntos e com o programa da UNEB.
-- Erros frequentes e como evitá-los.
-- Resumo que preserve as relações importantes.
-- Flashcards para recuperação ativa.
-- Questões com gabarito comentado.
-- Referências de materiais complementares confiáveis.
+Cada módulo apresenta:
+- o conjunto de tópicos que reúne;
+- por que esses conteúdos estão relacionados;
+- como estudá-los em sequência;
+- focos para distinguir conceitos próximos.
+
+## Estrutura de cada assunto
+
+Cada página de assunto deve ajudar o estudante a:
+- explicar o tema com palavras próprias;
+- situá-lo na matéria e no módulo;
+- compreender seu propósito e funcionamento;
+- relacioná-lo a outros conceitos;
+- interpretar um exemplo novo;
+- identificar o que ainda não sabe.
+
+## Padrão específico para fórmulas
+
+Cada fórmula ou relação deve apresentar:
+
+1. **Problema que ela resolve:** qual situação motivou a necessidade da relação.
+2. **Origem histórica:** antecedentes, pesquisadores, experiências e evolução da ideia, sem inventar um inventor único.
+3. **Natureza da relação:** definição, dedução matemática, lei empírica ou modelo.
+4. **Construção passo a passo:** de onde vêm os termos e como chegar à expressão.
+5. **Símbolos e unidades:** significado de cada letra, unidade e convenção de sinais.
+6. **Condições de validade:** hipóteses e limites de aplicação.
+7. **Exemplo resolvido:** substituição organizada, cálculo e interpretação.
+8. **Erros comuns:** confusões de símbolo, unidade, sinal, base ou hipótese.
+
+### Exemplos de distinção epistemológica
+
+- A densidade \`ρ = m/V\` é uma definição de razão entre massa e volume.
+- A equação do MRU \`s = s₀ + vt\` pode ser deduzida da velocidade constante.
+- A Lei de Ohm é uma relação empírica que não vale para todos os componentes em qualquer condição.
+- A equação \`PV = nRT\` representa um modelo ideal de gás e tem hipóteses de aplicação.
+
+## Ciclo de aprendizagem
+
+1. **Pré-teste:** três questões para revelar conhecimentos prévios.
+2. **Compreensão:** ler o contexto histórico, propósito e explicação intuitiva.
+3. **Formalização:** aprender conceitos, linguagem técnica e relações.
+4. **Exemplificação:** observar casos resolvidos do simples ao complexo.
+5. **Prática guiada:** resolver com pistas e depois sem pistas.
+6. **Aplicação:** interpretar um problema novo no perfil do vestibular.
+7. **Recuperação ativa:** lembrar sem consultar a aula e depois conferir.
+8. **Correção:** classificar o erro como conceitual, interpretativo, procedimental, de cálculo, unidade ou atenção.
+9. **Revisão espaçada:** retomar no dia seguinte, alguns dias depois e na semana seguinte.
+10. **Simulado misto:** combinar tópicos para treinar a escolha do método adequado.
 
 ## Questões no perfil de vestibular
 
-As questões autorais avançadas usam cinco alternativas (A–E), uma correta, contexto suficiente, dados consistentes e distratores plausíveis. O comentário deve explicar:
+As questões autorais avançadas usam cinco alternativas A–E, uma correta, contexto suficiente e distratores plausíveis. A correção deve explicar:
 - por que a alternativa correta responde ao problema;
-- qual erro de interpretação, conceito, cálculo ou unidade torna cada distrator inadequado.
+- qual interpretação ou conceito torna cada distrator inadequado;
+- como reconhecer esse tipo de armadilha em uma questão diferente.
 
-As questões não devem reproduzir enunciados integrais de provas protegidas. Use as provas antigas para analisar habilidades e nível de raciocínio, não para copiar.
-
-## Classificação de erros
-
-- **Conceito:** regra ou definição não compreendida.
-- **Interpretação:** leitura incorreta do comando, gráfico ou fonte.
-- **Procedimento:** escolha inadequada de etapas.
-- **Cálculo:** erro aritmético ou algébrico.
-- **Unidade e escala:** conversão ou leitura incorreta.
-- **Atenção:** condição, exceção ou palavra-chave ignorada.
+As questões não devem reproduzir enunciados integrais de provas protegidas. As provas antigas servem para estudar habilidades e nível de raciocínio.
 
 ## Critério de conclusão
 
-Um tópico não deve ser marcado como dominado apenas por ter sido aberto ou lido. A conclusão deve depender de desempenho em uma avaliação correspondente ao conteúdo. Tópicos ainda sem aula devem permanecer identificados como roteiro do edital/em preparação.
+Abrir uma aula ou marcar leitura não significa dominar um assunto. O domínio depende de desempenho em uma avaliação correspondente ao conteúdo. Tópicos ainda sem aula específica permanecem identificados como em aprofundamento.

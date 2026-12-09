@@ -2,6 +2,7 @@
   "use strict";
 
   const DATA = window.UNEB_STUDY_DATA;
+  const LEARNING = DATA.learning || { subjectGuides: {}, moduleGuides: {}, formulas: {}, formulaRefs: {} };
   const STORAGE_KEY = "uneb-prepara-progress-v1";
   const app = document.getElementById("app");
   const breadcrumb = document.getElementById("breadcrumb");
@@ -260,6 +261,98 @@
       '<p class="footer-note">Inglês, Espanhol e Francês aparecem como trilhas alternativas. Estude a opção indicada na sua inscrição.</p>';
   }
 
+  function renderSubjectLearning(subject) {
+    const guide = LEARNING.subjectGuides[subject.id];
+    if (!guide) return '<div class="source-note">Guia aprofundado desta matéria em preparação.</div>';
+    const formulaEntries = Object.entries(LEARNING.formulas).flatMap(([topicId, list]) => {
+      const item = findTopic(topicId);
+      return item && item.subject.id === subject.id ? list.map(formula => ({ topic: item, formula })) : [];
+    });
+    return '<section class="panel subject-knowledge-panel">' +
+      '<div class="subject-knowledge-lead"><div class="eyebrow">Entenda a matéria antes de decorar</div><h2>O que esta área estuda?</h2><p>' + escapeHtml(guide.lead) + '</p></div>' +
+      '<div class="subject-knowledge-grid">' +
+      '<article class="knowledge-block"><span class="knowledge-icon">⌛</span><h3>Origem e desenvolvimento</h3><p>' + escapeHtml(guide.origin) + '</p></article>' +
+      '<article class="knowledge-block"><span class="knowledge-icon">◎</span><h3>Por que este conhecimento foi desenvolvido?</h3><p>' + escapeHtml(guide.why) + '</p></article>' +
+      '<article class="knowledge-block"><span class="knowledge-icon">↗</span><h3>Como funciona</h3><p>' + escapeHtml(guide.how) + '</p></article>' +
+      '</div>' +
+      '<div class="section-title"><div><h3>Conceitos que estruturam a matéria</h3><p>Entenda as ideias centrais e como elas se relacionam.</p></div></div>' +
+      '<div class="knowledge-concept-grid">' + guide.core.map((item, index) =>
+        '<article class="knowledge-concept"><span class="knowledge-index">' + String(index + 1).padStart(2, "0") + '</span><div><strong>' + escapeHtml(item[0]) + '</strong><p>' + escapeHtml(item[1]) + '</p></div></article>'
+      ).join("") + '</div>' +
+      '<div class="knowledge-two-columns"><div><h3>Como estudar esta matéria</h3><ol>' + guide.method.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol></div>' +
+      '<div><h3>Onde esse conhecimento aparece</h3><ul>' + guide.applications.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div></div>' +
+      '<details class="knowledge-cautions"><summary>Erros de interpretação que você deve evitar</summary><ul>' + guide.cautions.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></details>' +
+      (formulaEntries.length ? '<div class="section-title"><div><h3>Fórmulas e relações desta matéria</h3><p>Abra o assunto para aprender de onde vem cada expressão, o que significa cada símbolo e quando usar.</p></div><span class="pill ready">' + formulaEntries.length + ' relações</span></div>' +
+        '<div class="formula-index-grid">' + formulaEntries.map(entry =>
+          '<button class="formula-index-card" data-action="open-topic" data-id="' + attr(entry.topic.id) + '"><span>' + escapeHtml(entry.topic.title) + '</span><strong>' + escapeHtml(entry.formula.equation) + '</strong><small>Ver origem e dedução →</small></button>'
+        ).join("") + '</div>' : '') +
+      '</section>';
+  }
+
+  function renderModuleLearning(subject, module) {
+    const key = subject.id + "|" + module.title;
+    const guide = LEARNING.moduleGuides[key];
+    const subjectGuide = LEARNING.subjectGuides[subject.id];
+    const fallback = {
+      what: "Este módulo reúne os seguintes tópicos: " + module.topics.map(topic => topic.title).join("; ") + ". A sequência foi organizada para que você estude as partes do conteúdo programático dentro de uma mesma unidade.",
+      why: "O módulo contribui para compreender " + subject.name + " como uma área de conhecimento. " + (subjectGuide ? subjectGuide.why : ""),
+      how: subjectGuide ? subjectGuide.method.slice(0, 3).join(" ") : "Defina os conceitos, analise exemplos, estabeleça relações entre os tópicos e depois aplique o conhecimento em questões.",
+      focus: module.topics.slice(0, 5).map(topic => topic.title)
+    };
+    const content = guide || fallback;
+    return '<details class="module-explainer"><summary><span>Entenda este módulo</span><small>O que estuda · por que importa · como aprender</small></summary>' +
+      '<div class="module-explainer-content"><div><strong>O que você vai estudar</strong><p>' + escapeHtml(content.what) + '</p></div>' +
+      '<div><strong>Por que esse conjunto de conteúdos importa</strong><p>' + escapeHtml(content.why) + '</p></div>' +
+      '<div><strong>Como compreender e aplicar</strong><p>' + escapeHtml(content.how) + '</p></div>' +
+      '<div><strong>Focos de aprendizagem</strong><div class="topic-meta">' + content.focus.map(item => '<span class="pill">' + escapeHtml(item) + '</span>').join("") + '</div></div></div></details>';
+  }
+
+  function renderFormulaGuides(topicId) {
+    const formulas = LEARNING.formulas[topicId] || [];
+    if (!formulas.length) return "";
+    const refs = LEARNING.formulaRefs[topicId] || [];
+    return '<section class="panel formula-origin-panel"><div class="eyebrow">Matemática por trás da fórmula</div><h2>De onde vem e como se constrói</h2>' +
+      '<p class="formula-intro">Não memorize a expressão isoladamente. Entenda o problema que ela resolve, as ideias que a sustentam e as condições em que pode ser usada.</p>' +
+      formulas.map((formula, formulaIndex) =>
+        '<article class="formula-lesson"><div class="formula-lesson-head"><span class="pill">Relação ' + (formulaIndex + 1) + '</span><h3>' + escapeHtml(formula.name) + '</h3></div>' +
+        '<div class="formula-equation"><span>Expressão</span><code>' + escapeHtml(formula.equation) + '</code></div>' +
+        '<div class="formula-context-grid"><div><strong>Origem e desenvolvimento</strong><p>' + escapeHtml(formula.origin) + '</p></div>' +
+        '<div><strong>Por que precisamos dela?</strong><p>' + escapeHtml(formula.why) + '</p></div></div>' +
+        '<div class="formula-derivation"><strong>Construção passo a passo</strong><ol>' + formula.derivation.map(step => '<li>' + escapeHtml(step) + '</li>').join("") + '</ol></div>' +
+        '<div class="formula-symbols"><strong>O que significa cada símbolo?</strong>' +
+        formula.symbols.map(symbol => '<div><code>' + escapeHtml(symbol[0]) + '</code><span>' + escapeHtml(symbol[1]) + '</span></div>').join("") + '</div>' +
+        '<div class="formula-practice-grid"><div><strong>Quando usar</strong><p>' + escapeHtml(formula.conditions) + '</p></div><div><strong>Exemplo</strong><p>' + escapeHtml(formula.example) + '</p></div></div>' +
+        '<div class="formula-warning"><strong>Erro comum:</strong> ' + escapeHtml(formula.warning) + '</div></article>'
+      ).join("") +
+      (refs.length ? '<div class="formula-sources"><strong>Leitura de apoio</strong>' + refs.map((url, index) => '<a href="' + attr(url) + '" target="_blank" rel="noopener">Fonte de referência ' + (index + 1) + ' ↗</a>').join("") + '</div>' : '') +
+      '</section>';
+  }
+
+  function renderTopicLearning(item) {
+    const guide = LEARNING.subjectGuides[item.subject.id];
+    const key = item.subject.id + "|" + item.module.title;
+    const moduleGuide = LEARNING.moduleGuides[key];
+    const moduleContent = moduleGuide || {
+      what: "Este tópico faz parte do módulo “" + item.module.title + "”. Para compreendê-lo, identifique sua definição, os elementos que o compõem, as relações com os demais tópicos do módulo e os exemplos em que aparece.",
+      why: "O assunto amplia a compreensão de " + item.subject.name + " e integra o conteúdo programático do vestibular. " + (guide ? guide.why : ""),
+      how: guide ? guide.method.slice(0, 3).join(" ") : "Comece pela definição, identifique os elementos do processo e use exemplos para verificar se compreendeu a relação.",
+      focus: item.module.topics.map(topic => topic.title)
+    };
+    const formulaHtml = renderFormulaGuides(item.id);
+    return '<section class="panel topic-context-panel"><div class="eyebrow">Contexto, conceito e aplicação</div><h2>Antes de começar: entenda o lugar deste assunto</h2>' +
+      (guide ? '<p class="topic-subject-lead">' + escapeHtml(guide.lead) + '</p><div class="topic-context-grid"><div><strong>Como esse campo se desenvolveu</strong><p>' + escapeHtml(guide.origin) + '</p></div><div><strong>Para que serve esse conhecimento</strong><p>' + escapeHtml(guide.why) + '</p></div></div>' : '') +
+      '<div class="module-topic-context"><div><strong>O que estudar em “' + escapeHtml(item.module.title) + '”</strong><p>' + escapeHtml(moduleContent.what) + '</p></div>' +
+      '<div><strong>Por que este conteúdo importa</strong><p>' + escapeHtml(moduleContent.why) + '</p></div>' +
+      '<div><strong>Como funciona e como raciocinar</strong><p>' + escapeHtml(moduleContent.how) + '</p></div>' +
+      '<div><strong>Conceitos relacionados</strong><div class="topic-meta">' + moduleContent.focus.map(name => '<span class="pill">' + escapeHtml(name) + '</span>').join("") + '</div></div></div>' +
+      '<div class="topic-thinking-check"><strong>Ao terminar este assunto, confira se consegue:</strong><ol>' +
+      '<li>Explicar com suas palavras o que significa “' + escapeHtml(item.title) + '”.</li>' +
+      '<li>Descrever como o conceito ou processo funciona, sem depender de decorar uma frase.</li>' +
+      '<li>Relacionar o assunto a pelo menos um tópico do mesmo módulo.</li>' +
+      '<li>Interpretar um exemplo novo e justificar sua resposta com conceitos ou evidências.</li>' +
+      '</ol></div></section>' + formulaHtml;
+  }
+
   function renderSubject() {
     const subject = findSubject(selectedSubject);
     if (!subject) { setView("subjects"); return; }
@@ -270,9 +363,11 @@
       '<button class="button secondary" data-view="subjects">← Todas as matérias</button></div>' +
       '<div class="subject-intro">' + subjectIcon(subject) + '<div style="flex:1"><h2>' + stats.completed + " de " + stats.total + " assuntos dominados</h2><p>Seu progresso nesta matéria é " + stats.percent + "%. Abra qualquer tópico para estudar, revisar e praticar.</p>" +
       '<div class="progress-line" style="margin-top:11px"><span style="width:' + stats.percent + '%"></span></div></div></div>' +
+      renderSubjectLearning(subject) +
       subject.modules.map((module, index) => {
         const done = module.topics.filter(topic => state.progress[topic.id]?.completed).length;
         return '<section class="module-card"><div class="module-heading"><h3>' + escapeHtml(module.title) + '</h3><span>' + done + " / " + module.topics.length + " assuntos dominados</span></div>" +
+          renderModuleLearning(subject, module) +
           '<div class="topic-list">' + module.topics.map(topic => topicRow(topic, subject)).join("") + "</div></section>";
       }).join("") +
       '<div class="source-note">O nome dos módulos segue a organização do conteúdo programático. A divisão em aulas e níveis é didática e não altera o texto do edital.</div>';
@@ -299,7 +394,8 @@
     if (!lesson) {
       app.innerHTML = topicHeader(item, fav, progress) +
         '<div class="lesson-layout"><div class="lesson-content">' +
-        '<section class="panel lesson-section"><div class="eyebrow">Roteiro do conteúdo programático</div><h2>O que você precisa estudar</h2>' +
+        renderTopicLearning(item) +
+        '<section class="panel lesson-section"><div class="eyebrow">Aprofundamento específico</div><h2>Como transformar o roteiro em domínio do assunto</h2>' +
         '<p>' + escapeHtml(item.summary || "Este tópico está listado no conteúdo programático do Vestibular UNEB 2027. Use o roteiro abaixo para organizar sua leitura e aprofundar o tema com materiais complementares.") + '</p>' +
         '<div class="source-note"><strong>Transparência do conteúdo:</strong> este tópico já está catalogado, mas a aula autoral completa e sua prova comentada ainda estão em preparação. Não exibiremos um teste genérico como se ele avaliasse este conteúdo.</div></section>' +
         '<section class="panel lesson-section"><h2>Roteiro para estudar este assunto</h2><ol><li>Identifique os conceitos e termos centrais do tema.</li><li>Faça uma primeira leitura para compreender a ideia geral.</li><li>Registre definições, relações de causa e consequência, fórmulas ou exemplos.</li><li>Resolva exercícios em material complementar e anote as dúvidas.</li><li>Volte a este assunto para revisar quando a aula e a avaliação forem publicadas.</li></ol></section>' +
@@ -317,6 +413,7 @@
       '<div class="lesson-layout"><div class="lesson-content">' +
       '<section class="panel lesson-section"><div class="eyebrow">Comece pelo básico</div><h2>O que você vai aprender</h2><p>' + escapeHtml(lesson.intro) + '</p>' +
       '<div class="source-note"><strong>Explicando de forma simples:</strong> ' + escapeHtml(lesson.simple) + '</div></section>' +
+      renderTopicLearning(item) +
       (lesson.levels ? '<section class="panel lesson-section deep-dive"><div class="eyebrow">Progressão de aprendizagem</div><h2>Do fundamento ao nível vestibular</h2><div class="explain-grid">' +
         lesson.levels.map(level => '<div class="explain-card"><span class="pill">' + escapeHtml(level[0]) + '</span><p>' + escapeHtml(level[1]) + '</p></div>').join("") +
         '</div></section>' : '') +

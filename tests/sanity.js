@@ -21,6 +21,7 @@ function runSyntax(source, label) {
 
 vm.runInNewContext(read("assets/js/data.js"), sandbox, { filename: "data.js" });
 vm.runInNewContext(read("assets/js/advanced.js"), sandbox, { filename: "advanced.js" });
+vm.runInNewContext(read("assets/js/learning.js"), sandbox, { filename: "learning.js" });
 
 const data = windowObject.UNEB_STUDY_DATA;
 assert(data && Array.isArray(data.subjects), "Catálogo de matérias não carregou.");
@@ -43,6 +44,35 @@ for (const subject of data.subjects) {
       topicIds.add(topic.id);
       totalTopics++;
     }
+  }
+}
+
+const learning = data.learning;
+assert(learning && learning.subjectGuides && learning.moduleGuides && learning.formulas, "Camada pedagógica não carregou.");
+assert(Object.keys(learning.subjectGuides).length === data.subjects.length, "Cada matéria precisa de um guia aprofundado.");
+
+let totalModules = 0;
+for (const subject of data.subjects) {
+  const guide = learning.subjectGuides[subject.id];
+  assert(guide && guide.lead && guide.origin && guide.why && guide.how, "Guia da matéria incompleto: " + subject.id);
+  assert(guide.core.length >= 4 && guide.method.length >= 4 && guide.applications.length >= 3 && guide.cautions.length >= 3, "Guia da matéria sem profundidade: " + subject.id);
+  for (const module of subject.modules) {
+    totalModules++;
+    const moduleGuide = learning.moduleGuides[subject.id + "|" + module.title];
+    assert(moduleGuide && moduleGuide.what && moduleGuide.why && moduleGuide.how && moduleGuide.focus.length >= 3, "Módulo sem explicação: " + subject.id + " / " + module.title);
+  }
+}
+
+let totalFormulaEntries = 0;
+for (const [topicId, formulaList] of Object.entries(learning.formulas)) {
+  assert(topicIds.has(topicId), "Fórmula associada a tópico inexistente: " + topicId);
+  assert(Array.isArray(formulaList) && formulaList.length > 0, "Pacote de fórmulas vazio: " + topicId);
+  for (const formula of formulaList) {
+    totalFormulaEntries++;
+    assert(formula.name && formula.equation && formula.origin && formula.why, "Fórmula sem origem ou finalidade: " + topicId);
+    assert(formula.derivation && formula.derivation.length >= 2, "Fórmula sem dedução: " + topicId + " / " + formula.name);
+    assert(formula.symbols && formula.symbols.length >= 2, "Fórmula sem explicação dos símbolos: " + topicId);
+    assert(formula.conditions && formula.example && formula.warning, "Fórmula sem condições, exemplo ou alerta: " + topicId);
   }
 }
 
@@ -107,15 +137,20 @@ const appSource = read("assets/js/app.js");
 runSyntax(appSource, "app.js");
 runSyntax(read("sw.js"), "sw.js");
 runSyntax(read("assets/js/advanced.js"), "advanced.js");
+runSyntax(read("assets/js/learning.js"), "learning.js");
 
 const indexHtml = read("index.html");
 assert(indexHtml.indexOf('src="assets/js/data.js"') < indexHtml.indexOf('src="assets/js/advanced.js"'), "advanced.js deve ser carregado depois de data.js.");
-assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de advanced.js.");
+assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/learning.js"'), "learning.js deve ser carregado depois de advanced.js.");
+assert(indexHtml.indexOf('src="assets/js/learning.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de learning.js.");
+assert(read("sw.js").includes("./assets/js/learning.js"), "Service worker não está armazenando learning.js.");
 assert(read("sw.js").includes("./assets/js/advanced.js"), "Service worker não está armazenando advanced.js.");
 
 console.log("UNEB PREPARA — verificação de integridade");
 console.log("Matérias: " + subjectIds.size);
 console.log("Tópicos catalogados: " + totalTopics);
+console.log("Módulos com guias explicativos: " + totalModules);
+console.log("Fórmulas com origem, dedução e símbolos explicados: " + totalFormulaEntries);
 console.log("Aulas didáticas publicadas: " + allLessons.length);
 console.log("Aulas avançadas no padrão UNEB: " + advancedIds.length);
 console.log("Questões avançadas com cinco alternativas e comentários: " + advancedIds.reduce((sum, id) => sum + data.lessons[id].questions.length, 0));

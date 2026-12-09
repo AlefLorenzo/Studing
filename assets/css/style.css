@@ -367,3 +367,97 @@ h1,h2,h3,h4 { font-family: Manrope, "DM Sans", sans-serif; }
   .study-cycle-grid,.error-diagnosis-grid { grid-template-columns:1fr; }
   .study-cycle-card { min-height:0; }
 }
+
+
+/* Camada pedagógica: origem, finalidade, funcionamento e dedução */
+.subject-knowledge-panel { padding:22px; margin:19px 0 22px; border-top:4px solid #1c9877; }
+.subject-knowledge-lead { max-width:940px; }
+.subject-knowledge-lead h2 { font-size:23px; margin-bottom:8px; }
+.subject-knowledge-lead > p { font-size:13px; line-height:1.8; color:#40586b; }
+.subject-knowledge-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; margin:17px 0 20px; }
+.knowledge-block { border:1px solid #e1e9ee; background:#fbfcfd; border-radius:13px; padding:15px; }
+.knowledge-icon { display:grid; place-items:center; width:31px; height:31px; background:#e4f4ed; color:#176e53; border-radius:9px; font-weight:900; margin-bottom:9px; }
+.knowledge-block h3 { font-size:13px; color:#163d53; margin-bottom:7px; }
+.knowledge-block p { font-size:11px; line-height:1.7; margin:0; color:#5a6d7d; }
+.knowledge-concept-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.knowledge-concept { display:flex; gap:11px; border:1px solid #e6edf1; padding:12px; border-radius:11px; background:#fff; }
+.knowledge-index { flex:0 0 29px; width:29px; height:29px; display:grid; place-items:center; border-radius:8px; background:#eef4f7; color:#1b6372; font-size:10px; font-weight:900; }
+.knowledge-concept strong { font-size:12px; display:block; color:#19394e; margin-bottom:4px; }
+.knowledge-concept p { font-size:11px; margin:0; color:#607386; line-height:1.65; }
+.knowledge-two-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:22px 0 14px; }
+.knowledge-two-columns h3 { color:#173d52; font-size:13px; }
+.knowledge-two-columns ol,.knowledge-two-columns ul { padding-left:20px; }
+.knowledge-two-columns li { color:#596f80; font-size:11px; line-height:1.7; margin:6px 0; }
+.knowledge-cautions { margin-top:12px; border:1px solid #f0e3c9; border-radius:11px; background:#fffaf0; padding:11px 13px; }
+.knowledge-cautions summary { cursor:pointer; color:#7c5c22; font-weight:800; font-size:11px; }
+.knowledge-cautions ul { padding-left:20px; margin-bottom:2px; }
+.knowledge-cautions li { color:#776648; font-size:11px; margin:6px 0; }
+.formula-index-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.formula-index-card { text-align:left; border:1px solid #dce8ed; border-radius:11px; background:#f7fafb; padding:12px; display:flex; flex-direction:column; gap:7px; color:#1c394d; transition:.16s; min-width:0; }
+.formula-index-card:hover { border-color:#82b8a8; background:#eff8f3; transform:translateY(-2px); }
+.formula-index-card span { font-size:10px; color:#647a8b; }
+.formula-index-card strong { font-family:Georgia,serif; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+.formula-index-card small { font-size:10px; color:#1a7b5e; font-weight:800; }
+.module-explainer { border-bottom:1px solid #e5ebef; background:#fbfcfd; }
+.module-explainer summary { display:flex; align-items:center; gap:10px; cursor:pointer; padding:11px 16px; list-style:none; }
+.module-explainer summary::-webkit-details-marker { display:none; }
+.module-explainer summary:after { content:"＋"; margin-left:auto; color:#1a8065; font-size:15px; font-weight:800; }
+.module-explainer[open] summary:after { content:"−"; }
+.module-explainer summary span { font-size:11px; color:#1d6c5b; font-weight:850; }
+.module-explainer summary small { font-size:10px; color:#81909d; }
+.module-explainer-content { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:5px 16px 15px; }
+.module-explainer-content > div { border:1px solid #e7edf0; background:#fff; border-radius:10px; padding:11px; }
+.module-explainer-content strong { display:block; color:#23475d; font-size:11px; margin-bottom:5px; }
+.module-explainer-content p { color:#617486; font-size:10px; line-height:1.65; margin:0; }
+.topic-context-panel { border-top:3px solid #277a92; margin-bottom:13px; }
+.topic-context-panel h2 { font-size:20px; }
+.topic-subject-lead { font-size:12px; line-height:1.75; color:#41596d; }
+.topic-context-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:14px 0; }
+.topic-context-grid > div,.module-topic-context > div { padding:13px; border:1px solid #e2eaf0; border-radius:11px; background:#fbfcfd; }
+.topic-context-grid strong,.module-topic-context strong { display:block; font-size:11px; color:#1c546c; margin-bottom:6px; }
+.topic-context-grid p,.module-topic-context p { margin:0; color:#5b7080; font-size:11px; line-height:1.7; }
+.module-topic-context { display:grid; gap:9px; }
+.topic-thinking-check { padding:13px 15px; margin-top:13px; border-radius:11px; background:#edf6f7; }
+.topic-thinking-check strong { display:block; color:#1b596c; font-size:11px; }
+.topic-thinking-check ol { margin-bottom:0; padding-left:20px; }
+.topic-thinking-check li { color:#526b7c; font-size:11px; margin:6px 0; line-height:1.5; }
+.formula-origin-panel { margin-top:14px; border-top:4px solid #278d70; }
+.formula-origin-panel h2 { font-size:21px; }
+.formula-intro { font-size:12px; color:#607486; max-width:760px; }
+.formula-lesson { border:1px solid #dfe8ed; border-radius:14px; padding:16px; margin:14px 0; background:#fcfdfd; }
+.formula-lesson-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.formula-lesson-head h3 { margin:0; font-size:15px; color:#173d52; }
+.formula-equation { background:#102f48; color:#fff; padding:15px; border-radius:11px; display:flex; justify-content:space-between; align-items:center; gap:15px; margin:10px 0 14px; }
+.formula-equation span { color:#b8d3df; text-transform:uppercase; letter-spacing:.12em; font-size:9px; font-weight:850; }
+.formula-equation code { color:#e5f5ef; font-family:"Cambria Math",Georgia,serif; font-size:18px; line-height:1.5; white-space:normal; overflow-wrap:anywhere; text-align:right; }
+.formula-context-grid,.formula-practice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.formula-context-grid > div,.formula-practice-grid > div { padding:12px; background:#f5f8fa; border-radius:10px; }
+.formula-context-grid strong,.formula-practice-grid strong { display:block; color:#1e566b; font-size:11px; margin-bottom:5px; }
+.formula-context-grid p,.formula-practice-grid p { margin:0; color:#5a6f80; font-size:11px; line-height:1.7; }
+.formula-derivation { margin:14px 0; padding:13px 15px; border-left:3px solid #288e70; background:#f1f8f4; border-radius:0 10px 10px 0; }
+.formula-derivation > strong,.formula-symbols > strong { display:block; color:#1d624d; font-size:11px; margin-bottom:8px; }
+.formula-derivation ol { padding-left:20px; margin:0; }
+.formula-derivation li { color:#4e685d; font-size:11px; line-height:1.75; margin:6px 0; }
+.formula-symbols { margin:14px 0; }
+.formula-symbols > div { display:grid; grid-template-columns:minmax(100px, .35fr) 1fr; gap:12px; padding:8px 10px; border-bottom:1px solid #edf1f3; }
+.formula-symbols code { font-size:11px; color:#135d6e; font-weight:850; }
+.formula-symbols span { color:#5d7080; font-size:11px; }
+.formula-warning { padding:11px 13px; background:#fff6e8; border:1px solid #f2e5ce; border-radius:9px; color:#765a2a; font-size:11px; line-height:1.6; }
+.formula-sources { display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:14px; padding-top:12px; }
+.formula-sources strong { color:#536a7c; font-size:10px; margin-right:4px; }
+.formula-sources a { font-size:10px; font-weight:800; }
+@media(max-width:900px) {
+  .subject-knowledge-grid { grid-template-columns:1fr; }
+  .formula-index-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .subject-knowledge-panel { padding:15px; }
+  .knowledge-concept-grid,.knowledge-two-columns,.module-explainer-content,.topic-context-grid,.formula-context-grid,.formula-practice-grid { grid-template-columns:1fr; }
+  .formula-index-grid { grid-template-columns:1fr; }
+  .module-explainer summary { flex-wrap:wrap; }
+  .module-explainer summary small { width:100%; padding-left:0; }
+  .formula-equation { align-items:flex-start; flex-direction:column; }
+  .formula-equation code { text-align:left; }
+  .formula-lesson { padding:12px; }
+  .formula-symbols > div { grid-template-columns:90px 1fr; }
+}

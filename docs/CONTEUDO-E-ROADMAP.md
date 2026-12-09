@@ -1,8 +1,8 @@
 # Escopo e estado do conteúdo
 
-## Fonte normativa usada
+## Fonte normativa
 
-O catálogo desta versão foi organizado com base no **Edital nº 082/2026 — Vestibular UNEB 2027**, especialmente:
+O catálogo é organizado com base no **Edital nº 082/2026 — Vestibular UNEB 2027**, especialmente:
 
 - Anexo II — Conteúdo Programático.
 - Anexo III — Produções Literárias.
@@ -13,9 +13,9 @@ Fontes para conferência de retificações e comunicados:
 - https://editais.uneb.br/edital_082_2026
 - https://www.vestibular.uneb.br/
 
-## Organização preservada
+## Organização do programa
 
-A plataforma separa as matérias para facilitar o estudo, mas preserva os agrupamentos da prova:
+A plataforma separa as matérias para facilitar o estudo, mas preserva os agrupamentos de prova:
 
 - Língua Portuguesa e Literatura Brasileira.
 - Língua Estrangeira: Inglês, Espanhol ou Francês, conforme a opção do candidato.
@@ -26,26 +26,38 @@ A plataforma separa as matérias para facilitar o estudo, mas preserva os agrupa
 
 A lista de dez obras literárias reproduz o Anexo III. A plataforma não distribui cópias dos livros.
 
-## Conteúdo implementado nesta primeira versão
+## Camada de conteúdo desta versão
 
-- Catálogo estruturado de matérias, módulos e tópicos do Anexo II.
-- Dez obras do Anexo III e registro local de leitura.
-- Aulas didáticas autorais iniciais para tópicos selecionados.
-- Cada aula publicada nesta versão contém explicação, exemplos resolvidos, erros comuns, resumo, flashcards e questões autorais comentadas.
-- Avaliação interativa com resultado, histórico e critério configurável de domínio.
-- Registro local de favoritos, estudo, progresso, notas e rascunhos de redação.
-- Links de busca para videoaulas e fontes externas.
+- 12 matérias/trilhas.
+- 49 módulos, cada um com explicação própria.
+- 328 tópicos catalogados.
+- Guia de cada matéria com origem e desenvolvimento, finalidade, funcionamento, conceitos centrais, aplicações e erros comuns.
+- Contexto pedagógico em cada página de assunto, relacionando tópico, módulo e matéria.
+- 42 pacotes de fórmulas, com 69 relações explicadas.
+- Aulas autorais iniciais e avançadas.
+- Questões e avaliações por assunto nos temas que possuem banco específico.
+- Oficina de redação e biblioteca de provas anteriores.
 
-## Limite importante
+## Como as fórmulas são tratadas
 
-O catálogo completo não significa que todas as aulas profundas já estejam escritas. Os tópicos sem aula publicada aparecem como **roteiro do edital / em preparação**. Eles não recebem uma prova genérica, porque uma avaliação precisa medir exatamente o conteúdo estudado.
+O conteúdo diferencia quatro situações:
+1. **Definição:** uma relação é estabelecida para definir uma grandeza, por exemplo densidade como massa por volume.
+2. **Dedução:** uma relação é obtida de outras definições ou leis, por exemplo a equação horária do MRU a partir da velocidade constante.
+3. **Lei empírica:** uma relação é identificada por experimentos, como a Lei de Ohm, válida para materiais ôhmicos nas condições correspondentes.
+4. **Modelo:** uma expressão depende de hipóteses simplificadoras, como a equação de gás ideal ou a equação de Torricelli sob aceleração constante.
 
-As questões já disponíveis são autorais para treino. Não são apresentadas como questões oficiais da UNEB. As aulas não substituem a leitura do edital nem a revisão de fontes didáticas confiáveis.
+Não se atribui um único inventor quando a história registra antecedentes ou construção coletiva. O texto da aula deve explicar o raciocínio e declarar as condições de validade.
 
-## Próximas entregas recomendadas
+## Transparência sobre o que ainda está em produção
 
-1. Completar aulas de todos os tópicos, começando por História, Matemática e Ciências da Natureza.
-2. Expandir cada avaliação para um banco maior, com questões de diferentes níveis.
-3. Revisar conteúdo e gabaritos por disciplina.
-4. Adicionar importação de provas anteriores somente quando houver fonte pública e condições legais de uso.
-5. Criar exportação de relatórios e backup versionado do progresso.
+Todos os tópicos possuem uma base de aprendizagem: contexto, por que o tema importa, como se relaciona ao módulo e perguntas orientadoras. Nem todos os 328 assuntos têm ainda uma aula completa com exemplos exclusivos, banco extenso de questões e avaliação final específica.
+
+Os tópicos que aguardam aprofundamento não recebem uma prova genérica apresentada como prova do assunto. Essa distinção protege a qualidade do estudo e evita uma falsa sensação de domínio.
+
+## Próximas evoluções
+
+1. Escrever aulas autorais completas para os tópicos que ainda têm apenas a base contextual.
+2. Ampliar exemplos resolvidos e questões de cada assunto.
+3. Fazer revisão pedagógica, matemática e científica do conteúdo.
+4. Ampliar os simulados e a análise de erros por habilidade.
+5. Adicionar provas anteriores somente a partir de fontes oficiais e respeitando direitos e termos de uso.

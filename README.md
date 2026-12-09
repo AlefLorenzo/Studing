@@ -2,7 +2,7 @@
 
 Plataforma local de preparação para o Vestibular UNEB 2027.
 
-O objetivo é ensinar o conteúdo programático por etapas — do fundamento à aplicação em questões no nível do vestibular —, com aulas autorais, exemplos resolvidos, avaliações, redação comentada e acompanhamento do progresso.
+O objetivo é ensinar o conteúdo programático com contexto: o que cada área estuda, como o conhecimento se desenvolveu, por que os conceitos foram criados ou investigados, como funcionam e como aplicá-los em questões no nível do vestibular.
 
 ## Executar localmente
 
@@ -10,21 +10,13 @@ A aplicação é estática e não precisa de banco de dados, Composer, npm ou lo
 
 ### Com Python
 
-1. Instale Python 3.
-2. Clone o repositório:
-
 \`\`\`bash
 git clone https://github.com/AlefLorenzo/Studing.git
 cd Studing
-\`\`\`
-
-3. Inicie o servidor local:
-
-\`\`\`bash
 python -m http.server 8000
 \`\`\`
 
-4. Abra http://localhost:8000.
+Abra http://localhost:8000.
 
 ### Com PHP / XAMPP
 
@@ -34,55 +26,58 @@ Copie a pasta para \`C:\\xampp\\htdocs\\Studing\`, inicie o Apache e abra:
 http://localhost/Studing/
 \`\`\`
 
-Também é possível usar o servidor embutido do PHP:
+Também é possível iniciar o servidor embutido do PHP:
 
 \`\`\`bash
 php -S localhost:8000
 \`\`\`
 
-Depois acesse http://localhost:8000.
+Depois abra http://localhost:8000.
 
-## O que esta versão contém
+## O que a plataforma contém
 
-- Catálogo de matérias, módulos e tópicos relacionado ao Anexo II do edital.
-- Dez obras literárias do Anexo III.
-- Painel, busca, filtros por área, progresso por assunto e favoritos.
-- Aulas autorais iniciais com fundamentos, explicações, exemplos, erros comuns, resumos e flashcards.
-- Aulas avançadas adicionais em História, Geografia, Matemática, Física, Química, Biologia e Português.
-- Questões de aprofundamento no formato A–E, com comentário da resposta e análise individual das alternativas.
-- Oficina de redação com distinção entre tipos textuais e gêneros, perspectivas argumentativas e comentário linha por linha de um modelo de 22 linhas.
-- Biblioteca com links para cadernos e páginas oficiais de provas anteriores de 2024, 2025 e 2026.
-- Registro de estudo, resultados, favoritos, leitura das obras e rascunhos de redação.
+- Catálogo de 12 matérias/trilhas, 49 módulos e 328 tópicos organizados a partir do programa do edital.
+- Guia aprofundado de cada matéria: origem e desenvolvimento, por que a área existe, como o conhecimento funciona, conceitos centrais, aplicações e erros de interpretação.
+- Guia explicativo em cada um dos 49 módulos.
+- Contexto didático em cada uma das 328 páginas de assunto, com perguntas para verificar compreensão.
+- 42 pacotes de fórmulas e 69 relações matemáticas/físicas/químicas/biológicas/geográficas explicadas, com origem, justificativa, dedução ou construção, símbolos, condições de validade, exemplo e erro comum.
+- Aulas didáticas autorais iniciais e avançadas, exercícios, avaliações e correções comentadas.
+- Oficina de redação com tipos textuais, gêneros, perspectivas, modelo de 22 linhas comentado e editor de rascunho.
+- Biblioteca com provas oficiais anteriores e fontes externas.
+- Registro de progresso, favoritos, notas, leitura das obras e rascunhos.
 - Exportação e importação de backup JSON.
-- Layout responsivo e PWA com cache dos arquivos principais após a primeira visita por servidor local.
+- Layout responsivo e PWA com cache dos arquivos principais após a primeira visita servida por localhost.
 
-## Conteúdo: escopo e transparência
+## Como o conteúdo é apresentado
 
-O catálogo completo não significa que todas as aulas profundas já estejam escritas. Os tópicos sem aula autoral publicada continuam identificados como **roteiro do edital / em preparação** e não recebem avaliações genéricas disfarçadas de prova do assunto.
+Cada matéria começa explicando sua história, finalidade e modo de investigação. Cada módulo apresenta seus objetivos, relações e sequência de estudo. Cada assunto mostra seu papel dentro do módulo e da matéria.
 
-As questões autorais são inspiradas no tipo de leitura, contextualização e raciocínio observado nas provas anteriores. Elas não são questões oficiais e não reproduzem enunciados protegidos.
+Nos tópicos com fórmulas, a plataforma diferencia:
+- **Definição:** relação estabelecida por convenção ou por grandeza definida.
+- **Dedução:** expressão obtida a partir de definições, propriedades ou equações anteriores.
+- **Lei empírica:** relação identificada experimentalmente, válida nas condições descritas.
+- **Modelo:** aproximação que depende de hipóteses, como gás ideal ou movimento com aceleração constante.
 
-A oficina de redação ensina vários tipos textuais e gêneros para ampliar a compreensão. Entretanto, o estudante deve seguir o comando específico da prova: os cadernos recentes consultados solicitam texto dissertativo-argumentativo e as instruções das edições 2025 e 2026 indicam 20 a 30 linhas. O edital da edição atual prevalece em caso de divergência.
+A história de uma fórmula não é reduzida a um inventor quando houve desenvolvimento coletivo ou antecedentes em várias civilizações.
 
-## Provas oficiais na biblioteca
+## Transparência sobre a profundidade
 
-A aplicação inclui links de consulta para cadernos e páginas oficiais:
+Todos os assuntos possuem contexto, propósito, relação com o módulo e roteiro de aprendizagem. Nem todos os 328 tópicos têm ainda uma aula autoral completa com cinco exemplos e uma avaliação específica. Os tópicos que ainda não possuem essa aula continuam identificados como conteúdo em aprofundamento; a página não apresenta uma avaliação genérica como se medisse domínio do assunto.
 
-- UNEB 2026 — 1º dia: https://vestibular2026.uneb.br/wp-content/uploads/2026/02/28265-VESTIBULAR-UNEB-2026-1-DIA-1-MATRIZ.pdf
-- UNEB 2026 — 2º dia: https://vestibular2026.uneb.br/wp-content/uploads/2026/02/28264-VESTIBULAR-UNEB-2026-2-DIA-1-MATRIZ.pdf
-- UNEB 2025 — 1º dia (versão Francês): https://vestibular2025.uneb.br/wp-content/uploads/2025/01/24470-VESTIBULAR-3-MATRIZ-Frances.pdf
-- UNEB 2025 — 2º dia: https://vestibular2025.uneb.br/wp-content/uploads/2025/01/24469-VESTIBULAR-1-MATRIZ-1.pdf
-- UNEB 2025 — página de espelhos: https://vestibular2025.uneb.br/?p=149
-- UNEB 2024 — 1º dia: https://vestibular2024.uneb.br/wp-content/uploads/2023/12/PROVA-MATRIZ-DIA-1-2-MATRIZ.pdf
-- Acervo de provas anteriores: https://vestibular2022.uneb.br/provas-vestibulares-anteriores/
+As questões autorais são inspiradas no perfil de leitura, contextualização e raciocínio observado nas provas anteriores. Não são questões oficiais e não reproduzem enunciados integrais de terceiros.
 
-Confira sempre as retificações, os comunicados e o caderno correspondente à sua edição em https://www.vestibular.uneb.br/.
+## Fontes normativas e didáticas
 
-## Progresso e privacidade
+- Edital UNEB 2027: https://editais.uneb.br/edital_082_2026
+- Portal do Vestibular UNEB: https://www.vestibular.uneb.br/
+- Anexo programático: Edital nº 082/2026, Anexos II e III.
+- OpenStax Physics: https://openstax.org/subjects/science
+- OpenStax Chemistry: https://openstax.org/subjects/science
+- IUPAC Gold Book: https://goldbook.iupac.org/
+- BIPM — Sistema Internacional: https://www.bipm.org/en/measurement-units/si-defining-constants
+- MacTutor History of Mathematics: https://mathshistory.st-andrews.ac.uk/
 
-O progresso é guardado no armazenamento local do navegador (\`localStorage\`) deste dispositivo. Não existe conta, sincronização na nuvem ou envio automático de dados.
-
-Exporte o backup regularmente. Limpar os dados do navegador remove o progresso salvo. Vídeos e documentos externos exigem internet; os arquivos principais do site podem ser armazenados pelo PWA depois da primeira visita servida por localhost.
+As fontes externas apoiam definições, história e deduções; o edital e suas retificações continuam sendo a referência para o que pode ser cobrado.
 
 ## Verificação do projeto
 
@@ -92,14 +87,17 @@ Com Node.js instalado, execute:
 node tests/sanity.js
 \`\`\`
 
-O teste verifica IDs duplicados, referências entre aulas e tópicos, conteúdo mínimo das aulas, alternativas, gabaritos, critérios da redação, modelo de 22 linhas, fontes de provas anteriores, ordem dos scripts e sintaxe JavaScript.
+O teste verifica IDs únicos, referências entre aulas e tópicos, conteúdo mínimo das aulas, módulos com guias, fórmulas com origem e dedução, alternativas, gabaritos, redação, fontes, ordem dos scripts e sintaxe JavaScript.
 
-## Documentação adicional
+## Documentação
 
-- \`docs/CONTEUDO-E-ROADMAP.md\` — escopo do edital e evolução do catálogo.
+- \`docs/CONTEUDO-E-ROADMAP.md\` — escopo do edital e estado do conteúdo.
 - \`docs/ANALISE-PROVAS-REDAÇÃO.md\` — observações das provas anteriores e orientação de redação.
-- \`docs/METODO-DIDATICO.md\` — padrão pedagógico e ciclo de aprendizagem.
+- \`docs/METODO-DIDATICO.md\` — método de aprendizagem.
+- \`docs/GUIA-APROFUNDAMENTO-E-FORMULAS.md\` — padrão de explicação e fórmulas.
 
-## Aviso
+## Privacidade e aviso
 
-UNEB PREPARA é um projeto independente de estudo e não é mantido, aprovado ou associado oficialmente à Universidade do Estado da Bahia. Materiais externos permanecem sujeitos aos direitos autorais e às condições de seus respectivos titulares.
+O progresso é guardado no armazenamento local do navegador (\`localStorage\`) deste dispositivo. Não há conta, sincronização na nuvem ou envio automático de dados. Exporte um backup regularmente.
+
+UNEB PREPARA é um projeto independente e não é mantido, aprovado ou associado oficialmente à Universidade do Estado da Bahia. Materiais externos permanecem sujeitos aos direitos autorais e às condições dos respectivos titulares.

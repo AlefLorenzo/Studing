@@ -192,6 +192,8 @@ const appSource = read("assets/js/app.js");
 runSyntax(appSource, "app.js");
 runSyntax(read("sw.js"), "sw.js");
 runSyntax(read("assets/js/advanced.js"), "advanced.js");
+runSyntax(read("assets/js/essay-research.js"), "essay-research.js");
+runSyntax(read("assets/js/essay-models.js"), "essay-models.js");
 runSyntax(read("assets/js/math-render.js"), "math-render.js");
 runSyntax(read("assets/js/lesson-standard.js"), "lesson-standard.js");
 runSyntax(read("assets/js/learning.js"), "learning.js");
@@ -214,7 +216,6 @@ assert(read("sw.js").includes("./assets/js/essay-research.js"), "Service worker 
 assert(read("sw.js").includes("./assets/js/essay-models.js"), "Service worker não está armazenando essay-models.js.");
 assert(read("sw.js").includes("./assets/js/math-render.js"), "Service worker não está armazenando math-render.js.");
 assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v8"'), "Cache PWA não foi atualizado para as redações integrais.");
-assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v6"'), "Cache PWA não foi atualizado para a interface de redação.");
 
 console.log("UNEB PREPARA — verificação de integridade");
 console.log("Matérias: " + subjectIds.size);

@@ -41,6 +41,7 @@ Depois abra http://localhost:8000.
 - Guia explicativo em cada um dos 49 módulos.
 - Contexto didático em cada uma das 328 páginas de assunto, com perguntas para verificar compreensão.
 - 42 pacotes de fórmulas e 69 relações matemáticas/físicas/químicas/biológicas/geográficas explicadas, com origem, justificativa, dedução ou construção, símbolos, condições de validade, exemplo e erro comum.
+- Fórmulas exibidas com notação matemática compacta, frações empilhadas, parênteses e operadores alinhados; o renderizador é local e funciona também no modo offline.
 - 12 capítulos-modelo aprofundados, um em cada matéria/trilha, com 11 exemplos resolvidos por capítulo, contexto histórico, finalidade, funcionamento e questões autorais.
 - Aulas didáticas iniciais e avançadas, exercícios, avaliações e correções comentadas.
 - Páginas com explicação da matéria e do módulo; nos tópicos de fórmula, a camada comum mostra origem, dedução, símbolos, unidades, condições de validade e erros frequentes.

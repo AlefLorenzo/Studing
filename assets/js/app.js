@@ -1119,5 +1119,6 @@
   window.addEventListener("resize", () => { if (!isMobileLayout()) setSidebarOpen(!appShell.classList.contains("sidebar-hidden")); else { sidebar.classList.remove("open"); sidebarBackdrop?.classList.remove("visible"); } });
   document.getElementById("exportButton")?.addEventListener("click", exportData);
 
+  setSidebarOpen(!isMobileLayout());
   render();
 })();

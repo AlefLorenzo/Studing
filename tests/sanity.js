@@ -23,6 +23,7 @@ vm.runInNewContext(read("assets/js/data.js"), sandbox, { filename: "data.js" });
 vm.runInNewContext(read("assets/js/advanced.js"), sandbox, { filename: "advanced.js" });
 vm.runInNewContext(read("assets/js/essay-research.js"), sandbox, { filename: "essay-research.js" });
 vm.runInNewContext(read("assets/js/essay-models.js"), sandbox, { filename: "essay-models.js" });
+vm.runInNewContext(read("assets/js/essay-models-extra.js"), sandbox, { filename: "essay-models-extra.js" });
 vm.runInNewContext(read("assets/js/math-render.js"), sandbox, { filename: "math-render.js" });
 vm.runInNewContext(read("assets/js/lesson-standard.js"), sandbox, { filename: "lesson-standard.js" });
 vm.runInNewContext(read("assets/js/learning.js"), sandbox, { filename: "learning.js" });
@@ -43,7 +44,7 @@ assert(compoundMath.includes("math-fraction"), "Equações encadeadas devem pres
 
 
 assert(data.essayLibrary && Array.isArray(data.essayLibrary.essays), "Biblioteca de redações não carregou.");
-assert(Array.isArray(data.essayModels) && data.essayModels.length >= 4, "A biblioteca precisa apresentar pelo menos quatro redações completas de estudo.");
+assert(Array.isArray(data.essayModels) && data.essayModels.length >= 30, "A biblioteca precisa apresentar pelo menos 30 redações completas dentro do site.");
 for (const model of data.essayModels) {
   assert(model.id && model.title && model.theme && model.thesis && model.strategy, "Modelo de redação sem identificação ou projeto de texto.");
   assert(Array.isArray(model.paragraphs) && model.paragraphs.length === 4, "Cada redação integral deve apresentar introdução, dois desenvolvimentos e conclusão.");
@@ -194,6 +195,7 @@ runSyntax(read("sw.js"), "sw.js");
 runSyntax(read("assets/js/advanced.js"), "advanced.js");
 runSyntax(read("assets/js/essay-research.js"), "essay-research.js");
 runSyntax(read("assets/js/essay-models.js"), "essay-models.js");
+runSyntax(read("assets/js/essay-models-extra.js"), "essay-models-extra.js");
 runSyntax(read("assets/js/math-render.js"), "math-render.js");
 runSyntax(read("assets/js/lesson-standard.js"), "lesson-standard.js");
 runSyntax(read("assets/js/learning.js"), "learning.js");
@@ -204,6 +206,8 @@ assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src
 assert(indexHtml.indexOf('src="assets/js/essay-research.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de essay-research.js.");
 assert(indexHtml.indexOf('src="assets/js/essay-research.js"') < indexHtml.indexOf('src="assets/js/essay-models.js"'), "essay-models.js deve ser carregado depois de essay-research.js.");
 assert(indexHtml.indexOf('src="assets/js/essay-models.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de essay-models.js.");
+assert(indexHtml.indexOf('src="assets/js/essay-models.js"') < indexHtml.indexOf('src="assets/js/essay-models-extra.js"'), "essay-models-extra.js deve ser carregado depois de essay-models.js.");
+assert(indexHtml.indexOf('src="assets/js/essay-models-extra.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de todos os modelos integrais.");
 assert(indexHtml.indexOf('src="assets/js/learning.js"') < indexHtml.indexOf('src="assets/js/math-render.js"'), "math-render.js deve ser carregado depois de learning.js.");
 assert(indexHtml.indexOf('src="assets/js/math-render.js"') < indexHtml.indexOf('src="assets/js/app.js"'), "app.js deve ser carregado depois de math-render.js.");
 assert(indexHtml.indexOf('src="assets/js/advanced.js"') < indexHtml.indexOf('src="assets/js/lesson-standard.js"'), "lesson-standard.js deve ser carregado depois de advanced.js.");
@@ -215,7 +219,7 @@ assert(read("sw.js").includes("./assets/js/advanced.js"), "Service worker não e
 assert(read("sw.js").includes("./assets/js/essay-research.js"), "Service worker não está armazenando essay-research.js.");
 assert(read("sw.js").includes("./assets/js/essay-models.js"), "Service worker não está armazenando essay-models.js.");
 assert(read("sw.js").includes("./assets/js/math-render.js"), "Service worker não está armazenando math-render.js.");
-assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v8"'), "Cache PWA não foi atualizado para as redações integrais.");
+assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v9"'), "Cache PWA não foi atualizado para os 30 modelos integrais.");
 
 console.log("UNEB PREPARA — verificação de integridade");
 console.log("Matérias: " + subjectIds.size);
@@ -232,6 +236,6 @@ console.log("Perspectivas argumentativas: " + essay.perspectives.length);
 console.log("Modelo de redação comentado linha por linha: " + lineCount + " linhas");
 console.log("Provas anteriores indexadas: " + data.examResearch.papers.length);
 console.log("Redações reais de nota máxima catalogadas com ficha de análise: " + data.essayLibrary.essays.length);
-console.log("Modelos autorais integrais com análise posterior: " + data.essayModels.length);
+console.log("Modelos autorais integrais disponíveis dentro do site: " + data.essayModels.length);
 console.log("Renderização matemática compacta com frações: OK");
 console.log("Sintaxe, ordem de carregamento e estrutura: OK");

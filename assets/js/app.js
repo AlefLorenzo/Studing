@@ -763,7 +763,7 @@
     app.innerHTML = '<div class="essay-page">' +
       '<header class="essay-page-heading"><div><div class="eyebrow">Oficina de escrita e argumentação</div><h1>Aprenda a pensar, planejar e escrever.</h1>' +
       '<p>Estude redações reais de alto desempenho, compreenda como os argumentos são construídos e desenvolva um texto próprio para qualquer tema — sem depender de fórmulas decoradas.</p></div>' +
-      '<div class="essay-heading-meta"><strong>' + library.essays.length + '</strong><span>redações reais<br>para analisar</span></div></header>' +
+      '<div class="essay-heading-meta"><strong>' + (DATA.essayModels || []).length + '</strong><span>redações completas<br>dentro do site</span></div></header>' +
       '<nav class="essay-section-nav" aria-label="Seções da oficina"><a href="#essay-method">Método</a><a href="#essay-types">Tipos de texto</a><a href="#essay-full-model">Redação completa</a><a href="#essay-library">30 referências</a><a href="#essay-model">Modelo linha a linha</a><a href="#essay-practice">Treinar e corrigir</a></nav>' +
 
       '<section class="essay-exam-contract" id="essay-exam"><div class="eyebrow">O que vale na sua prova</div><h2>A redação da UNEB tem um barema próprio.</h2>' +

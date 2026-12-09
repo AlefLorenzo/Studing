@@ -701,7 +701,9 @@
       '<div class="essay-reference-body"><p class="essay-reference-theme"><strong>Tema:</strong> ' + escapeHtml(essay.theme) + '</p>' +
       '<p><strong>Abordagem de abertura:</strong> ' + escapeHtml(essay.opening) + '</p>' +
       '<p><strong>O que observar:</strong> ' + escapeHtml(essay.strength) + '</p>' +
+      '<p class="essay-highlight-note"><strong>Elemento em destaque:</strong> ' + escapeHtml(essay.analysisFocus) + '</p>' +
       '<p><strong>Pergunta de análise:</strong> ' + escapeHtml(essay.studyQuestion) + '</p>' +
+      '<p class="essay-reference-improvement"><strong>Como você poderia melhorar esse caminho:</strong> ' + escapeHtml(essay.howToImprove) + '</p>' +
       '<p class="essay-reference-caution"><strong>Cuidado ao adaptar:</strong> ' + escapeHtml(essay.watchOut) + '</p>' +
       '<a href="' + attr(essay.url) + '" target="_blank" rel="noopener">Ler redação integral e comentários publicados ↗</a></div></details>'
     ).join("");

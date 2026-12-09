@@ -49,6 +49,8 @@ Depois abra http://localhost:8000.
 - Registro de progresso, favoritos, notas, leitura das obras e rascunhos.
 - Exportação e importação de backup JSON.
 - Layout responsivo e PWA com cache dos arquivos principais após a primeira visita servida por localhost.
+- Interface de leitura em formato de apostila: coluna única, tipografia confortável, explicações em sequência, exemplos expansíveis e navegação por módulos recolhíveis.
+- Página inicial simplificada para selecionar uma matéria ou continuar a última aula, sem painel cheio de indicadores e cartões.
 
 ## Como o conteúdo é apresentado
 

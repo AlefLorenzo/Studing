@@ -84,7 +84,7 @@ const standardLessonIds = [
   "port-text-tipologias", "lit-colonial", "red-leitura-tema",
   "eng-textos-verbais", "esp-textos-verbais", "fra-textos-verbais",
   "hist-antiguidade", "geo-cartografia", "mat-probabilidade",
-  "fis-si", "qui-transformacoes", "bio-procariota-eucariota"
+  "fis-si", "qui-transformacoes", "bio-procariota-eucariota", "mat-funcao-segundo"
 ];
 
 for (const [topicId, lesson] of allLessons) {

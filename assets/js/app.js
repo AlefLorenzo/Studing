@@ -652,10 +652,11 @@
     const models = DATA.essayModels || [];
     if (!models.length) return "";
     const model = models.find(item => item.id === selectedEssayModel) || models[0];
-    const selector = models.map(item =>
-      '<button class="essay-model-choice ' + (item.id === model.id ? "active" : "") + '" data-action="essay-model-select" data-id="' + attr(item.id) + '">' +
-      '<span>' + escapeHtml(item.theme) + '</span><strong>' + escapeHtml(item.title) + '</strong></button>'
-    ).join("");
+    const selector = '<label class="essay-model-select-label" for="essayModelSelect">Escolha uma redação completa para ler</label>' +
+      '<select class="essay-model-select" id="essayModelSelect" aria-label="Selecionar redação completa">' +
+      models.map((item,index) => '<option value="' + attr(item.id) + '"' + (item.id === model.id ? " selected" : "") + '>' +
+        String(index + 1).padStart(2,"0") + " · " + escapeHtml(item.title) + '</option>').join("") +
+      '</select><p class="essay-model-count">' + models.length + ' redações completas disponíveis dentro do site.</p>';
     const completeText = model.paragraphs.map((paragraph,index) => {
       const safeText = escapeHtml(paragraph.text);
       const safeHighlight = escapeHtml(paragraph.highlight);
@@ -673,8 +674,8 @@
       '<p><strong>Como poderia melhorar:</strong> ' + escapeHtml(paragraph.improve) + '</p></article>'
     ).join("");
     return '<section class="essay-reading-block essay-complete-model-section" id="essay-full-model">' +
-      '<div class="eyebrow">Primeiro, leia o texto completo</div><h2>Uma redação inteira antes de olhar os comentários</h2>' +
-      '<p class="essay-section-lead">Escolha um dos modelos autorais. Leia do início ao fim, tente identificar a tese e os argumentos por conta própria e só depois abra a análise. Estes textos são exemplos didáticos originais, não redações reais de participantes nem textos com nota oficial.</p>' +
+      '<div class="eyebrow">Biblioteca interna · textos completos</div><h2>30 redações completas para ler dentro do site</h2>' +
+      '<p class="essay-section-lead">Todos os textos abaixo são modelos autorais de estudo. Selecione um tema, leia a redação inteira e depois abra a análise parágrafo por parágrafo. Eles não são redações reais de candidatos nem recebem nota fictícia.</p>' +
       '<div class="essay-model-choices">' + selector + '</div>' +
       '<div class="essay-integral-card"><div class="essay-integral-header"><span class="pill">Modelo autoral de estudo</span>' +
       '<h3>' + escapeHtml(model.title) + '</h3><p><strong>Proposta:</strong> ' + escapeHtml(model.theme) + '</p></div>' +
@@ -1116,6 +1117,10 @@
     } else if (target.id === "essayLibraryYear") {
       essayReviewFilterYear = target.value;
       filterEssayCards();
+    } else if (target.id === "essayModelSelect") {
+      selectedEssayModel = target.value;
+      renderEssay();
+      document.getElementById("essay-full-model")?.scrollIntoView({ behavior:"smooth", block:"start" });
     } else if (target.id === "importFile") {
       importDataFile(target.files[0]);
       target.value = "";

@@ -16,6 +16,8 @@
   let searchTerm = "";
   let activeFilter = "Todas";
   let toastTimer = null;
+  let selectedEssayFormat = "dissertativo";
+  let selectedEssayPerspective = "educacional";
 
   const defaultState = {
     version: 1,
@@ -311,6 +313,12 @@
       '<div class="lesson-layout"><div class="lesson-content">' +
       '<section class="panel lesson-section"><div class="eyebrow">Comece pelo básico</div><h2>O que você vai aprender</h2><p>' + escapeHtml(lesson.intro) + '</p>' +
       '<div class="source-note"><strong>Explicando de forma simples:</strong> ' + escapeHtml(lesson.simple) + '</div></section>' +
+      (lesson.levels ? '<section class="panel lesson-section deep-dive"><div class="eyebrow">Progressão de aprendizagem</div><h2>Do fundamento ao nível vestibular</h2><div class="explain-grid">' +
+        lesson.levels.map(level => '<div class="explain-card"><span class="pill">' + escapeHtml(level[0]) + '</span><p>' + escapeHtml(level[1]) + '</p></div>').join("") +
+        '</div></section>' : '') +
+      (lesson.examApproach ? '<section class="panel lesson-section exam-insight"><div class="eyebrow">Como a UNEB pode cobrar</div><h2>Estratégia de resolução</h2><p>' + escapeHtml(lesson.examApproach) + '</p>' +
+        (lesson.connections ? '<div class="topic-meta">' + lesson.connections.map(item => '<span class="pill">' + escapeHtml(item) + '</span>').join("") + '</div>' : '') +
+        '</section>' : '') +
       '<section class="panel lesson-section"><h2>Entenda os conceitos</h2><div class="explain-grid">' +
       lesson.explanation.map(pair => '<div class="explain-card"><strong>' + escapeHtml(pair[0]) + '</strong><p>' + escapeHtml(pair[1]) + "</p></div>").join("") +
       "</div></section>" +
@@ -322,7 +330,7 @@
       '<section class="panel lesson-section"><h2>Flashcards</h2><p>Toque em um cartão para revelar a resposta.</p><div class="explain-grid">' +
       lesson.flashcards.map((card, i) => '<button class="explain-card flashcard" data-action="flip-card" data-index="' + i + '" data-id="' + attr(item.id) + '" style="text-align:left;background:#fff"><strong>' + escapeHtml(card[0]) + '</strong><p class="flash-answer" hidden>' + escapeHtml(card[1]) + '</p><span style="font-size:10px;color:#718396">Mostrar resposta ↗</span></button>').join("") +
       "</div></section>" +
-      '<section class="panel lesson-section"><div class="eyebrow">Avaliação do assunto</div><h2>Teste o que você aprendeu</h2><p>Responda às questões autorais e veja a explicação de cada alternativa correta. Meta recomendada: ' + state.targetScore + '%.</p>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Avaliação do assunto</div><h2>Teste o que você aprendeu</h2><p>Responda às questões autorais e veja a correção comentada. ' + (lesson.questions.every(question => question.options.length === 5) ? 'Banco com cinco alternativas (A–E), inspirado na estrutura objetiva da UNEB.' : 'Pré-teste introdutório. A avaliação de aprofundamento será identificada separadamente.') + ' Meta recomendada: ' + state.targetScore + '%.</p>' +
       '<button class="button success" data-action="start-quiz" data-id="' + attr(item.id) + '">Iniciar avaliação · ' + lesson.questions.length + " questões</button></section>" +
       '<div class="source-note">Aula didática autoral elaborada para revisão. As questões desta página são autorais e não devem ser confundidas com questões oficiais da UNEB.</div>' +
       '</div><aside class="lesson-aside"><div class="panel"><h3>Seu progresso</h3><div class="pill ' + (progress.completed ? "ready" : "progress") + '">' + (progress.completed ? "Assunto dominado" : progress.studied ? "Estudado" : "Em andamento") + '</div>' +
@@ -370,14 +378,16 @@
         '<div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px"><button class="button" data-action="retry-quiz" data-id="' + attr(item.id) + '">Tentar novamente</button><button class="button secondary" data-action="open-topic" data-id="' + attr(item.id) + '">Voltar à aula</button></div></div>' +
         '<section class="panel lesson-section"><h2>Correção comentada</h2>' + lesson.questions.map((question, i) => {
           const ok = quiz.answers[i] === question.correct;
-          return '<div class="example-card" style="border-color:' + (ok ? "#21a179" : "#c85d5d") + '"><strong>' + (i + 1) + ". " + escapeHtml(question.q) + "</strong><p>" + (ok ? "Você acertou." : "Sua resposta: " + escapeHtml(question.options[quiz.answers[i]] || "Em branco") + ". Resposta correta: " + escapeHtml(question.options[question.correct]) + ".") + '</p><p>' + escapeHtml(question.why) + "</p></div>";
+          const picked = quiz.answers[i];
+          const optionReview = question.whyOptions ? '<ul class="option-review">' + question.options.map((option, optionIndex) => '<li><strong>' + String.fromCharCode(65 + optionIndex) + '.</strong> ' + escapeHtml(option) + ' — ' + escapeHtml(question.whyOptions[optionIndex] || "") + '</li>').join("") + '</ul>' : "";
+          return '<div class="example-card" style="border-color:' + (ok ? "#21a179" : "#c85d5d") + '"><strong>' + (i + 1) + ". " + escapeHtml(question.q) + "</strong><p>" + (ok ? "Você acertou." : "Sua resposta: " + escapeHtml(Number.isInteger(picked) ? question.options[picked] : "Em branco") + ". Resposta correta: " + escapeHtml(question.options[question.correct]) + ".") + '</p><p>' + escapeHtml(question.why) + "</p>" + optionReview + "</div>";
         }).join("") + "</section></div>";
       return;
     }
 
     app.innerHTML = '<div class="page-heading"><div><div class="eyebrow">Avaliação por assunto</div><h1>' + escapeHtml(item.title) + '</h1><p class="subheading">Leia com atenção e selecione uma alternativa. A correção comentada aparecerá ao concluir.</p></div>' +
       '<button class="button outline" data-action="cancel-quiz">Sair da prova</button></div>' +
-      '<div class="quiz-card"><section class="panel lesson-section"><div class="question-number">Questão ' + (quiz.index + 1) + " de " + lesson.questions.length + '</div>' +
+      '<div class="quiz-card"><section class="panel lesson-section"><div class="question-number">' + (q.options.length === 5 ? "Questão no padrão de cinco alternativas (A–E)" : "Questão de aquecimento") + " · " + (quiz.index + 1) + " de " + lesson.questions.length + '</div>' +
       '<div class="quiz-progress"><span style="width:' + ((quiz.index + 1) / lesson.questions.length * 100) + '%"></span></div>' +
       '<h2 class="question-title">' + escapeHtml(q.q) + '</h2>' +
       q.options.map((option, i) => {
@@ -432,7 +442,13 @@
       '<div class="page-heading"><div><div class="eyebrow">Materiais complementares</div><h1>Biblioteca de estudos</h1><p class="subheading">Links externos e lista de leituras indicadas no edital. Os materiais externos dependem de conexão com a internet.</p></div></div>' +
       '<section class="panel lesson-section"><h2>Fontes de apoio</h2><div class="resource-grid">' +
       DATA.resourceSites.map(resource => '<div class="resource-card"><strong>' + escapeHtml(resource.name) + '</strong><span>' + escapeHtml(resource.detail) + '</span><a href="' + attr(resource.url) + '" target="_blank" rel="noopener">Abrir material ↗</a></div>').join("") +
-      '</div></section><div class="section-title"><div><h2>Produções literárias — Anexo III</h2><p>O edital recomenda a leitura integral das dez obras indicadas.</p></div><span class="pill ready">10 obras</span></div>' +
+      '</div></section>' +
+      '<div class="section-title"><div><h2>Provas anteriores da UNEB</h2><p>Use cadernos oficiais para conhecer a estrutura e treinar leitura, interpretação e aplicação.</p></div><span class="pill ready">2024–2026</span></div>' +
+      '<div class="past-paper-grid">' + DATA.examResearch.papers.map(paper => '<article class="resource-card past-paper-card"><span class="pill">' + escapeHtml(paper.year) + '</span><strong>' + escapeHtml(paper.title) + '</strong><span>' + escapeHtml(paper.area) + '</span><a href="' + attr(paper.url) + '" target="_blank" rel="noopener">Abrir caderno ou página oficial ↗</a></article>').join("") + '</div>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Padrões observados nos cadernos</div><h2>Como transformar a prova antiga em aprendizagem</h2><div class="exam-insight-grid">' +
+      DATA.examResearch.methodNotes.map(note => '<article class="exam-insight"><strong>' + escapeHtml(note.title) + '</strong><p>' + escapeHtml(note.detail) + '</p></article>').join("") + '</div>' +
+      '<p class="source-note">As questões de treino do site são autorais. Os cadernos oficiais permanecem nos endereços da UNEB; o conteúdo de terceiros está sujeito às respectivas condições de uso.</p></section>' +
+      '<div class="section-title"><div><h2>Produções literárias — Anexo III</h2><p>O edital recomenda a leitura integral das dez obras indicadas.</p></div><span class="pill ready">10 obras</span></div>' +
       '<div class="book-grid">' + DATA.books.map(book => {
         const status = state.bookStatus[book.id] || "Não iniciado";
         return '<div class="book-card"><strong>' + escapeHtml(book.title) + '</strong><span>' + escapeHtml(book.author) + '</span><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px"><span class="pill ' + (status === "Concluído" ? "ready" : "") + '">' + status + '</span><select class="book-status" data-book="' + attr(book.id) + '" aria-label="Status da leitura de ' + attr(book.title) + '"><option ' + (status === "Não iniciado" ? "selected" : "") + '>Não iniciado</option><option ' + (status === "Lendo" ? "selected" : "") + '>Lendo</option><option ' + (status === "Concluído" ? "selected" : "") + '>Concluído</option></select></div></div>';
@@ -442,22 +458,84 @@
 
   function renderEssay() {
     setBreadcrumb("Estudar / Redação");
-    const rubric = DATA.exam.essayRubric;
+    const workshop = DATA.essayWorkshop;
+    const rubric = workshop.examContract.rubric;
+    const selectedType = workshop.types.find(item => item.id === selectedEssayFormat) || workshop.types[0];
+    const perspective = workshop.perspectives.find(item => item.id === selectedEssayPerspective) || workshop.perspectives[0];
+    const typeCards = workshop.types.map(item =>
+      '<button class="essay-type-card ' + (item.id === selectedType.id ? "active" : "") + '" data-action="essay-format" data-id="' + attr(item.id) + '">' +
+      '<span class="essay-type-kicker">' + (item.id === "dissertativo" ? "PRIORIDADE NA PROVA" : "AMPLIAÇÃO DE REPERTÓRIO") + '</span>' +
+      '<strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.role) + '</span></button>'
+    ).join("");
+    const typeDetails = '<section class="panel lesson-section essay-detail"><div class="eyebrow">Tipo textual selecionado</div><h2>' + escapeHtml(selectedType.name) + '</h2>' +
+      '<p>' + escapeHtml(selectedType.purpose) + '</p><div class="explain-grid">' +
+      selectedType.structure.map((item, index) => '<div class="explain-card"><span class="pill">Etapa ' + (index + 1) + '</span><p>' + escapeHtml(item) + '</p></div>').join("") +
+      '</div><div class="source-note" style="margin-top:13px"><strong>Exemplo:</strong> ' + escapeHtml(selectedType.example) + '<br><br><strong>Perspectiva:</strong> ' + escapeHtml(selectedType.perspective) + '</div></section>';
+    const perspectiveButtons = workshop.perspectives.map(item =>
+      '<button class="filter-chip ' + (item.id === perspective.id ? "active" : "") + '" data-action="essay-perspective" data-id="' + attr(item.id) + '">' + escapeHtml(item.name) + '</button>'
+    ).join("");
+    const lineStudy = workshop.lineModel.paragraphs.map((paragraph, paragraphIndex) =>
+      '<section class="panel lesson-section"><div class="line-paragraph-heading"><span class="pill">Parágrafo ' + (paragraphIndex + 1) + '</span><h3>' + escapeHtml(paragraph.label) + '</h3></div>' +
+      paragraph.lines.map((line, lineIndex) => {
+        const number = workshop.lineModel.paragraphs.slice(0, paragraphIndex).reduce((sum, previous) => sum + previous.lines.length, 0) + lineIndex + 1;
+        return '<details class="line-study"><summary><span class="line-number">' + String(number).padStart(2, "0") + '</span><span class="line-text">' + escapeHtml(line[0]) + '</span><span class="line-open">Analisar</span></summary>' +
+          '<div class="line-analysis"><strong>Função desta linha</strong><p>' + escapeHtml(line[1]) + '</p></div></details>';
+      }).join("") + '</section>'
+    ).join("");
+    const drafts = state.essayDrafts.length ? '<section class="panel lesson-section"><h2>Seus rascunhos</h2>' +
+      state.essayDrafts.slice().reverse().map((draft, index) => {
+        const originalIndex = state.essayDrafts.length - 1 - index;
+        return '<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>' + escapeHtml(draft.title) + '</strong><span>' + new Date(draft.updatedAt).toLocaleString("pt-BR") + ' · ' + draft.text.length + ' caracteres</span></div><button class="button outline small" data-action="load-essay" data-index="' + originalIndex + '">Abrir</button></div>';
+      }).join("") + '</section>' : "";
+
     app.innerHTML =
-      '<div class="page-heading"><div><div class="eyebrow">Produção textual</div><h1>Laboratório de Redação</h1><p class="subheading">Planeje, escreva e revise seus textos usando os critérios de avaliação apresentados no edital.</p></div></div>' +
-      '<section class="panel lesson-section"><h2>Critérios de correção da UNEB</h2><p>O barema do edital atribui até 10 pontos distribuídos assim:</p>' +
-      rubric.map(item => '<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px"><span>' + escapeHtml(item.name) + '</span><strong>' + item.score.toFixed(1).replace(".", ",") + '</strong></div>').join("") +
-      '<div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:800"><span>Total</span><span>10,0</span></div></section>' +
-      '<section class="panel lesson-section"><h2>Treino de redação</h2><p>Escreva um rascunho. Ele será guardado somente neste navegador e poderá ser retomado depois.</p>' +
-      '<label style="display:block;font-size:11px;font-weight:700;margin:12px 0 6px">Tema do treino</label><input id="essayTitle" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px" placeholder="Ex.: Desafios da preservação ambiental na sociedade brasileira">' +
-      '<label style="display:block;font-size:11px;font-weight:700;margin:14px 0 6px">Seu texto</label><textarea id="essayText" rows="14" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;resize:vertical" placeholder="Escreva sua introdução, desenvolvimento e conclusão..."></textarea>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="button" data-action="save-essay">Salvar rascunho</button><button class="button secondary" data-action="clear-essay">Limpar campos</button></div>' +
-      '<div class="source-note" style="margin-top:14px">A plataforma não atribui nota automática à redação. A avaliação exige leitura humana e aplicação criteriosa do barema.</div></section>' +
-      (state.essayDrafts.length ? '<section class="panel lesson-section"><h2>Rascunhos salvos</h2>' +
-        state.essayDrafts.slice().reverse().map((draft, index) => {
-          const originalIndex = state.essayDrafts.length - 1 - index;
-          return `<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>${escapeHtml(draft.title)}</strong><span>${new Date(draft.updatedAt).toLocaleString("pt-BR")} · ${draft.text.length} caracteres</span></div><button class="button outline small" data-action="load-essay" data-index="${originalIndex}">Abrir</button></div>`;
-        }).join("") + "</section>" : "");
+      '<div class="page-heading"><div><div class="eyebrow">Oficina de escrita</div><h1>Laboratório de Redação</h1><p class="subheading">Aprenda a planejar, argumentar, organizar cada parágrafo e revisar um texto. O objetivo é construir uma resposta própria, não decorar um modelo.</p></div><span class="pill ready">Método orientado pela UNEB</span></div>' +
+      '<section class="panel essay-contract"><div class="eyebrow">Primeiro: entenda o formato da prova</div><h2>' + escapeHtml(workshop.examContract.title) + '</h2><p>' + escapeHtml(workshop.examContract.summary) + '</p>' +
+      '<div class="essay-contract-grid">' + workshop.examContract.points.map((point, index) => '<div class="essay-contract-item"><span>' + (index + 1) + '</span><p>' + escapeHtml(point) + '</p></div>').join("") + '</div>' +
+      '<div class="source-note"><strong>Atenção:</strong> ' + escapeHtml(workshop.examContract.caveat) + '</div></section>' +
+      '<div class="section-title"><div><h2>Tipos textuais: aprenda a diferença</h2><p>A prova pede um formato específico; conhecer outros tipos ajuda a interpretar textos e desenvolver recursos de escrita.</p></div></div>' +
+      '<div class="essay-type-grid">' + typeCards + '</div>' + typeDetails +
+      '<section class="panel lesson-section"><div class="eyebrow">Gêneros textuais</div><h2>Tipo textual não é a mesma coisa que gênero</h2><p>O tipo indica a organização predominante do texto. O gênero é uma forma social de comunicação, com finalidade, público e convenções próprias. Um artigo de opinião, por exemplo, costuma ser argumentativo; uma reportagem pode combinar exposição, narração e descrição.</p>' +
+      '<div class="essay-genre-grid">' + workshop.genres.map(genre => '<article class="essay-genre-card"><strong>' + escapeHtml(genre.name) + '</strong><p>' + escapeHtml(genre.detail) + '</p><span>' + escapeHtml(genre.use) + '</span></article>').join("") + '</div></section>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Perspectivas argumentativas</div><h2>O mesmo tema pode ser analisado por vários ângulos</h2><p>Escolha uma perspectiva para estudar como ela produz uma tese e quais argumentos podem sustentá-la.</p>' +
+      '<div class="filter-row">' + perspectiveButtons + '</div>' +
+      '<div class="perspective-panel"><h3>' + escapeHtml(perspective.name) + '</h3><p><strong>Pergunta orientadora:</strong> ' + escapeHtml(perspective.question) + '</p>' +
+      '<div class="source-note"><strong>Tese possível:</strong> ' + escapeHtml(perspective.thesis) + '</div><h4>Linhas de argumentação</h4><ol>' +
+      perspective.arguments.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol><p class="caution-text"><strong>Cuidado com simplificações:</strong> ' + escapeHtml(perspective.caution) + '</p></div></section>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Aberturas diferentes</div><h2>Quatro maneiras de iniciar sem usar uma fórmula decorada</h2>' +
+      '<div class="intro-alternative-grid">' + workshop.introductionAlternatives.map(item => '<article class="intro-alternative"><span class="pill">' + escapeHtml(item.perspective) + '</span><p>“' + escapeHtml(item.text) + '”</p><small>' + escapeHtml(item.explanation) + '</small></article>').join("") + '</div></section>' +
+      '<div class="section-title"><div><h2>Redação comentada linha por linha</h2><p>Exemplo autoral de 22 linhas sobre o tema oficial da UNEB 2026. Abra cada linha para entender sua função.</p></div><span class="pill">22 linhas</span></div>' +
+      '<section class="panel lesson-section model-intro"><div class="eyebrow">Tema de treino baseado na proposta oficial de 2026</div><h2>' + escapeHtml(workshop.lineModel.theme) + '</h2><p>' + escapeHtml(workshop.lineModel.note) + '</p><div class="line-count-badge">22 <span>linhas de exemplo</span></div></section>' +
+      lineStudy +
+      '<section class="panel lesson-section"><div class="eyebrow">Barema do edital</div><h2>Como a redação é avaliada</h2><p>Use os critérios como lista de verificação durante a revisão, sem transformar a escrita em uma fórmula rígida.</p>' +
+      rubric.map(item => '<div class="rubric-row"><span>' + escapeHtml(item[0]) + '</span><strong>' + item[1].toFixed(1).replace(".", ",") + '</strong><div class="rubric-bar"><span style="width:' + (item[1] * 10) + '%"></span></div></div>').join("") +
+      '<div class="rubric-total"><strong>Total</strong><strong>10,0 pontos</strong></div></section>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Temas de edições anteriores</div><h2>Treine com propostas reais</h2><div class="past-paper-grid">' +
+      workshop.practiceThemes.map(item => '<article class="resource-card"><span class="pill">' + escapeHtml(item.year) + '</span><strong>' + escapeHtml(item.theme) + '</strong><span>' + escapeHtml(item.focus) + '</span><a href="' + attr(item.url) + '" target="_blank" rel="noopener">Abrir caderno oficial ↗</a></article>').join("") +
+      '</div></section>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Sua vez</div><h2>Escreva e acompanhe as linhas</h2><p>Use Enter para iniciar cada nova linha. A contagem é uma estimativa baseada nas quebras de linha digitadas; a quantidade real depende da letra e da folha oficial.</p>' +
+      '<label class="field-label" for="essayTitle">Tema do treino</label><input id="essayTitle" class="essay-input" placeholder="Digite o tema da sua redação">' +
+      '<label class="field-label" for="essayText">Seu texto</label><textarea id="essayText" class="essay-editor" rows="16" placeholder="Escreva sua introdução, seus argumentos e sua conclusão..."></textarea>' +
+      '<div class="essay-editor-footer"><span id="essayLineInfo" class="line-counter">0 linhas digitadas · meta de treino: 20–30</span><span id="essayWordInfo" class="word-counter">0 palavras</span></div>' +
+      '<div class="essay-editor-actions"><button class="button" data-action="save-essay">Salvar rascunho</button><button class="button secondary" data-action="clear-essay">Limpar campos</button></div>' +
+      '<div class="source-note" style="margin-top:14px">A contagem automática não substitui a conferência manual. O site não atribui nota automática: a qualidade argumentativa exige revisão criteriosa.</div></section>' +
+      drafts +
+      '<div class="footer-note">Estude os tipos textuais para ampliar repertório, mas siga sempre o comando específico da proposta da UNEB.</div>';
+    updateEssayCounters();
+  }
+
+  function updateEssayCounters() {
+    const text = document.getElementById("essayText");
+    const lineInfo = document.getElementById("essayLineInfo");
+    const wordInfo = document.getElementById("essayWordInfo");
+    if (!text || !lineInfo || !wordInfo) return;
+    const value = text.value.trim();
+    const lines = value ? value.split(/\n/).filter(line => line.trim()).length : 0;
+    const words = value ? value.split(/\s+/).filter(Boolean).length : 0;
+    lineInfo.textContent = lines + " linhas digitadas · meta de treino: 20–30";
+    lineInfo.classList.toggle("in-range", lines >= 20 && lines <= 30);
+    lineInfo.classList.toggle("out-range", lines > 30);
+    wordInfo.textContent = words + " palavras";
   }
 
   function renderPerformance() {
@@ -645,6 +723,12 @@
       if (confirm("Tem certeza? Todo o progresso local será apagado deste navegador.")) {
         state = structuredCloneSafe(defaultState); saveState(); showToast("Dados locais apagados."); render();
       }
+    } else if (action === "essay-format") {
+      selectedEssayFormat = button.dataset.id || "dissertativo";
+      renderEssay();
+    } else if (action === "essay-perspective") {
+      selectedEssayPerspective = button.dataset.id || "educacional";
+      renderEssay();
     } else if (action === "save-essay") {
       const title = document.getElementById("essayTitle")?.value.trim();
       const text = document.getElementById("essayText")?.value.trim();
@@ -694,6 +778,9 @@
 
   document.addEventListener("click", handleClick);
   document.addEventListener("change", handleChange);
+  document.addEventListener("input", event => {
+    if (event.target && event.target.id === "essayText") updateEssayCounters();
+  });
   if (searchInput) {
     let searchDelay;
     searchInput.addEventListener("input", () => {

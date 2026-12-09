@@ -1,10 +1,11 @@
-const CACHE_NAME = "uneb-prepara-v1";
+const CACHE_NAME = "uneb-prepara-v2";
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/css/style.css",
   "./assets/js/data.js",
+  "./assets/js/advanced.js",
   "./assets/js/app.js",
   "./assets/icons/book.svg"
 ];

@@ -1,73 +1,90 @@
 # UNEB PREPARA
 
-Plataforma local de estudos para o Vestibular UNEB 2027.
+Plataforma local de preparação para o Vestibular UNEB 2027.
 
-## Estado do projeto
+O objetivo é ensinar o conteúdo programático por etapas — do fundamento à aplicação em questões no nível do vestibular —, com aulas autorais, exemplos resolvidos, avaliações, redação comentada e acompanhamento do progresso.
 
-Primeira versão funcional publicada no repositório. Esta entrega inclui interface responsiva, catálogo de matérias e tópicos do edital, aulas didáticas iniciais, avaliações interativas, histórico local e backup/importação. O catálogo completo não deve ser confundido com aulas completas para todos os tópicos: os assuntos ainda não desenvolvidos aparecem identificados como roteiro do edital/em preparação.
+## Executar localmente
 
-## Como executar
+A aplicação é estática e não precisa de banco de dados, Composer, npm ou login.
 
-Esta versão é estática e não exige banco de dados, Composer ou Node.js.
-
-### Opção 1 — Python
+### Com Python
 
 1. Instale Python 3.
-2. Abra o terminal na pasta do projeto.
-3. Execute:
+2. Clone o repositório:
 
-```bash
+\`\`\`bash
+git clone https://github.com/AlefLorenzo/Studing.git
+cd Studing
+\`\`\`
+
+3. Inicie o servidor local:
+
+\`\`\`bash
 python -m http.server 8000
-```
+\`\`\`
 
-4. Acesse http://localhost:8000.
+4. Abra http://localhost:8000.
 
-### Opção 2 — PHP / XAMPP
+### Com PHP / XAMPP
 
-Copie a pasta para `C:\xampp\htdocs\Studing` e acesse:
+Copie a pasta para \`C:\\xampp\\htdocs\\Studing\`, inicie o Apache e abra:
 
-```
+\`\`\`
 http://localhost/Studing/
-```
+\`\`\`
 
-Também é possível executar com o servidor embutido do PHP:
+Também é possível usar o servidor embutido do PHP:
 
-```bash
+\`\`\`bash
 php -S localhost:8000
-```
+\`\`\`
 
-Depois abra http://localhost:8000.
+Depois acesse http://localhost:8000.
 
-## Funcionalidades da primeira versão
+## O que esta versão contém
 
-- Painel de estudos e visão geral de progresso.
-- Catálogo de matérias e tópicos vinculados ao programa do vestibular.
-- Busca e filtros por área, matéria e andamento.
-- Aulas didáticas para tópicos iniciais, com exemplos resolvidos.
-- Questões de prática, correção e explicações.
-- Avaliação final por assunto nos tópicos que já possuem questões cadastradas.
-- Registro de progresso, notas, favoritos e configurações no navegador (localStorage).
-- Biblioteca de links externos para estudo complementar.
-- Design responsivo para computador e celular.
-- Instalação como PWA e cache dos arquivos principais para acesso offline depois da primeira visita (em servidor local).
-- Teste de integridade do catálogo e das aulas com Node.js.
+- Catálogo de matérias, módulos e tópicos relacionado ao Anexo II do edital.
+- Dez obras literárias do Anexo III.
+- Painel, busca, filtros por área, progresso por assunto e favoritos.
+- Aulas autorais iniciais com fundamentos, explicações, exemplos, erros comuns, resumos e flashcards.
+- Aulas avançadas adicionais em História, Geografia, Matemática, Física, Química, Biologia e Português.
+- Questões de aprofundamento no formato A–E, com comentário da resposta e análise individual das alternativas.
+- Oficina de redação com distinção entre tipos textuais e gêneros, perspectivas argumentativas e comentário linha por linha de um modelo de 22 linhas.
+- Biblioteca com links para cadernos e páginas oficiais de provas anteriores de 2024, 2025 e 2026.
+- Registro de estudo, resultados, favoritos, leitura das obras e rascunhos de redação.
+- Exportação e importação de backup JSON.
+- Layout responsivo e PWA com cache dos arquivos principais após a primeira visita por servidor local.
 
-## Armazenamento e privacidade
+## Conteúdo: escopo e transparência
 
-O progresso fica salvo no armazenamento local do navegador deste dispositivo. Não há login, servidor de aplicação, banco remoto ou envio automático de dados. Limpar os dados do navegador apaga esse progresso; exporte ou faça backup antes disso.
+O catálogo completo não significa que todas as aulas profundas já estejam escritas. Os tópicos sem aula autoral publicada continuam identificados como **roteiro do edital / em preparação** e não recebem avaliações genéricas disfarçadas de prova do assunto.
 
-O site pode ser aberto sem conexão depois que seus arquivos estiverem disponíveis localmente. Vídeos, páginas e materiais externos exigem internet.
+As questões autorais são inspiradas no tipo de leitura, contextualização e raciocínio observado nas provas anteriores. Elas não são questões oficiais e não reproduzem enunciados protegidos.
 
-## Fontes e escopo
+A oficina de redação ensina vários tipos textuais e gêneros para ampliar a compreensão. Entretanto, o estudante deve seguir o comando específico da prova: os cadernos recentes consultados solicitam texto dissertativo-argumentativo e as instruções das edições 2025 e 2026 indicam 20 a 30 linhas. O edital da edição atual prevalece em caso de divergência.
 
-O catálogo foi estruturado a partir do Anexo II (Conteúdo Programático) e Anexo III (obras literárias) do Edital nº 082/2026 — Vestibular UNEB 2027. Consulte sempre a publicação oficial e eventuais retificações:
+## Provas oficiais na biblioteca
 
-- https://editais.uneb.br/edital_082_2026
-- https://www.vestibular.uneb.br/
+A aplicação inclui links de consulta para cadernos e páginas oficiais:
 
-Os links de vídeos e materiais externos são sugestões de estudo, não endosso institucional. A plataforma é independente e não é mantida pela UNEB.
+- UNEB 2026 — 1º dia: https://vestibular2026.uneb.br/wp-content/uploads/2026/02/28265-VESTIBULAR-UNEB-2026-1-DIA-1-MATRIZ.pdf
+- UNEB 2026 — 2º dia: https://vestibular2026.uneb.br/wp-content/uploads/2026/02/28264-VESTIBULAR-UNEB-2026-2-DIA-1-MATRIZ.pdf
+- UNEB 2025 — 1º dia (versão Francês): https://vestibular2025.uneb.br/wp-content/uploads/2025/01/24470-VESTIBULAR-3-MATRIZ-Frances.pdf
+- UNEB 2025 — 2º dia: https://vestibular2025.uneb.br/wp-content/uploads/2025/01/24469-VESTIBULAR-1-MATRIZ-1.pdf
+- UNEB 2025 — página de espelhos: https://vestibular2025.uneb.br/?p=149
+- UNEB 2024 — 1º dia: https://vestibular2024.uneb.br/wp-content/uploads/2023/12/PROVA-MATRIZ-DIA-1-2-MATRIZ.pdf
+- Acervo de provas anteriores: https://vestibular2022.uneb.br/provas-vestibulares-anteriores/
 
-## Verificação rápida
+Confira sempre as retificações, os comunicados e o caderno correspondente à sua edição em https://www.vestibular.uneb.br/.
+
+## Progresso e privacidade
+
+O progresso é guardado no armazenamento local do navegador (\`localStorage\`) deste dispositivo. Não existe conta, sincronização na nuvem ou envio automático de dados.
+
+Exporte o backup regularmente. Limpar os dados do navegador remove o progresso salvo. Vídeos e documentos externos exigem internet; os arquivos principais do site podem ser armazenados pelo PWA depois da primeira visita servida por localhost.
+
+## Verificação do projeto
 
 Com Node.js instalado, execute:
 
@@ -75,16 +92,14 @@ Com Node.js instalado, execute:
 node tests/sanity.js
 \`\`\`
 
-O teste verifica identificadores únicos, referências entre aulas e tópicos, exemplos, questões, gabaritos, obras literárias e sintaxe do JavaScript principal.
+O teste verifica IDs duplicados, referências entre aulas e tópicos, conteúdo mínimo das aulas, alternativas, gabaritos, critérios da redação, modelo de 22 linhas, fontes de provas anteriores, ordem dos scripts e sintaxe JavaScript.
 
-## Próximas evoluções
+## Documentação adicional
 
-- Ampliar as aulas completas em todos os tópicos.
-- Aumentar o banco de questões autorais e comentadas.
-- Incluir provas anteriores quando houver fonte pública e licença de uso adequada.
-- Criar importação/exportação de progresso.
-- Realizar revisão pedagógica e factual das aulas.
+- \`docs/CONTEUDO-E-ROADMAP.md\` — escopo do edital e evolução do catálogo.
+- \`docs/ANALISE-PROVAS-REDAÇÃO.md\` — observações das provas anteriores e orientação de redação.
+- \`docs/METODO-DIDATICO.md\` — padrão pedagógico e ciclo de aprendizagem.
 
-## Licença
+## Aviso
 
-O código pode ser adaptado conforme a licença definida no repositório. Os textos didáticos autorais são destinados ao estudo pessoal. Conteúdos externos permanecem sujeitos às respectivas licenças e direitos autorais.
+UNEB PREPARA é um projeto independente de estudo e não é mantido, aprovado ou associado oficialmente à Universidade do Estado da Bahia. Materiais externos permanecem sujeitos aos direitos autorais e às condições de seus respectivos titulares.

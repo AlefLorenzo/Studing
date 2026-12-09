@@ -239,3 +239,110 @@ p { color:#526579; }
   .topic-copy { min-width:calc(100% - 50px); }
   .module-heading { align-items:flex-start; flex-direction:column; gap:4px; }
 }
+
+
+/* Segunda fase — aprendizagem avançada e oficina de redação */
+:root {
+  --ink: #14273a;
+  --muted: #63788d;
+  --brand: #123d5a;
+  --brand-2: #1c6b82;
+  --accent: #179a73;
+  --line: #dfe7ed;
+  --bg: #f3f6f9;
+}
+body { font-family: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif; }
+h1,h2,h3,h4 { font-family: Manrope, "DM Sans", sans-serif; }
+.sidebar { background: linear-gradient(178deg,#0d2b43 0%,#123e59 68%,#14566a 100%); }
+.nav-item { min-height: 43px; }
+.nav-item.active { box-shadow: inset 3px 0 #90dfc0; background: rgba(255,255,255,.13); }
+.page-wrap { max-width: 1500px; }
+.hero { min-height: 265px; align-items:center; }
+.hero h1 { letter-spacing:-.045em; }
+.stat-card { transition:transform .18s, box-shadow .18s; }
+.stat-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+.subject-card { border-radius:17px; }
+.subject-card h3 { font-family:Manrope,sans-serif; }
+.lesson-section { scroll-margin-top:95px; }
+.deep-dive { border-left:3px solid #1a9975; }
+.exam-insight { background:linear-gradient(135deg,#f2f7fa,#fff); border-left:3px solid #2c7792; }
+.option-review { margin:10px 0 0; padding-left:20px; }
+.option-review li { font-size:11px; color:#5b6f80; margin:7px 0; }
+.option-review strong { color:#1a526b; }
+.past-paper-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:17px; }
+.past-paper-card { min-height:145px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
+.past-paper-card a { margin-top:auto; }
+.exam-insight-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.exam-insight { border:1px solid var(--line); border-radius:12px; padding:13px; background:#f8fbfc; }
+.exam-insight strong { display:block; font-size:12px; color:#173c55; margin-bottom:5px; }
+.exam-insight p { font-size:11px; margin:0; }
+.essay-contract { border:1px solid #d8e5eb; background:linear-gradient(135deg,#eef6f8 0%,#fff 70%); padding:23px; margin-bottom:18px; }
+.essay-contract h2 { font-size:22px; }
+.essay-contract-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0; }
+.essay-contract-item { display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.83); border:1px solid #e0e9ed; padding:12px; border-radius:11px; }
+.essay-contract-item > span { flex:0 0 25px; height:25px; display:grid; place-items:center; background:#dff2e9; border-radius:8px; color:#17684e; font-size:11px; font-weight:850; }
+.essay-contract-item p { margin:0; font-size:11px; }
+.essay-type-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin-bottom:14px; }
+.essay-type-card { background:#fff; border:1px solid var(--line); border-radius:13px; text-align:left; padding:15px; display:flex; flex-direction:column; gap:6px; min-height:120px; transition:.18s; color:var(--ink); }
+.essay-type-card:hover { border-color:#aac7d2; transform:translateY(-2px); }
+.essay-type-card.active { background:#edf7f3; border-color:#54a989; box-shadow:0 0 0 2px rgba(23,154,115,.08); }
+.essay-type-card strong { font-family:Manrope,sans-serif; font-size:14px; }
+.essay-type-card > span:last-child { font-size:11px; color:var(--muted); line-height:1.45; }
+.essay-type-kicker { color:#26775e; font-weight:850; letter-spacing:.1em; font-size:9px; }
+.essay-detail { border-top:3px solid #279879; }
+.essay-genre-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:15px; }
+.essay-genre-card { padding:13px; border:1px solid var(--line); border-radius:12px; background:#fbfcfd; }
+.essay-genre-card strong { font-size:12px; }
+.essay-genre-card p { font-size:11px; margin:7px 0; }
+.essay-genre-card span { font-size:10px; color:#26775e; display:block; }
+.perspective-panel { border:1px solid #dce8ec; border-radius:13px; padding:17px; background:#f8fbfc; }
+.perspective-panel h3 { font-size:16px; }
+.perspective-panel p,.perspective-panel li { font-size:12px; }
+.perspective-panel ol { padding-left:21px; }
+.caution-text { padding:10px 12px; border-radius:9px; background:#fff8e8; color:#755622; font-size:11px!important; }
+.intro-alternative-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.intro-alternative { padding:14px; border:1px solid var(--line); border-radius:12px; }
+.intro-alternative p { color:#18364c; font-family:Georgia,serif; font-size:14px; line-height:1.55; margin:10px 0; }
+.intro-alternative small { font-size:10px; color:var(--muted); line-height:1.5; display:block; }
+.model-intro { background:#f5f9fb; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.line-count-badge { flex:0 0 auto; font-size:25px; font-weight:850; color:#176a53; background:#e0f3eb; border-radius:13px; padding:10px 15px; text-align:center; }
+.line-count-badge span { display:block; font-size:9px; font-weight:650; color:#477b69; }
+.line-paragraph-heading { display:flex; align-items:center; gap:11px; padding-bottom:8px; border-bottom:1px solid var(--line); margin-bottom:8px; }
+.line-paragraph-heading h3 { margin:0; }
+.line-study { border-bottom:1px solid #e8edf1; }
+.line-study:last-child { border-bottom:0; }
+.line-study summary { list-style:none; display:grid; grid-template-columns:34px minmax(0,1fr) 58px; gap:11px; align-items:start; cursor:pointer; padding:12px 3px; }
+.line-study summary::-webkit-details-marker { display:none; }
+.line-number { width:29px; height:29px; display:grid; place-items:center; background:#eaf2f5; color:#1b5970; border-radius:9px; font-weight:850; font-size:10px; }
+.line-text { font-size:12px; color:#1b354b; line-height:1.6; }
+.line-open { color:#1d7c62; font-weight:750; font-size:10px; text-align:right; padding-top:5px; }
+.line-study[open] .line-number { background:#dff3e9; color:#176a50; }
+.line-analysis { margin:0 0 12px 45px; padding:12px 14px; background:#f5f9fa; border-left:3px solid #249878; border-radius:0 9px 9px 0; }
+.line-analysis strong { font-size:11px; color:#1a6c55; }
+.line-analysis p { font-size:11px; margin:5px 0 0; }
+.rubric-row { display:grid; grid-template-columns:minmax(0,1fr) 42px; gap:8px; align-items:center; padding:11px 0 5px; border-bottom:1px solid #edf0f3; font-size:11px; }
+.rubric-row strong { text-align:right; }
+.rubric-bar { grid-column:1 / -1; height:5px; border-radius:99px; background:#edf1f4; overflow:hidden; }
+.rubric-bar span { display:block; height:100%; border-radius:99px; background:#258e74; }
+.rubric-total { display:flex; justify-content:space-between; padding-top:13px; font-size:13px; }
+.field-label { display:block; font-weight:800; font-size:11px; margin:15px 0 7px; }
+.essay-input,.essay-editor { width:100%; border:1px solid #d7e1e8; border-radius:11px; background:#fbfcfd; color:var(--ink); padding:12px 14px; outline:none; font:inherit; }
+.essay-input:focus,.essay-editor:focus { border-color:#6da999; box-shadow:0 0 0 3px rgba(30,135,105,.09); }
+.essay-editor { resize:vertical; line-height:1.85; background-color:#fff; background-image:linear-gradient(transparent calc(1.85em - 1px),#e9eef2 calc(1.85em - 1px)); background-size:100% 1.85em; }
+.essay-editor-footer { display:flex; justify-content:space-between; gap:10px; margin-top:8px; font-size:10px; color:var(--muted); }
+.line-counter.in-range { color:#18805e; font-weight:850; }
+.line-counter.out-range { color:#b15a42; font-weight:850; }
+.essay-editor-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:13px; }
+@media(max-width:850px) {
+  .essay-genre-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .exam-insight-grid { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  .past-paper-grid,.essay-contract-grid,.essay-type-grid,.essay-genre-grid,.intro-alternative-grid { grid-template-columns:1fr; }
+  .essay-contract { padding:16px; }
+  .model-intro { align-items:flex-start; flex-direction:column; }
+  .line-study summary { grid-template-columns:30px minmax(0,1fr); }
+  .line-open { grid-column:2; text-align:left; padding-top:0; }
+  .line-analysis { margin-left:39px; }
+  .essay-editor-footer { flex-direction:column; }
+}

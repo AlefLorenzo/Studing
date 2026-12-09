@@ -514,15 +514,13 @@
   };
 
   for (const [id, data] of Object.entries(lessons)) {
-    if (id === "mat-probabilidade" && D.lessons[id]) {
-      const current = D.lessons[id];
-      current.time = data.time;
-      current.simple = data.simple;
-      current.why = data.why;
-      current.origin = data.origin;
-      current.howItWorks = data.howItWorks;
-      current.examples = data.examples;
-    } else if (!D.lessons[id]) {
+    const current = D.lessons[id];
+    if (current) {
+      const preservedQuestions = Array.isArray(current.questions) && current.questions.length >= 5
+        ? current.questions
+        : data.questions;
+      D.lessons[id] = { ...current, ...data, questions: preservedQuestions };
+    } else {
       D.lessons[id] = data;
     }
   }

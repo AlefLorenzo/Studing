@@ -2803,3 +2803,46 @@ h1,h2,h3,h4 { font-family: Manrope, "DM Sans", sans-serif; }
     font-size: 14px;
   }
 }
+
+
+
+/* Seletor compacto da biblioteca de 30 redações completas */
+.essay-model-choices {
+  display: block;
+  max-width: 680px;
+  margin: 18px 0;
+}
+.essay-model-select-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #385b47;
+  font-size: 11px;
+  font-weight: 800;
+}
+.essay-model-select {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 38px 10px 13px;
+  border: 1px solid #dce6da;
+  border-radius: 3px;
+  background: #fff;
+  color: #344d3d;
+  font: inherit;
+  font-size: 13px;
+}
+.essay-model-select:focus {
+  outline: 2px solid #87a98a;
+  outline-offset: 2px;
+}
+.essay-model-count {
+  margin: 7px 0 0;
+  color: #78877c;
+  font-size: 10px;
+}
+.essay-integral-body {
+  max-width: 790px;
+}
+.essay-integral-paragraph > p {
+  text-align: left;
+}

@@ -48,7 +48,7 @@
     <main class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-button mobile-nav-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+          <button class="icon-button nav-toggle" id="menuToggle" aria-label="Ocultar menu lateral" title="Mostrar ou ocultar menu" aria-expanded="true">☰</button>
           <div class="mobile-brand">UNEB PREPARA</div>
           <div class="breadcrumb" id="breadcrumb">Início / Painel de estudos</div>
         </div>
@@ -65,10 +65,12 @@
       </div>
     </main>
   </div>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Fechar menu lateral" tabindex="-1"></button>
   <div class="toast" id="toast" role="status"></div>
   <input type="file" id="importFile" accept="application/json" hidden>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/advanced.js"></script>
+  <script src="assets/js/essay-research.js"></script>
   <script src="assets/js/lesson-standard.js"></script>
   <script src="assets/js/learning.js"></script>
   <script src="assets/js/app.js"></script>

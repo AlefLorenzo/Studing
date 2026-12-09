@@ -53,13 +53,14 @@ Depois abra http://localhost:8000.
 - Interface de leitura em formato de apostila: coluna única, tipografia confortável, explicações em sequência, exemplos expansíveis e navegação por módulos recolhíveis.
 - Sidebar recolhível no desktop e menu lateral sobreposto no celular; o conteúdo usa a largura disponível quando a navegação é ocultada.
 - Laboratório de redação com 30 redações reais de nota 1000 do ENEM, ligadas às fontes originais e acompanhadas por fichas autorais de análise, elemento em destaque, força argumentativa, alerta e possibilidade de aprimoramento.
+- Quatro modelos autorais de redação integral exibidos primeiro como texto contínuo, com trechos grifados e análise posterior da introdução, dos dois desenvolvimentos e da conclusão. Eles são exemplos didáticos, não redações reais de participantes nem textos com nota atribuída.
 - Oficina argumentativa com método transferível para qualquer tema, distinção entre argumentar, explicar, expor e narrar, estrutura linha a linha e barema oficial da UNEB.
 - Editor de redação com contagem de linhas/palavras, diagnóstico local de sinais estruturais, histórico de rascunhos e autoavaliação pelo barema.
 - Página inicial simplificada para selecionar uma matéria ou continuar a última aula, sem painel cheio de indicadores e cartões.
 
 ## Laboratório de redação
 
-A biblioteca reúne 30 redações de participantes que receberam nota 1000 no ENEM, com links para as fontes que as publicaram e fichas próprias de estudo. O ENEM não utiliza o mesmo barema da UNEB: as redações são referências para analisar repertório, tese, organização, coesão e desenvolvimento, não modelos de nota UNEB nem textos para memorizar.
+A biblioteca reúne 30 redações de participantes que receberam nota 1000 no ENEM, com links para as fontes que as publicaram e fichas próprias de estudo. O ENEM não utiliza o mesmo barema da UNEB: as redações são referências para analisar repertório, tese, organização, coesão e desenvolvimento, não modelos de nota UNEB nem textos para memorizar. Para praticar a leitura integral dentro do site, há quatro modelos autorais completos. Em cada um, o estudante lê os quatro parágrafos antes de abrir a análise detalhada, que explica o papel do trecho destacado, a função do parágrafo e caminhos de aprimoramento. Esses modelos não são atribuídos a candidatos reais nem recebem nota fictícia.
 
 A oficina prioriza o edital da UNEB 2027 e apresenta separadamente os quatro critérios do barema: escrita formal (3,0), entendimento do tema (2,5), seleção/criatividade/organização dos argumentos (2,5) e conclusão com propostas coerentes (2,0).
 

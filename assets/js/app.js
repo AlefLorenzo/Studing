@@ -190,6 +190,8 @@
   }
 
   function render() {
+    document.body.classList.toggle("reading-mode", view === "topic");
+    document.body.classList.toggle("subject-reading-mode", view === "subject");
     updateNav();
     if (view === "home") renderHome();
     else if (view === "subjects") renderSubjects();
@@ -263,48 +265,34 @@
 
   function renderSubjectLearning(subject) {
     const guide = LEARNING.subjectGuides[subject.id];
-    if (!guide) return '<div class="source-note">Guia aprofundado desta matéria em preparação.</div>';
-    const formulaEntries = Object.entries(LEARNING.formulas).flatMap(([topicId, list]) => {
-      const item = findTopic(topicId);
-      return item && item.subject.id === subject.id ? list.map(formula => ({ topic: item, formula })) : [];
-    });
-    return '<section class="panel subject-knowledge-panel">' +
-      '<div class="subject-knowledge-lead"><div class="eyebrow">Entenda a matéria antes de decorar</div><h2>O que esta área estuda?</h2><p>' + escapeHtml(guide.lead) + '</p></div>' +
-      '<div class="subject-knowledge-grid">' +
-      '<article class="knowledge-block"><span class="knowledge-icon">⌛</span><h3>Origem e desenvolvimento</h3><p>' + escapeHtml(guide.origin) + '</p></article>' +
-      '<article class="knowledge-block"><span class="knowledge-icon">◎</span><h3>Por que este conhecimento foi desenvolvido?</h3><p>' + escapeHtml(guide.why) + '</p></article>' +
-      '<article class="knowledge-block"><span class="knowledge-icon">↗</span><h3>Como funciona</h3><p>' + escapeHtml(guide.how) + '</p></article>' +
-      '</div>' +
-      '<div class="section-title"><div><h3>Conceitos que estruturam a matéria</h3><p>Entenda as ideias centrais e como elas se relacionam.</p></div></div>' +
-      '<div class="knowledge-concept-grid">' + guide.core.map((item, index) =>
-        '<article class="knowledge-concept"><span class="knowledge-index">' + String(index + 1).padStart(2, "0") + '</span><div><strong>' + escapeHtml(item[0]) + '</strong><p>' + escapeHtml(item[1]) + '</p></div></article>'
-      ).join("") + '</div>' +
-      '<div class="knowledge-two-columns"><div><h3>Como estudar esta matéria</h3><ol>' + guide.method.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol></div>' +
-      '<div><h3>Onde esse conhecimento aparece</h3><ul>' + guide.applications.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div></div>' +
-      '<details class="knowledge-cautions"><summary>Erros de interpretação que você deve evitar</summary><ul>' + guide.cautions.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></details>' +
-      (formulaEntries.length ? '<div class="section-title"><div><h3>Fórmulas e relações desta matéria</h3><p>Abra o assunto para aprender de onde vem cada expressão, o que significa cada símbolo e quando usar.</p></div><span class="pill ready">' + formulaEntries.length + ' relações</span></div>' +
-        '<div class="formula-index-grid">' + formulaEntries.map(entry =>
-          '<button class="formula-index-card" data-action="open-topic" data-id="' + attr(entry.topic.id) + '"><span>' + escapeHtml(entry.topic.title) + '</span><strong>' + escapeHtml(entry.formula.equation) + '</strong><small>Ver origem e dedução →</small></button>'
-        ).join("") + '</div>' : '') +
+    if (!guide) return '<p class="subject-overview-empty">O guia desta matéria está sendo preparado.</p>';
+    return '<section class="subject-overview">' +
+      '<div class="eyebrow">Visão geral da disciplina</div>' +
+      '<h2>O que a ' + escapeHtml(subject.name) + ' estuda?</h2>' +
+      '<p class="subject-overview-lead">' + escapeHtml(guide.lead) + '</p>' +
+      '<details class="subject-reading-detail"><summary>Origem, desenvolvimento e importância</summary>' +
+        '<div><h3>Como essa área se desenvolveu</h3><p>' + escapeHtml(guide.origin) + '</p>' +
+        '<h3>Por que esse conhecimento importa</h3><p>' + escapeHtml(guide.why) + '</p></div></details>' +
+      '<details class="subject-reading-detail"><summary>Como funciona e quais são seus conceitos centrais</summary>' +
+        '<div><p>' + escapeHtml(guide.how) + '</p><ol class="subject-concept-list">' +
+        guide.core.map(item => '<li><strong>' + escapeHtml(item[0]) + '.</strong> ' + escapeHtml(item[1]) + '</li>').join("") +
+        '</ol></div></details>' +
+      '<details class="subject-reading-detail"><summary>Como estudar, aplicações e cuidados</summary>' +
+        '<div><h3>Como estudar</h3><ol>' + guide.method.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol>' +
+        '<h3>Aplicações</h3><ul>' + guide.applications.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul>' +
+        '<h3>Erros de interpretação a evitar</h3><ul>' + guide.cautions.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div></details>' +
       '</section>';
   }
 
   function renderModuleLearning(subject, module) {
     const key = subject.id + "|" + module.title;
     const guide = LEARNING.moduleGuides[key];
-    const subjectGuide = LEARNING.subjectGuides[subject.id];
-    const fallback = {
-      what: "Este módulo reúne os seguintes tópicos: " + module.topics.map(topic => topic.title).join("; ") + ". A sequência foi organizada para que você estude as partes do conteúdo programático dentro de uma mesma unidade.",
-      why: "O módulo contribui para compreender " + subject.name + " como uma área de conhecimento. " + (subjectGuide ? subjectGuide.why : ""),
-      how: subjectGuide ? subjectGuide.method.slice(0, 3).join(" ") : "Defina os conceitos, analise exemplos, estabeleça relações entre os tópicos e depois aplique o conhecimento em questões.",
-      focus: module.topics.slice(0, 5).map(topic => topic.title)
-    };
-    const content = guide || fallback;
-    return '<details class="module-explainer"><summary><span>Entenda este módulo</span><small>O que estuda · por que importa · como aprender</small></summary>' +
-      '<div class="module-explainer-content"><div><strong>O que você vai estudar</strong><p>' + escapeHtml(content.what) + '</p></div>' +
-      '<div><strong>Por que esse conjunto de conteúdos importa</strong><p>' + escapeHtml(content.why) + '</p></div>' +
-      '<div><strong>Como compreender e aplicar</strong><p>' + escapeHtml(content.how) + '</p></div>' +
-      '<div><strong>Focos de aprendizagem</strong><div class="topic-meta">' + content.focus.map(item => '<span class="pill">' + escapeHtml(item) + '</span>').join("") + '</div></div></div></details>';
+    if (!guide) return "";
+    return '<details class="module-reading-note"><summary>Sobre este módulo</summary><div>' +
+      '<p><strong>O que reúne:</strong> ' + escapeHtml(guide.what) + '</p>' +
+      '<p><strong>Por que estudar:</strong> ' + escapeHtml(guide.why) + '</p>' +
+      '<p><strong>Como compreender:</strong> ' + escapeHtml(guide.how) + '</p>' +
+      '</div></details>';
   }
 
   function renderFormulaGuides(topicId) {
@@ -329,28 +317,11 @@
   }
 
   function renderTopicLearning(item) {
-    const guide = LEARNING.subjectGuides[item.subject.id];
-    const key = item.subject.id + "|" + item.module.title;
-    const moduleGuide = LEARNING.moduleGuides[key];
-    const moduleContent = moduleGuide || {
-      what: "Este tópico faz parte do módulo “" + item.module.title + "”. Para compreendê-lo, identifique sua definição, os elementos que o compõem, as relações com os demais tópicos do módulo e os exemplos em que aparece.",
-      why: "O assunto amplia a compreensão de " + item.subject.name + " e integra o conteúdo programático do vestibular. " + (guide ? guide.why : ""),
-      how: guide ? guide.method.slice(0, 3).join(" ") : "Comece pela definição, identifique os elementos do processo e use exemplos para verificar se compreendeu a relação.",
-      focus: item.module.topics.map(topic => topic.title)
-    };
-    const formulaHtml = renderFormulaGuides(item.id);
-    return '<section class="panel topic-context-panel"><div class="eyebrow">Contexto, conceito e aplicação</div><h2>Antes de começar: entenda o lugar deste assunto</h2>' +
-      (guide ? '<p class="topic-subject-lead">' + escapeHtml(guide.lead) + '</p><div class="topic-context-grid"><div><strong>Como esse campo se desenvolveu</strong><p>' + escapeHtml(guide.origin) + '</p></div><div><strong>Para que serve esse conhecimento</strong><p>' + escapeHtml(guide.why) + '</p></div></div>' : '') +
-      '<div class="module-topic-context"><div><strong>O que estudar em “' + escapeHtml(item.module.title) + '”</strong><p>' + escapeHtml(moduleContent.what) + '</p></div>' +
-      '<div><strong>Por que este conteúdo importa</strong><p>' + escapeHtml(moduleContent.why) + '</p></div>' +
-      '<div><strong>Como funciona e como raciocinar</strong><p>' + escapeHtml(moduleContent.how) + '</p></div>' +
-      '<div><strong>Conceitos relacionados</strong><div class="topic-meta">' + moduleContent.focus.map(name => '<span class="pill">' + escapeHtml(name) + '</span>').join("") + '</div></div></div>' +
-      '<div class="topic-thinking-check"><strong>Ao terminar este assunto, confira se consegue:</strong><ol>' +
-      '<li>Explicar com suas palavras o que significa “' + escapeHtml(item.title) + '”.</li>' +
-      '<li>Descrever como o conceito ou processo funciona, sem depender de decorar uma frase.</li>' +
-      '<li>Relacionar o assunto a pelo menos um tópico do mesmo módulo.</li>' +
-      '<li>Interpretar um exemplo novo e justificar sua resposta com conceitos ou evidências.</li>' +
-      '</ol></div></section>' + formulaHtml;
+    const moduleGuide = LEARNING.moduleGuides[item.subject.id + "|" + item.module.title];
+    const moduleContext = moduleGuide
+      ? '<p class="chapter-module-context">Este assunto integra o módulo <strong>' + escapeHtml(item.module.title) + '</strong>: ' + escapeHtml(moduleGuide.what) + '</p>'
+      : "";
+    return moduleContext + renderFormulaGuides(item.id);
   }
 
   function renderSubject() {
@@ -359,27 +330,35 @@
     const stats = subjectStats(subject);
     setBreadcrumb("Matérias / " + subject.name);
     app.innerHTML =
-      '<div class="page-heading"><div><div class="eyebrow">' + escapeHtml(subject.area) + '</div><h1>' + escapeHtml(subject.name) + '</h1><p class="subheading">' + escapeHtml(subject.description) + '</p></div>' +
-      '<button class="button secondary" data-view="subjects">← Todas as matérias</button></div>' +
-      '<div class="subject-intro">' + subjectIcon(subject) + '<div style="flex:1"><h2>' + stats.completed + " de " + stats.total + " assuntos dominados</h2><p>Seu progresso nesta matéria é " + stats.percent + "%. Abra qualquer tópico para estudar, revisar e praticar.</p>" +
-      '<div class="progress-line" style="margin-top:11px"><span style="width:' + stats.percent + '%"></span></div></div></div>' +
+      '<div class="subject-study-page">' +
+      '<header class="subject-study-heading"><div><div class="eyebrow">' + escapeHtml(subject.area) + '</div><h1>' + escapeHtml(subject.name) + '</h1>' +
+      '<p>' + escapeHtml(subject.description) + '</p></div>' +
+      '<button class="button outline small" data-view="subjects">Todas as matérias</button></header>' +
+      '<div class="subject-progress-compact"><span>' + stats.completed + ' de ' + stats.total + ' assuntos dominados</span><div class="progress-line"><span style="width:' + stats.percent + '%"></span></div></div>' +
       renderSubjectLearning(subject) +
+      '<div class="subject-syllabus-heading"><div class="eyebrow">Programa de estudo</div><h2>Conteúdo da matéria</h2><p>Abra um módulo para ver os assuntos. Comece pelo primeiro ou escolha o ponto em que precisa de reforço.</p></div>' +
+      '<div class="subject-module-list">' +
       subject.modules.map((module, index) => {
         const done = module.topics.filter(topic => state.progress[topic.id]?.completed).length;
-        return '<section class="module-card"><div class="module-heading"><h3>' + escapeHtml(module.title) + '</h3><span>' + done + " / " + module.topics.length + " assuntos dominados</span></div>" +
-          renderModuleLearning(subject, module) +
-          '<div class="topic-list">' + module.topics.map(topic => topicRow(topic, subject)).join("") + "</div></section>";
-      }).join("") +
-      '<div class="source-note">O nome dos módulos segue a organização do conteúdo programático. A divisão em aulas e níveis é didática e não altera o texto do edital.</div>';
+        return '<details class="subject-module"' + (index === 0 ? ' open' : '') + '>' +
+          '<summary><span class="module-order">' + String(index + 1).padStart(2, "0") + '</span>' +
+          '<span class="module-summary-copy"><strong>' + escapeHtml(module.title) + '</strong><small>' + module.topics.length + ' assuntos · ' + done + ' dominados</small></span>' +
+          '<span class="module-toggle" aria-hidden="true">＋</span></summary>' +
+          '<div class="subject-module-body">' + renderModuleLearning(subject, module) +
+          '<div class="topic-list">' + module.topics.map(topic => topicRow(topic, subject)).join("") + '</div></div></details>';
+      }).join("") + '</div>' +
+      '<p class="subject-footer-note">A organização dos módulos acompanha o conteúdo programático. A profundidade das aulas é ampliada progressivamente.</p>' +
+      '</div>';
   }
 
   function topicRow(topic, subject) {
     const progress = state.progress[topic.id] || {};
     const lessonReady = !!DATA.lessons[topic.id];
-    return '<div class="topic-row"><span class="topic-check ' + (progress.completed ? "done" : "") + '">' + (progress.completed ? "✓" : "·") + "</span>" +
-      '<div class="topic-copy"><strong>' + escapeHtml(topic.title) + '</strong><span>' + (lessonReady ? "Aula didática e avaliação disponíveis" : "Tópico do edital · roteiro e recursos externos") + "</span></div>" +
-      '<span class="pill ' + (lessonReady ? "ready" : progress.started ? "progress" : "") + '">' + (lessonReady ? "Aula" : progress.started ? "Em estudo" : "Edital") + "</span>" +
-      '<button class="button outline small" data-action="open-topic" data-id="' + attr(topic.id) + '">Abrir →</button></div>';
+    return '<button class="topic-row topic-row-button" data-action="open-topic" data-id="' + attr(topic.id) + '">' +
+      '<span class="topic-row-index ' + (progress.completed ? "is-done" : "") + '">' + (progress.completed ? "✓" : "›") + '</span>' +
+      '<span class="topic-copy"><strong>' + escapeHtml(topic.title) + '</strong>' +
+      (lessonReady ? '<small>Aula disponível</small>' : '<small class="topic-in-development">Aprofundamento em preparação</small>') +
+      '</span><span class="topic-row-arrow" aria-hidden="true">→</span></button>';
   }
 
   function renderTopic() {
@@ -391,69 +370,90 @@
     const fav = state.favorites.includes(item.id);
     const youtubeQuery = encodeURIComponent(item.subject.name + " " + item.title + " aula vestibular");
     setBreadcrumb(item.subject.name + " / " + item.title);
+
     if (!lesson) {
-      app.innerHTML = topicHeader(item, fav, progress) +
-        '<div class="lesson-layout"><div class="lesson-content">' +
+      app.innerHTML = '<div class="reading-page">' + topicHeader(item, fav, progress) +
+        '<article class="reading-article">' +
+        '<p class="lesson-intro">' + escapeHtml(item.summary || "Este assunto está previsto no conteúdo programático e será desenvolvido em uma aula específica.") + '</p>' +
         renderTopicLearning(item) +
-        '<section class="panel lesson-section"><div class="eyebrow">Aprofundamento específico</div><h2>Como transformar o roteiro em domínio do assunto</h2>' +
-        '<p>' + escapeHtml(item.summary || "Este tópico está listado no conteúdo programático do Vestibular UNEB 2027. Use o roteiro abaixo para organizar sua leitura e aprofundar o tema com materiais complementares.") + '</p>' +
-        '<div class="source-note"><strong>Transparência do conteúdo:</strong> este tópico já está catalogado, mas a aula autoral completa e sua prova comentada ainda estão em preparação. Não exibiremos um teste genérico como se ele avaliasse este conteúdo.</div></section>' +
-        '<section class="panel lesson-section"><h2>Roteiro para estudar este assunto</h2><ol><li>Identifique os conceitos e termos centrais do tema.</li><li>Faça uma primeira leitura para compreender a ideia geral.</li><li>Registre definições, relações de causa e consequência, fórmulas ou exemplos.</li><li>Resolva exercícios em material complementar e anote as dúvidas.</li><li>Volte a este assunto para revisar quando a aula e a avaliação forem publicadas.</li></ol></section>' +
-        '<section class="panel lesson-section"><h2>Materiais para continuar</h2><p>As buscas abaixo abrem resultados relacionados ao assunto. Confira o conteúdo, o nível e a credibilidade do material antes de estudar.</p>' +
-        resourceCards(item.subject.name, item.title, youtubeQuery) + '</section>' +
-        '<section class="panel lesson-section"><h2>Registro de estudo</h2><p>Você pode registrar que percorreu o roteiro e estudou o assunto em uma fonte complementar. Isso não significa que o tópico foi dominado em uma avaliação.</p>' +
-        '<button class="button success" data-action="mark-studied" data-id="' + attr(item.id) + '">' + (progress.studied ? "Atualizar registro de estudo" : "Marcar roteiro como estudado") + "</button></section></div>" +
-        '<aside class="lesson-aside"><div class="panel"><h3>Seu progresso</h3><p style="font-size:11px">' + (progress.completed ? "Tópico dominado em avaliação." : progress.studied ? "Roteiro estudado; avaliação ainda não disponível." : "Você iniciou este assunto.") + '</p>' +
-        (progress.bestScore !== undefined ? '<div class="pill ready">Melhor nota: ' + progress.bestScore + '%</div>' : '<div class="pill">Sem avaliação registrada</div>') +
-        '</div><div class="panel"><h3>Atalhos</h3><a href="#" data-action="open-subject" data-id="' + attr(item.subject.id) + '">← Voltar à matéria</a><a href="https://editais.uneb.br/edital_082_2026" target="_blank" rel="noopener">Consultar edital oficial ↗</a></div></aside></div>';
+        '<section class="chapter-section"><h2>Aula específica em preparação</h2>' +
+        '<p>Este tópico já está organizado no programa da matéria, mas ainda não possui uma aula autoral completa e uma avaliação própria. Para não confundir uma orientação geral com uma explicação aprofundada, o site identifica claramente esta etapa.</p>' +
+        '<p>Ao estudar por uma fonte complementar, procure compreender as definições, o contexto, o funcionamento dos processos, os exemplos e as relações com os demais conteúdos do módulo.</p></section>' +
+        '<details class="chapter-collapsible"><summary>Materiais complementares para este assunto</summary><div>' +
+        resourceCards(item.subject.name, item.title, youtubeQuery) + '</div></details>' +
+        '<div class="chapter-end-actions"><button class="button secondary" data-action="mark-studied" data-id="' + attr(item.id) + '">' +
+        (progress.studied ? "Atualizar registro de estudo" : "Registrar que estudei este roteiro") + '</button>' +
+        '<button class="button outline" data-action="open-subject" data-id="' + attr(item.subject.id) + '">Voltar à matéria</button></div>' +
+        '</article></div>';
       return;
     }
 
-    app.innerHTML = topicHeader(item, fav, progress) +
-      '<div class="lesson-layout"><div class="lesson-content">' +
-      '<section class="panel lesson-section"><div class="eyebrow">Comece pelo básico</div><h2>O que você vai aprender</h2><p>' + escapeHtml(lesson.intro) + '</p>' +
-      '<div class="source-note"><strong>Explicando de forma simples:</strong> ' + escapeHtml(lesson.simple) + '</div></section>' +
+    const conceptHtml = (lesson.explanation || []).map((pair, index) =>
+      '<section class="concept-block"><div class="concept-number">' + String(index + 1).padStart(2, "0") + '</div>' +
+      '<div><h3>' + escapeHtml(pair[0]) + '</h3><p>' + escapeHtml(pair[1]) + '</p></div></section>'
+    ).join("");
+    const functionHtml = (lesson.howItWorks || []).map((pair, index) =>
+      '<section class="concept-block"><div class="concept-number">' + String(index + 1).padStart(2, "0") + '</div>' +
+      '<div><h3>' + escapeHtml(pair[0]) + '</h3><p>' + escapeHtml(pair[1]) + '</p></div></section>'
+    ).join("");
+    const examplesHtml = (lesson.examples || []).map((example, index) =>
+      '<details class="worked-example"' + (index === 0 ? ' open' : '') + '>' +
+      '<summary><span class="worked-example-number">Exemplo ' + String(index + 1).padStart(2, "0") + '</span>' +
+      '<strong>' + escapeHtml(example[0]) + '</strong><span class="worked-example-open">Ver resolução</span></summary>' +
+      '<div class="worked-example-body"><p><strong>Situação</strong>' + escapeHtml(example[1]) + '</p>' +
+      '<p><strong>Resolução explicada</strong>' + escapeHtml(example[2]) + '</p></div></details>'
+    ).join("");
+    const flashcardsHtml = (lesson.flashcards || []).map((card, index) =>
+      '<button class="reading-flashcard" data-action="flip-card" data-index="' + index + '" data-id="' + attr(item.id) + '">' +
+      '<strong>' + escapeHtml(card[0]) + '</strong><span class="flash-answer" hidden>' + escapeHtml(card[1]) + '</span>' +
+      '<small>Mostrar resposta</small></button>'
+    ).join("");
+
+    app.innerHTML = '<div class="reading-page">' + topicHeader(item, fav, progress) +
+      '<article class="reading-article">' +
+      '<header class="lesson-opening"><p class="lesson-intro">' + escapeHtml(lesson.intro) + '</p>' +
+      '<div class="lesson-simple"><strong>Entenda primeiro</strong><p>' + escapeHtml(lesson.simple) + '</p></div></header>' +
+      ((lesson.why || lesson.origin) ? '<section class="chapter-section" id="contexto"><div class="chapter-eyebrow">Contexto e propósito</div><h2>Por que esse conhecimento surgiu?</h2>' +
+        (lesson.origin ? '<h3>Origem e desenvolvimento</h3><p>' + escapeHtml(lesson.origin) + '</p>' : '') +
+        (lesson.why ? '<h3>Por que é importante</h3><p>' + escapeHtml(lesson.why) + '</p>' : '') + '</section>' : '') +
+      (functionHtml ? '<section class="chapter-section" id="funcionamento"><div class="chapter-eyebrow">Funcionamento</div><h2>Como isso funciona</h2>' + functionHtml + '</section>' : '') +
       renderTopicLearning(item) +
-      (lesson.goals ? '<section class="panel lesson-section"><div class="eyebrow">Roteiro da aula</div><h2>O que você deverá aprender</h2><ul>' + lesson.goals.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></section>' : '') +
-      (lesson.prerequisites ? '<section class="panel lesson-section"><h2>Antes de começar</h2><ul>' + lesson.prerequisites.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></section>' : '') +
-      (lesson.why ? '<section class="panel lesson-section"><div class="eyebrow">Sentido e aplicação</div><h2>Por que esse conhecimento foi desenvolvido?</h2><p>' + escapeHtml(lesson.why) + '</p></section>' : '') +
-      (lesson.origin ? '<section class="panel lesson-section"><div class="eyebrow">Contexto histórico</div><h2>Origem e desenvolvimento do conhecimento</h2><p>' + escapeHtml(lesson.origin) + '</p></section>' : '') +
-      (lesson.howItWorks ? '<section class="panel lesson-section"><div class="eyebrow">Funcionamento</div><h2>Como isso funciona</h2><div class="explain-grid">' + lesson.howItWorks.map(pair => '<div class="explain-card"><strong>' + escapeHtml(pair[0]) + '</strong><p>' + escapeHtml(pair[1]) + '</p></div>').join("") + '</div></section>' : '') +
-      (lesson.formulas ? '<section class="panel lesson-section"><div class="eyebrow">Relações matemáticas</div><h2>Fórmulas, significado e construção</h2>' + lesson.formulas.map(formula => '<div class="example-card"><strong>' + escapeHtml(formula.name) + '</strong><p><b>Expressão:</b> <code>' + escapeHtml(formula.expression) + '</code></p><p>' + escapeHtml(formula.meaning) + '</p><p class="example-step"><b>De onde vem:</b> ' + escapeHtml(formula.derivation) + '</p></div>').join("") + '</section>' : '') +
-      (lesson.formulaDerivation ? '<section class="panel lesson-section"><div class="eyebrow">Demonstração</div><h2>Como a fórmula é deduzida</h2><p>' + escapeHtml(lesson.formulaDerivation) + '</p></section>' : '') +
-      (lesson.levels ? '<section class="panel lesson-section deep-dive"><div class="eyebrow">Progressão de aprendizagem</div><h2>Do fundamento ao nível vestibular</h2><div class="explain-grid">' +
-        lesson.levels.map(level => '<div class="explain-card"><span class="pill">' + escapeHtml(level[0]) + '</span><p>' + escapeHtml(level[1]) + '</p></div>').join("") +
-        '</div></section>' : '') +
-      (lesson.examApproach ? '<section class="panel lesson-section exam-insight"><div class="eyebrow">Como a UNEB pode cobrar</div><h2>Estratégia de resolução</h2><p>' + escapeHtml(lesson.examApproach) + '</p>' +
-        (lesson.connections ? '<div class="topic-meta">' + lesson.connections.map(item => '<span class="pill">' + escapeHtml(item) + '</span>').join("") + '</div>' : '') +
-        '</section>' : '') +
-      '<section class="panel lesson-section"><h2>Entenda os conceitos</h2><div class="explain-grid">' +
-      lesson.explanation.map(pair => '<div class="explain-card"><strong>' + escapeHtml(pair[0]) + '</strong><p>' + escapeHtml(pair[1]) + "</p></div>").join("") +
-      "</div></section>" +
-      '<section class="panel lesson-section"><div class="eyebrow">Aprender fazendo</div><h2>Exemplos resolvidos (' + lesson.examples.length + ')</h2><p>Leia cada situação e acompanhe o raciocínio até a conclusão.</p>' +
-      lesson.examples.map((example, i) => '<div class="example-card"><strong>Exemplo ' + (i + 1) + " — " + escapeHtml(example[0]) + '</strong><p><b>Situação:</b> ' + escapeHtml(example[1]) + '</p><p class="example-step"><b>Resolução:</b> ' + escapeHtml(example[2]) + "</p></div>").join("") +
-      "</section>" +
-      (lesson.sources ? '<section class="panel lesson-section"><h2>Fontes para aprofundamento</h2><div class="resource-grid">' + lesson.sources.map(source => '<div class="resource-card"><strong>' + escapeHtml(source[0]) + '</strong><a href="' + attr(source[1]) + '" target="_blank" rel="noopener">Consultar fonte ↗</a></div>').join("") + '</div></section>' : '') +
-      '<section class="panel lesson-section"><h2>Erros comuns</h2><ul>' + lesson.mistakes.map(mistake => "<li>" + escapeHtml(mistake) + "</li>").join("") + "</ul></section>" +
-      '<section class="panel lesson-section"><h2>Resumo para revisar</h2><ul>' + lesson.summary.map(point => "<li>" + escapeHtml(point) + "</li>").join("") + "</ul></section>" +
-      '<section class="panel lesson-section"><h2>Flashcards</h2><p>Toque em um cartão para revelar a resposta.</p><div class="explain-grid">' +
-      lesson.flashcards.map((card, i) => '<button class="explain-card flashcard" data-action="flip-card" data-index="' + i + '" data-id="' + attr(item.id) + '" style="text-align:left;background:#fff"><strong>' + escapeHtml(card[0]) + '</strong><p class="flash-answer" hidden>' + escapeHtml(card[1]) + '</p><span style="font-size:10px;color:#718396">Mostrar resposta ↗</span></button>').join("") +
-      "</div></section>" +
-      '<section class="panel lesson-section"><div class="eyebrow">Avaliação do assunto</div><h2>Teste o que você aprendeu</h2><p>Responda às questões autorais e veja a correção comentada. ' + (lesson.questions.every(question => question.options.length === 5) ? 'Banco com cinco alternativas (A–E), inspirado na estrutura objetiva da UNEB.' : 'Pré-teste introdutório. A avaliação de aprofundamento será identificada separadamente.') + ' Meta recomendada: ' + state.targetScore + '%.</p>' +
-      '<button class="button success" data-action="start-quiz" data-id="' + attr(item.id) + '">Iniciar avaliação · ' + lesson.questions.length + " questões</button></section>" +
-      '<div class="source-note">Aula didática autoral elaborada para revisão. As questões desta página são autorais e não devem ser confundidas com questões oficiais da UNEB.</div>' +
-      '</div><aside class="lesson-aside"><div class="panel"><h3>Seu progresso</h3><div class="pill ' + (progress.completed ? "ready" : "progress") + '">' + (progress.completed ? "Assunto dominado" : progress.studied ? "Estudado" : "Em andamento") + '</div>' +
-      (progress.bestScore !== undefined ? '<p style="font-size:11px;margin:12px 0 3px">Melhor resultado</p><strong style="font-size:25px">' + progress.bestScore + '%</strong>' : '<p style="font-size:11px;margin-top:10px">Ainda não há nota registrada.</p>') +
-      '<div style="margin-top:14px"><button class="button secondary small" data-action="mark-studied" data-id="' + attr(item.id) + '">Registrar revisão</button></div></div>' +
-      '<div class="panel"><h3>Tempo sugerido</h3><div style="font-size:20px;font-weight:800">' + escapeHtml(lesson.time) + '</div><span style="font-size:10px;color:var(--muted)">Ritmo de estudo sugerido</span></div>' +
-      '<div class="panel"><h3>Atalhos</h3><a href="#" data-action="open-subject" data-id="' + attr(item.subject.id) + '">← Voltar à matéria</a><a href="https://www.youtube.com/results?search_query=' + youtubeQuery + '" target="_blank" rel="noopener">Buscar videoaula ↗</a></div></aside></div>';
+      (conceptHtml ? '<section class="chapter-section" id="conceitos"><div class="chapter-eyebrow">Conteúdo principal</div><h2>Conceitos que você precisa compreender</h2>' + conceptHtml + '</section>' : '') +
+      (lesson.formulas ? '<section class="chapter-section" id="formulas"><div class="chapter-eyebrow">Relações e expressões</div><h2>Fórmulas e como interpretá-las</h2>' +
+        lesson.formulas.map(formula => '<div class="formula-reading-block"><h3>' + escapeHtml(formula.name) + '</h3><div class="formula-reading-equation">' + escapeHtml(formula.expression) + '</div>' +
+          '<p>' + escapeHtml(formula.meaning) + '</p><p><strong>Como a relação é construída:</strong> ' + escapeHtml(formula.derivation) + '</p></div>').join("") + '</section>' : '') +
+      (lesson.formulaDerivation ? '<section class="chapter-section"><h2>Dedução passo a passo</h2><p>' + escapeHtml(lesson.formulaDerivation) + '</p></section>' : '') +
+      (examplesHtml ? '<section class="chapter-section" id="exemplos"><div class="chapter-eyebrow">Aplicação progressiva</div><h2>Exemplos resolvidos</h2>' +
+        '<p class="chapter-section-lead">' + lesson.examples.length + ' situações para acompanhar o raciocínio. Abra cada exemplo para ler o enunciado e a resolução completa.</p>' + examplesHtml + '</section>' : '') +
+      (lesson.summary?.length ? '<section class="chapter-section chapter-summary" id="resumo"><div class="chapter-eyebrow">Síntese</div><h2>O que você precisa guardar</h2><ul>' +
+        lesson.summary.map(point => '<li>' + escapeHtml(point) + '</li>').join("") + '</ul></section>' : '') +
+      (lesson.mistakes?.length ? '<details class="chapter-collapsible"><summary>Erros comuns e como evitá-los</summary><div><ul>' +
+        lesson.mistakes.map(point => '<li>' + escapeHtml(point) + '</li>').join("") + '</ul></div></details>' : '') +
+      ((lesson.examApproach || lesson.levels) ? '<details class="chapter-collapsible"><summary>Como este assunto pode aparecer no vestibular</summary><div>' +
+        (lesson.examApproach ? '<p>' + escapeHtml(lesson.examApproach) + '</p>' : '') +
+        (lesson.levels ? '<h3>Progressão de dificuldade</h3><ol>' + lesson.levels.map(level => '<li><strong>' + escapeHtml(level[0]) + ':</strong> ' + escapeHtml(level[1]) + '</li>').join("") + '</ol>' : '') +
+        (lesson.connections ? '<p><strong>Assuntos relacionados:</strong> ' + lesson.connections.map(name => escapeHtml(name)).join(" · ") + '</p>' : '') +
+        '</div></details>' : '') +
+      (flashcardsHtml ? '<details class="chapter-collapsible"><summary>Revisar com flashcards (' + lesson.flashcards.length + ')</summary><div class="reading-flashcards">' + flashcardsHtml + '</div></details>' : '') +
+      (lesson.sources?.length ? '<details class="chapter-collapsible"><summary>Fontes para aprofundar</summary><div><ul>' +
+        lesson.sources.map(source => '<li><a href="' + attr(source[1]) + '" target="_blank" rel="noopener">' + escapeHtml(source[0]) + ' ↗</a></li>').join("") + '</ul></div></details>' : '') +
+      '<section class="chapter-test"><div><div class="chapter-eyebrow">Hora de praticar</div><h2>Teste o que aprendeu</h2>' +
+      '<p>' + lesson.questions.length + ' questões autorais com correção comentada. Meta de estudo: ' + state.targetScore + '%.</p></div>' +
+      '<button class="button success" data-action="start-quiz" data-id="' + attr(item.id) + '">Iniciar teste</button></section>' +
+      '<footer class="chapter-end-actions"><span>' + (progress.completed ? 'Assunto dominado em avaliação.' : progress.studied ? 'Leitura registrada.' : 'Registre a leitura após estudar.') + '</span>' +
+      '<button class="button secondary" data-action="mark-studied" data-id="' + attr(item.id) + '">Marcar como estudado</button></footer>' +
+      '</article></div>';
   }
 
   function topicHeader(item, fav, progress) {
-    return '<div class="page-heading"><div><div class="eyebrow">' + escapeHtml(item.subject.name) + ' / ' + escapeHtml(item.module.title) + '</div><h1>' + escapeHtml(item.title) + '</h1>' +
-      '<div class="topic-meta"><span class="pill">' + escapeHtml(item.subject.area) + '</span><span class="pill">' + (DATA.lessons[item.id] ? ((DATA.lessons[item.id].examples || []).length >= (DATA.lessonStandard?.minimumExamples || 11) ? "Aula aprofundada · 11+ exemplos" : "Aula em ampliação") : "Roteiro do edital") + '</span>' +
-      (progress.completed ? '<span class="pill ready">Dominado</span>' : "") + '</div></div>' +
-      '<button class="button outline" data-action="favorite" data-id="' + attr(item.id) + '">' + (fav ? "★ Salvo" : "☆ Favoritar") + "</button></div>";
+    const lesson = DATA.lessons[item.id];
+    return '<header class="reading-header">' +
+      '<div class="reading-return"><button data-action="open-subject" data-id="' + attr(item.subject.id) + '">← Voltar para ' + escapeHtml(item.subject.name) + '</button>' +
+      '<span>' + escapeHtml(item.module.title) + '</span></div>' +
+      '<div class="reading-title-row"><div><div class="chapter-eyebrow">' + escapeHtml(item.subject.area) + ' · ' + (lesson ? "Aula" : "Conteúdo programático") + '</div>' +
+      '<h1>' + escapeHtml(item.title) + '</h1></div>' +
+      '<button class="reading-favorite" data-action="favorite" data-id="' + attr(item.id) + '">' + (fav ? "★ Salvo" : "☆ Salvar") + '</button></div>' +
+      '</header>';
   }
 
   function resourceCards(subjectName, topicTitle, query) {

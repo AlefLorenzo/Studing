@@ -34,6 +34,7 @@ A lista de dez obras literárias reproduz o Anexo III. A plataforma não distrib
 - Guia de cada matéria com origem e desenvolvimento, finalidade, funcionamento, conceitos centrais, aplicações e erros comuns.
 - Contexto pedagógico em cada página de assunto, relacionando tópico, módulo e matéria.
 - 42 pacotes de fórmulas, com 69 relações explicadas.
+- 12 capítulos-modelo aprofundados, cobrindo Português, Literatura, Redação, Inglês, Espanhol, Francês, História, Geografia, Matemática, Física, Química e Biologia; cada capítulo-modelo possui 11 exemplos resolvidos.
 - Aulas autorais iniciais e avançadas.
 - Questões e avaliações por assunto nos temas que possuem banco específico.
 - Oficina de redação e biblioteca de provas anteriores.
@@ -50,13 +51,13 @@ Não se atribui um único inventor quando a história registra antecedentes ou c
 
 ## Transparência sobre o que ainda está em produção
 
-Todos os tópicos possuem uma base de aprendizagem: contexto, por que o tema importa, como se relaciona ao módulo e perguntas orientadoras. Nem todos os 328 assuntos têm ainda uma aula completa com exemplos exclusivos, banco extenso de questões e avaliação final específica.
+Todos os tópicos possuem uma base de aprendizagem: contexto, por que o tema importa, como se relaciona ao módulo e perguntas orientadoras. Os 12 capítulos-modelo já seguem o padrão de 11 exemplos resolvidos. Nem todos os 328 assuntos têm ainda uma aula completa nesse padrão, com banco extenso de questões e avaliação final específica.
 
 Os tópicos que aguardam aprofundamento não recebem uma prova genérica apresentada como prova do assunto. Essa distinção protege a qualidade do estudo e evita uma falsa sensação de domínio.
 
 ## Próximas evoluções
 
-1. Escrever aulas autorais completas para os tópicos que ainda têm apenas a base contextual.
+1. Aplicar o padrão de 11 ou mais exemplos resolvidos a cada tópico que ainda tem apenas a base contextual.
 2. Ampliar exemplos resolvidos e questões de cada assunto.
 3. Fazer revisão pedagógica, matemática e científica do conteúdo.
 4. Ampliar os simulados e a análise de erros por habilidade.

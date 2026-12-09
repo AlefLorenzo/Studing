@@ -414,6 +414,13 @@
       '<section class="panel lesson-section"><div class="eyebrow">Comece pelo básico</div><h2>O que você vai aprender</h2><p>' + escapeHtml(lesson.intro) + '</p>' +
       '<div class="source-note"><strong>Explicando de forma simples:</strong> ' + escapeHtml(lesson.simple) + '</div></section>' +
       renderTopicLearning(item) +
+      (lesson.goals ? '<section class="panel lesson-section"><div class="eyebrow">Roteiro da aula</div><h2>O que você deverá aprender</h2><ul>' + lesson.goals.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></section>' : '') +
+      (lesson.prerequisites ? '<section class="panel lesson-section"><h2>Antes de começar</h2><ul>' + lesson.prerequisites.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></section>' : '') +
+      (lesson.why ? '<section class="panel lesson-section"><div class="eyebrow">Sentido e aplicação</div><h2>Por que esse conhecimento foi desenvolvido?</h2><p>' + escapeHtml(lesson.why) + '</p></section>' : '') +
+      (lesson.origin ? '<section class="panel lesson-section"><div class="eyebrow">Contexto histórico</div><h2>Origem e desenvolvimento do conhecimento</h2><p>' + escapeHtml(lesson.origin) + '</p></section>' : '') +
+      (lesson.howItWorks ? '<section class="panel lesson-section"><div class="eyebrow">Funcionamento</div><h2>Como isso funciona</h2><div class="explain-grid">' + lesson.howItWorks.map(pair => '<div class="explain-card"><strong>' + escapeHtml(pair[0]) + '</strong><p>' + escapeHtml(pair[1]) + '</p></div>').join("") + '</div></section>' : '') +
+      (lesson.formulas ? '<section class="panel lesson-section"><div class="eyebrow">Relações matemáticas</div><h2>Fórmulas, significado e construção</h2>' + lesson.formulas.map(formula => '<div class="example-card"><strong>' + escapeHtml(formula.name) + '</strong><p><b>Expressão:</b> <code>' + escapeHtml(formula.expression) + '</code></p><p>' + escapeHtml(formula.meaning) + '</p><p class="example-step"><b>De onde vem:</b> ' + escapeHtml(formula.derivation) + '</p></div>').join("") + '</section>' : '') +
+      (lesson.formulaDerivation ? '<section class="panel lesson-section"><div class="eyebrow">Demonstração</div><h2>Como a fórmula é deduzida</h2><p>' + escapeHtml(lesson.formulaDerivation) + '</p></section>' : '') +
       (lesson.levels ? '<section class="panel lesson-section deep-dive"><div class="eyebrow">Progressão de aprendizagem</div><h2>Do fundamento ao nível vestibular</h2><div class="explain-grid">' +
         lesson.levels.map(level => '<div class="explain-card"><span class="pill">' + escapeHtml(level[0]) + '</span><p>' + escapeHtml(level[1]) + '</p></div>').join("") +
         '</div></section>' : '') +
@@ -423,9 +430,10 @@
       '<section class="panel lesson-section"><h2>Entenda os conceitos</h2><div class="explain-grid">' +
       lesson.explanation.map(pair => '<div class="explain-card"><strong>' + escapeHtml(pair[0]) + '</strong><p>' + escapeHtml(pair[1]) + "</p></div>").join("") +
       "</div></section>" +
-      '<section class="panel lesson-section"><h2>Exemplos resolvidos</h2><p>Leia cada situação e acompanhe o raciocínio até a conclusão.</p>' +
+      '<section class="panel lesson-section"><div class="eyebrow">Aprender fazendo</div><h2>Exemplos resolvidos (' + lesson.examples.length + ')</h2><p>Leia cada situação e acompanhe o raciocínio até a conclusão.</p>' +
       lesson.examples.map((example, i) => '<div class="example-card"><strong>Exemplo ' + (i + 1) + " — " + escapeHtml(example[0]) + '</strong><p><b>Situação:</b> ' + escapeHtml(example[1]) + '</p><p class="example-step"><b>Resolução:</b> ' + escapeHtml(example[2]) + "</p></div>").join("") +
       "</section>" +
+      (lesson.sources ? '<section class="panel lesson-section"><h2>Fontes para aprofundamento</h2><div class="resource-grid">' + lesson.sources.map(source => '<div class="resource-card"><strong>' + escapeHtml(source[0]) + '</strong><a href="' + attr(source[1]) + '" target="_blank" rel="noopener">Consultar fonte ↗</a></div>').join("") + '</div></section>' : '') +
       '<section class="panel lesson-section"><h2>Erros comuns</h2><ul>' + lesson.mistakes.map(mistake => "<li>" + escapeHtml(mistake) + "</li>").join("") + "</ul></section>" +
       '<section class="panel lesson-section"><h2>Resumo para revisar</h2><ul>' + lesson.summary.map(point => "<li>" + escapeHtml(point) + "</li>").join("") + "</ul></section>" +
       '<section class="panel lesson-section"><h2>Flashcards</h2><p>Toque em um cartão para revelar a resposta.</p><div class="explain-grid">' +
@@ -443,7 +451,7 @@
 
   function topicHeader(item, fav, progress) {
     return '<div class="page-heading"><div><div class="eyebrow">' + escapeHtml(item.subject.name) + ' / ' + escapeHtml(item.module.title) + '</div><h1>' + escapeHtml(item.title) + '</h1>' +
-      '<div class="topic-meta"><span class="pill">' + escapeHtml(item.subject.area) + '</span><span class="pill">' + (DATA.lessons[item.id] ? "Aula didática" : "Roteiro do edital") + '</span>' +
+      '<div class="topic-meta"><span class="pill">' + escapeHtml(item.subject.area) + '</span><span class="pill">' + (DATA.lessons[item.id] ? ((DATA.lessons[item.id].examples || []).length >= (DATA.lessonStandard?.minimumExamples || 11) ? "Aula aprofundada · 11+ exemplos" : "Aula em ampliação") : "Roteiro do edital") + '</span>' +
       (progress.completed ? '<span class="pill ready">Dominado</span>' : "") + '</div></div>' +
       '<button class="button outline" data-action="favorite" data-id="' + attr(item.id) + '">' + (fav ? "★ Salvo" : "☆ Favoritar") + "</button></div>";
   }

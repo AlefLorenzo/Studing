@@ -86,6 +86,18 @@ A oficina deve começar pelo edital da edição, não por modelos genéricos. O 
 
 As redações reais de nota máxima do ENEM são materiais comparativos. Cada registro deve indicar autoria, ano, tema, fonte e análise autoral de estratégia, sem apresentar a nota do ENEM como nota UNEB. O texto integral continua no endereço da fonte.
 
+### Leitura integral antes da correção
+
+Os modelos autorais completos devem aparecer antes de seus comentários. A sequência pedagógica é:
+1. apresentar o tema e a redação inteira, em texto contínuo;
+2. destacar discretamente uma frase importante em cada parágrafo;
+3. convidar o estudante a identificar tese, argumentos e conclusão antes de consultar a análise;
+4. explicar depois, parágrafo por parágrafo, a função, a estratégia, o trecho destacado e uma possibilidade de aprimoramento.
+
+A oficina mantém duas categorias separadas:
+- **Referências reais:** redações de participantes publicadas por fontes externas; o texto integral é lido na fonte original e a plataforma apresenta ficha de análise própria.
+- **Modelos autorais integrais:** textos didáticos inéditos que podem ser exibidos por completo dentro do site e comentados em seguida. Nunca devem ser apresentados como redações reais de nota máxima.
+
 A análise de referência pergunta:
 - que movimento de introdução foi usado e como chega ao recorte;
 - qual tese é anunciada e quais eixos de desenvolvimento são prometidos;

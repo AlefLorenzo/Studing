@@ -180,6 +180,7 @@ const appSource = read("assets/js/app.js");
 runSyntax(appSource, "app.js");
 runSyntax(read("sw.js"), "sw.js");
 runSyntax(read("assets/js/advanced.js"), "advanced.js");
+runSyntax(read("assets/js/math-render.js"), "math-render.js");
 runSyntax(read("assets/js/lesson-standard.js"), "lesson-standard.js");
 runSyntax(read("assets/js/learning.js"), "learning.js");
 

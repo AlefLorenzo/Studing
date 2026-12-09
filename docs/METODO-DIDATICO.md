@@ -32,6 +32,20 @@ Cada página de assunto deve ajudar o estudante a:
 - interpretar um exemplo novo;
 - identificar o que ainda não sabe.
 
+## Padrão mínimo de uma aula completa
+
+Cada aula autoral aprofundada precisa apresentar:
+- explicação intuitiva e explicação técnica;
+- contexto histórico ou origem do conceito, sem inventar um criador quando o desenvolvimento foi coletivo;
+- por que o conhecimento foi desenvolvido e em que situações é útil;
+- como o conceito, processo ou método funciona, com suas partes e condições;
+- vocabulário essencial e relações com outros assuntos;
+- **11 ou mais exemplos resolvidos**, do mais simples ao nível de vestibular, com enunciado, raciocínio e interpretação do resultado;
+- quando houver fórmulas, significado de cada símbolo, unidades, origem da relação, construção/dedução e condições de validade;
+- erros comuns, síntese, flashcards e questões autorais comentadas.
+
+Os exemplos precisam ser específicos do assunto. Não vale repetir o mesmo exercício trocando apenas os números, nem usar um exemplo genérico para simular profundidade. Cada solução deve explicar por que aquela etapa é adequada.
+
 ## Padrão específico para fórmulas
 
 Cada fórmula ou relação deve apresentar:

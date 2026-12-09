@@ -326,10 +326,6 @@
         ["Legenda", "Símbolos e cores representam objetos e fenômenos. A legenda explica o significado dessas convenções."],
         ["Projeção", "Toda projeção plana altera alguma propriedade, como área, forma, distância ou direção. A escolha depende da finalidade do mapa."]
       ],
-      formulas: [
-        {name:"Escala numérica",expression:"E = d / D",meaning:"E é a escala; d é a distância medida no mapa; D é a distância correspondente no terreno, usando a mesma unidade.",derivation:"A escala é uma razão de semelhança: compara o comprimento reduzido com o comprimento real. Para obter D, use D=d/E; para obter d, use d=E·D."},
-        {name:"Conversão de unidades",expression:"1 km = 1.000 m = 100.000 cm",meaning:"A conversão garante que d e D estejam na mesma unidade antes de calcular a escala.",derivation:"Cada metro tem 100 centímetros; cada quilômetro tem 1.000 metros. Logo, 1 km = 1.000 × 100 = 100.000 cm."}
-      ],
       examples: [
         ["Ler uma escala", "Um mapa tem escala 1:50.000.", "O denominador indica que 1 unidade no mapa corresponde a 50.000 unidades reais. Assim, 1 cm representa 50.000 cm, ou 500 m."],
         ["Distância real", "Duas cidades estão separadas por 4 cm em um mapa de escala 1:100.000.", "D=4×100.000=400.000 cm. Divida por 100.000 para converter em quilômetros: 4 km."],
@@ -365,11 +361,6 @@
         ["Defina o evento", "Determine quais resultados atendem ao que a questão pede."],
         ["Verifique a equiprobabilidade", "A fórmula simples de casos favoráveis sobre possíveis exige resultados igualmente prováveis."],
         ["Interprete a resposta", "Probabilidade varia de 0 a 1, ou de 0% a 100%; não garante que o evento ocorrerá em uma tentativa isolada."]
-      ],
-      formulas: [
-        {name:"Probabilidade clássica",expression:"P(A) = n(A) / n(Ω)",meaning:"n(A) é a quantidade de resultados favoráveis; n(Ω) é a quantidade de resultados do espaço amostral, quando todos são equiprováveis.",derivation:"A ideia nasce da razão entre casos que satisfazem o evento e todos os casos igualmente possíveis. A razão varia de 0 a 1 e representa a proporção de resultados favoráveis."},
-        {name:"Evento complementar",expression:"P(Aᶜ) = 1 − P(A)",meaning:"Aᶜ é o evento de A não ocorrer.",derivation:"A e seu complemento cobrem todos os resultados e não podem acontecer simultaneamente. Suas probabilidades somam 1; isolando P(Aᶜ), obtém-se 1−P(A)."},
-        {name:"Eventos independentes",expression:"P(A e B) = P(A) × P(B)",meaning:"Vale quando a ocorrência de um evento não altera a probabilidade do outro.",derivation:"Em eventos independentes, a chance de B depois de A permanece P(B). A probabilidade conjunta pode então ser calculada pelo produto."}
       ],
       examples: [
         ["Lançar uma moeda", "Qual a chance de sair cara em uma moeda equilibrada?", "Ω={cara,coroa}; há 2 resultados igualmente prováveis e 1 favorável. P=1/2=0,5=50%."],
@@ -530,7 +521,6 @@
       current.why = data.why;
       current.origin = data.origin;
       current.howItWorks = data.howItWorks;
-      current.formulas = data.formulas;
       current.examples = data.examples;
     } else if (!D.lessons[id]) {
       D.lessons[id] = data;

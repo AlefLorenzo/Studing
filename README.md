@@ -41,7 +41,9 @@ Depois abra http://localhost:8000.
 - Guia explicativo em cada um dos 49 módulos.
 - Contexto didático em cada uma das 328 páginas de assunto, com perguntas para verificar compreensão.
 - 42 pacotes de fórmulas e 69 relações matemáticas/físicas/químicas/biológicas/geográficas explicadas, com origem, justificativa, dedução ou construção, símbolos, condições de validade, exemplo e erro comum.
-- Aulas didáticas autorais iniciais e avançadas, exercícios, avaliações e correções comentadas.
+- 12 capítulos-modelo aprofundados, um em cada matéria/trilha, com 11 exemplos resolvidos por capítulo, contexto histórico, finalidade, funcionamento e questões autorais.
+- Aulas didáticas iniciais e avançadas, exercícios, avaliações e correções comentadas.
+- Páginas com explicação da matéria e do módulo; nos tópicos de fórmula, a camada comum mostra origem, dedução, símbolos, unidades, condições de validade e erros frequentes.
 - Oficina de redação com tipos textuais, gêneros, perspectivas, modelo de 22 linhas comentado e editor de rascunho.
 - Biblioteca com provas oficiais anteriores e fontes externas.
 - Registro de progresso, favoritos, notas, leitura das obras e rascunhos.
@@ -62,7 +64,7 @@ A história de uma fórmula não é reduzida a um inventor quando houve desenvol
 
 ## Transparência sobre a profundidade
 
-Todos os assuntos possuem contexto, propósito, relação com o módulo e roteiro de aprendizagem. Nem todos os 328 tópicos têm ainda uma aula autoral completa com cinco exemplos e uma avaliação específica. Os tópicos que ainda não possuem essa aula continuam identificados como conteúdo em aprofundamento; a página não apresenta uma avaliação genérica como se medisse domínio do assunto.
+Todos os assuntos possuem contexto, propósito, relação com o módulo e roteiro de aprendizagem. Os 12 capítulos-modelo publicados nesta atualização já seguem o padrão de 11 exemplos resolvidos. Nem todos os 328 tópicos têm ainda uma aula autoral completa nesse mesmo padrão e uma avaliação específica. Os tópicos que ainda não possuem essa aula continuam identificados como conteúdo em aprofundamento; a página não apresenta uma avaliação genérica como se medisse domínio do assunto.
 
 As questões autorais são inspiradas no perfil de leitura, contextualização e raciocínio observado nas provas anteriores. Não são questões oficiais e não reproduzem enunciados integrais de terceiros.
 

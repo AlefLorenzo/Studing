@@ -5,6 +5,7 @@
   function chapter(data) {
     return {
       time: "60–90 min",
+      simple: data.simple || ("Em palavras simples: " + data.intro.split(".")[0] + "."),
       goals: ["Definir os conceitos com precisão", "Explicar como o assunto funciona e por que é importante", "Aplicar o conhecimento em exemplos novos", "Justificar respostas com evidências e raciocínio"],
       prerequisites: ["Leia o enunciado com atenção", "Registre palavras desconhecidas", "Tente explicar o assunto sem consultar o texto ao terminar"],
       levels: [
@@ -522,7 +523,18 @@
   };
 
   for (const [id, data] of Object.entries(lessons)) {
-    if (!D.lessons[id]) D.lessons[id] = data;
+    if (id === "mat-probabilidade" && D.lessons[id]) {
+      const current = D.lessons[id];
+      current.time = data.time;
+      current.simple = data.simple;
+      current.why = data.why;
+      current.origin = data.origin;
+      current.howItWorks = data.howItWorks;
+      current.formulas = data.formulas;
+      current.examples = data.examples;
+    } else if (!D.lessons[id]) {
+      D.lessons[id] = data;
+    }
   }
   D.lessonStandard = {
     title: "Padrão de aula aprofundada",

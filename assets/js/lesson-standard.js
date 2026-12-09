@@ -532,6 +532,7 @@
   };
 
   lessons["mat-funcao-segundo"] = chapter({
+    simple: "Pense em uma situação em que algo cresce até chegar a um ponto máximo e depois começa a diminuir. A função quadrática representa esse tipo de relação por meio de uma parábola.",
     why: "A função quadrática foi desenvolvida para modelar relações em que a variação não é constante. Ela é útil quando uma grandeza cresce e depois diminui, ou diminui e depois cresce, como áreas com perímetro fixo, trajetórias idealizadas e problemas de máximo e mínimo.",
     origin: "Métodos para resolver problemas equivalentes a equações quadráticas já eram conhecidos na Babilônia antiga, por procedimentos numéricos e geométricos. A escrita algébrica simbólica e a fórmula geral foram sendo desenvolvidas ao longo de muitos séculos por diferentes tradições matemáticas; não existe um único inventor da fórmula moderna.",
     howItWorks: [

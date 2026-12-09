@@ -2402,3 +2402,30 @@ h1,h2,h3,h4 { font-family: Manrope, "DM Sans", sans-serif; }
     flex-direction: column;
   }
 }
+
+
+
+.essay-highlight-note {
+  margin-top: 12px !important;
+  padding: 11px 13px;
+  border-left: 3px solid #668f70;
+  background: #f0f6ef;
+}
+.essay-reference-improvement {
+  padding: 10px 12px;
+  background: #f7f8f4;
+}
+.essay-reference-improvement strong {
+  color: #42684e;
+}
+.essay-feedback-item,
+.essay-reference-card,
+.essay-method-list details,
+.essay-model-paragraph {
+  scroll-margin-top: 75px;
+}
+@media(min-width:801px) {
+  .app-shell.sidebar-hidden .main-area {
+    grid-column: 2;
+  }
+}

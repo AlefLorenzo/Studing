@@ -403,7 +403,7 @@
       formulas: [
         {name:"Velocidade média",expression:"vₘ = Δs / Δt",meaning:"Δs é o deslocamento e Δt é o intervalo de tempo. No SI, a unidade é m/s.",derivation:"Velocidade expressa quanto o deslocamento varia por unidade de tempo. Por isso, divide-se uma grandeza de comprimento por uma de tempo: metro dividido por segundo."},
         {name:"Densidade",expression:"ρ = m / V",meaning:"m é a massa e V é o volume. No SI, kg/m³.",derivation:"Densidade compara a quantidade de massa contida em cada unidade de volume; por isso é definida como massa dividida pelo volume."},
-        {name:"Conversão de velocidade",expression:"m/s = (km/h) ÷ 3,6",meaning:"Para passar de km/h para m/s, divide-se por 3,6. No sentido inverso, multiplica-se por 3,6.",derivation:"1 km=1.000 m e 1 h=3.600 s. Logo, 1 km/h=(1.000/3.600) m/s=1/3,6 m/s."]
+        {name:"Conversão de velocidade",expression:"m/s = (km/h) ÷ 3,6",meaning:"Para passar de km/h para m/s, divide-se por 3,6. No sentido inverso, multiplica-se por 3,6.",derivation:"1 km=1.000 m e 1 h=3.600 s. Logo, 1 km/h=(1.000/3.600) m/s=1/3,6 m/s."}]
       ],
       examples: [
         ["Comprimento: km para m", "Converta 3,2 km em metros.", "Quilo significa mil. Portanto, 3,2×1.000=3.200 m. A unidade muda, mas o comprimento físico continua o mesmo."],

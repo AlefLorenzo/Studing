@@ -37,7 +37,8 @@
     language: "ingles",
     targetScore: 80,
     lastOpened: null,
-    settings: { compact: false }
+    settings: { compact: false },
+    intensiveCompleted: []
   };
 
   function loadState() {
@@ -52,7 +53,8 @@
         attempts: Array.isArray(saved.attempts) ? saved.attempts : [],
         bookStatus: saved.bookStatus || {},
         essayDrafts: Array.isArray(saved.essayDrafts) ? saved.essayDrafts : [],
-        essayReviews: Array.isArray(saved.essayReviews) ? saved.essayReviews : []
+        essayReviews: Array.isArray(saved.essayReviews) ? saved.essayReviews : [],
+        intensiveCompleted: Array.isArray(saved.intensiveCompleted) ? saved.intensiveCompleted : []
       };
     } catch (error) {
       console.warn("Não foi possível ler o progresso salvo.", error);
@@ -234,6 +236,7 @@
     updateNav();
     if (view === "home") renderHome();
     else if (view === "subjects") renderSubjects();
+    else if (view === "intensive") renderIntensive();
     else if (view === "subject") renderSubject();
     else if (view === "topic") renderTopic();
     else if (view === "quiz") renderQuiz();
@@ -270,6 +273,100 @@
       '<p class="home-language-note">Inglês, Espanhol e Francês são trilhas alternativas. Estude a língua escolhida na inscrição.</p></section>' +
       '</div>';
   }
+
+
+  function renderIntensive() {
+    const blocks = [
+      {
+        id: "port", time: "45 min", title: "Português e Literatura", questions: "15 questões no 1º dia",
+        focus: "Leitura de texto-base, inferência, coesão, figuras de linguagem, tipologia textual e leitura das obras do Anexo III.",
+        method: "Resolva primeiro pelo trecho. Localize a palavra ou passagem que sustenta a alternativa; depois nomeie o recurso linguístico ou literário.",
+        evidence: "Na prova de 2026, um trecho de Capitães da Areia foi usado para cobrar prosopopeia e comparação; outros itens exploraram descrição e interpretação de comportamento em Capitães da Areia e Torto Arado.",
+        subjects: ["portugues", "literatura"],
+        tasks: ["Interpretação: ideia central, inferência e ironia.", "Coesão: referente de pronomes, conectivos e elipse.", "Figuras: metáfora, comparação, prosopopeia e metonímia.", "Obras: narrador, personagens, conflito, espaço e temas sociais."]
+      },
+      {
+        id: "language", time: "20 min", title: "Língua estrangeira", questions: "10 questões no 1º dia",
+        focus: "Compreensão de textos verbais e não verbais, vocabulário em contexto, conectores e estruturas gramaticais funcionais.",
+        method: "Leia título, imagem, fonte e primeiro/último parágrafo. Procure a informação pedida; não traduza palavra por palavra.",
+        evidence: "O edital exige identificar ideias centrais e específicas, inferir sentido pelo contexto e reconhecer recursos de coesão. A língua cobrada é a escolhida na inscrição.",
+        subjects: ["ingles", "espanhol", "frances"],
+        tasks: ["Tema e propósito do texto.", "Cognatos e falsos cognatos.", "Conectores de causa, contraste, conclusão e adição.", "Pronomes, tempos verbais e palavras retomadas no texto."]
+      },
+      {
+        id: "human", time: "45 min", title: "História, Geografia e Atualidades", questions: "20 questões no 1º dia",
+        focus: "Relacionar processos históricos, território, economia, sociedade e ambiente. A prova apresenta as áreas de forma integrada.",
+        method: "Monte relações de causa e consequência. Em mapas e gráficos, leia título, legenda, escala, unidade e recorte temporal antes de concluir.",
+        evidence: "O Anexo II destaca História do Brasil e da Bahia, sistema colonial, Conjuração Baiana, Independência, escravidão, República, Vargas, guerras mundiais e Guerra Fria; em Geografia, Nordeste, Bahia, urbanização, economia e impactos ambientais.",
+        subjects: ["historia", "geografia"],
+        tasks: ["Colônia: escravidão, economia, Salvador e Conjuração Baiana.", "Século XIX: Independência, Império, abolição e República.", "Século XX: Vargas, guerras, Guerra Fria e ditadura.", "Geografia: população, urbanização, região Nordeste, Bahia e meio ambiente."]
+      },
+      {
+        id: "essay", time: "35 min", title: "Redação", questions: "Uma produção textual no 1º dia",
+        focus: "Texto claro, coeso e argumentativo, com tese definida, desenvolvimento organizado e conclusão coerente.",
+        method: "Treine um projeto de texto de 5 linhas antes de escrever: tema delimitado, tese, argumento 1, argumento 2 e direção da conclusão.",
+        evidence: "O barema do edital distribui 3,0 pontos para escrita formal; 2,5 para entendimento do tema; 2,5 para seleção e organização dos argumentos; e 2,0 para conclusão com propostas coerentes.",
+        subjects: ["redacao"],
+        tasks: ["Introdução: contextualização breve + tese explícita.", "Desenvolvimento: uma ideia central por parágrafo, explicada e exemplificada.", "Conclusão: retome a tese e apresente encaminhamento coerente.", "Revise concordância, pontuação, repetição e conectivos."]
+      },
+      {
+        id: "math", time: "40 min", title: "Matemática", questions: "15 questões no 2º dia",
+        focus: "Aritmética aplicada, porcentagem, proporcionalidade, funções, sequências, geometria, probabilidade e leitura de dados.",
+        method: "Escreva os dados, identifique o que se pede, escolha a relação matemática, calcule e confira unidade e ordem de grandeza.",
+        evidence: "Em 2026 apareceram situações de porcentagem combinada com área de trapézio, intervalos de medicamentos, decaimento exponencial com logaritmos e maximização de área de um retângulo.",
+        subjects: ["matematica"],
+        tasks: ["Porcentagem, razão, proporção e regra de três.", "PA/PG, funções do 1º e 2º graus, exponencial e logaritmo.", "Áreas, volumes, semelhança e trigonometria básica.", "MDC/MMC, contagem, probabilidade, tabelas e gráficos."]
+      },
+      {
+        id: "nature", time: "60 min", title: "Física, Química e Biologia", questions: "25 questões no 2º dia",
+        focus: "Ciências da Natureza é apresentada de forma integrada e contextualizada. Priorize fenômeno, dados, relações e interpretação.",
+        method: "Identifique primeiro o fenômeno e as grandezas envolvidas. Depois use conceito ou cálculo. Em Química e Biologia, leia cuidadosamente unidades, pH, gráficos e relações de causa e efeito.",
+        evidence: "Em 2026 houve Física com alavanca e equilíbrio do braço, calor e ressonância; Química com polímeros e pH; Biologia com a ação do etileno no amadurecimento de frutos e queda de folhas.",
+        subjects: ["fisica", "quimica", "biologia"],
+        tasks: ["Física: unidades, gráficos, movimento, forças, energia, calor, ondas e eletricidade.", "Química: matéria e misturas, átomo, tabela periódica, ligações, estequiometria, soluções e pH.", "Biologia: célula, genética, evolução, ecologia, fisiologia e hormônios vegetais.", "Treine a leitura de situações do cotidiano: energia, ambiente, saúde, materiais e tecnologia."]
+      },
+      {
+        id: "review", time: "30 min", title: "Correção e estratégia de prova", questions: "Fechamento das cinco horas",
+        focus: "Transforme os erros em uma lista curta de revisão. Não gaste o fim do estudo relendo tudo.",
+        method: "Para cada erro, escreva: assunto, motivo do erro e regra que resolve. Refaça a questão sem olhar a resposta.",
+        evidence: "As provas de 2026 têm cinco alternativas e exigem selecionar uma resposta. O edital também valoriza interpretar fatos e dados, argumentar com clareza e raciocinar logicamente.",
+        subjects: [],
+        tasks: ["Refaça todas as questões erradas sem consultar a resolução.", "Separe erro de conteúdo, interpretação, conta ou distração.", "Memorize apenas fórmulas e relações que você realmente usou.", "Separe documento, caneta transparente e trajeto da prova."]
+      }
+    ];
+    const done = state.intensiveCompleted || [];
+    const completed = blocks.filter(block => done.includes(block.id)).length;
+    const languageName = ({ingles:"Inglês", espanhol:"Espanhol", frances:"Francês"})[state.language] || "Língua estrangeira";
+    setBreadcrumb("Preparação / Reta final de cinco horas");
+    app.innerHTML =
+      '<div class="intensive-page">' +
+      '<header class="intensive-hero"><div class="eyebrow">UNEB 2027 · PREPARAÇÃO DE ALTA PRIORIDADE</div>' +
+      '<h1>Treino intensivo de cinco horas</h1>' +
+      '<p>Estudo direcionado ao edital e ao estilo das questões recentes. O objetivo é ganhar pontos com leitura atenta, domínio dos fundamentos e prática comentada — não tentar decorar o Ensino Médio inteiro.</p>' +
+      '<div class="intensive-progress"><div><strong>' + completed + ' de 7 blocos concluídos</strong><span>' + Math.round(completed / blocks.length * 100) + '% do roteiro</span></div><div class="progress-line"><span style="width:' + (completed / blocks.length * 100) + '%"></span></div></div>' +
+      '<p class="intensive-language">Idioma definido no seu plano: <strong>' + languageName + '</strong>. Confira se é o mesmo escolhido na inscrição.</p></header>' +
+      '<section class="intensive-exam-grid"><article><span>13 dez 2026 · 1º dia</span><strong>45 questões + redação</strong><small>Português/Literatura (15), língua estrangeira (10), Humanas (20) e redação · 4h30.</small></article>' +
+      '<article><span>14 dez 2026 · 2º dia</span><strong>40 questões</strong><small>Matemática (15) e Ciências da Natureza (25) · 4h.</small></article></section>' +
+      '<div class="intensive-warning"><strong>Como usar:</strong> cumpra o tempo de cada bloco, resolva questões de múltipla escolha e registre os erros. Faça pausas de cinco minutos após os cinco primeiros blocos; elas já estão incluídas no total de cinco horas.</div>' +
+      '<div class="intensive-block-list">' +
+      blocks.map((block,index) => '<article class="intensive-block ' + (done.includes(block.id) ? "is-complete" : "") + '">' +
+        '<div class="intensive-block-top"><span class="intensive-number">' + String(index+1).padStart(2,"0") + '</span><div><span class="intensive-time">' + block.time + '</span><h2>' + block.title + '</h2><small>' + block.questions + '</small></div>' +
+        '<button class="intensive-done" data-action="toggle-intensive" data-id="' + block.id + '">' + (done.includes(block.id) ? "Concluído ✓" : "Marcar concluído") + '</button></div>' +
+        '<p class="intensive-focus">' + block.focus + '</p>' +
+        '<div class="intensive-two-col"><div><strong>Como estudar</strong><p>' + block.method + '</p></div><div><strong>O que as provas anteriores mostram</strong><p>' + block.evidence + '</p></div></div>' +
+        '<ul>' + block.tasks.map(task => '<li>' + task + '</li>').join("") + '</ul>' +
+        (block.subjects.length ? '<div class="intensive-links">' + block.subjects.map(subjectId => {
+          const subject = findSubject(subjectId);
+          if (!subject) return "";
+          return '<button class="button secondary small" data-action="open-subject" data-id="' + attr(subjectId) + '">Estudar ' + escapeHtml(subject.name) + ' →</button>';
+        }).join("") + '</div>' : '') +
+      '</article>').join("") +
+      '</div>' +
+      '<section class="intensive-last"><h2>Regra de ouro para a prova</h2><p>Não marque pela aparência da alternativa. Volte ao texto, aos dados ou ao enunciado e encontre a evidência que sustenta sua escolha. Em cálculo, confira unidade, sinal e se o resultado responde exatamente ao problema.</p>' +
+      '<button class="button outline" data-action="reset-intensive">Reiniciar o roteiro de cinco horas</button></section>' +
+      '</div>';
+  }
+
 
   function statCard(label, value, note, icon) {
     return '<div class="stat-card"><div class="stat-top"><span>' + label + '</span><span class="stat-icon">' + icon + '</span></div>' +
@@ -1025,7 +1122,16 @@
     const action = button.dataset.action;
     const id = button.dataset.id;
 
-    if (action === "open-subject") openSubject(id);
+    if (action === "toggle-intensive") {
+      state.intensiveCompleted = Array.isArray(state.intensiveCompleted) ? state.intensiveCompleted : [];
+      state.intensiveCompleted = state.intensiveCompleted.includes(id)
+        ? state.intensiveCompleted.filter(item => item !== id)
+        : [...state.intensiveCompleted, id];
+      saveState(); renderIntensive();
+    } else if (action === "reset-intensive") {
+      state.intensiveCompleted = [];
+      saveState(); renderIntensive();
+    } else if (action === "open-subject") openSubject(id);
     else if (action === "open-topic") openTopic(id);
     else if (action === "open-subjects") setView("subjects");
     else if (action === "filter-area") { activeFilter = button.dataset.area; renderSubjects(); }

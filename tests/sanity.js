@@ -27,6 +27,7 @@ vm.runInNewContext(read("assets/js/essay-models-extra.js"), sandbox, { filename:
 vm.runInNewContext(read("assets/js/math-render.js"), sandbox, { filename: "math-render.js" });
 vm.runInNewContext(read("assets/js/lesson-standard.js"), sandbox, { filename: "lesson-standard.js" });
 vm.runInNewContext(read("assets/js/learning.js"), sandbox, { filename: "learning.js" });
+vm.runInNewContext(read("assets/js/study-books.js"), sandbox, { filename: "study-books.js" });
 
 const data = windowObject.UNEB_STUDY_DATA;
 assert(data && Array.isArray(data.subjects), "Catálogo de matérias não carregou.");
@@ -66,6 +67,25 @@ for (const essay of data.essayLibrary.essays) {
 }
 assert(data.essayLibrary.sourceUrl && data.essayLibrary.sourceNote, "A biblioteca precisa informar origem e limites de uso.");
 
+
+
+const studyBooks = windowObject.UNEB_STUDY_BOOKS;
+assert(studyBooks && Object.keys(studyBooks).length === data.subjects.length, "Cada disciplina precisa de uma apostila.");
+let bookTopicCount = 0;
+for (const subject of data.subjects) {
+  const book = studyBooks[subject.id];
+  assert(book && book.pages.length === 10, "A disciplina precisa ter exatamente dez páginas: " + subject.id);
+  const covered = new Set();
+  for (const page of book.pages) {
+    assert(page.title && page.explanation && page.worked && page.examFocus && page.commonError && page.question && page.answer, "Página sem conteúdo didático completo: " + subject.id);
+    for (const topic of page.topics) {
+      assert(!covered.has(topic.id), "Tópico repetido nas páginas da apostila: " + topic.id);
+      covered.add(topic.id); bookTopicCount++;
+    }
+  }
+  const expected = subject.modules.flatMap(module => module.topics.map(topic => topic.id));
+  assert(covered.size === expected.length && expected.every(id => covered.has(id)), "Apostila não cobre todos os tópicos do edital: " + subject.id);
+}
 
 const subjectIds = new Set();
 const topicIds = new Set();

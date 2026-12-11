@@ -3,6 +3,7 @@
 
   const DATA = window.UNEB_STUDY_DATA;
   const LEARNING = DATA.learning || { subjectGuides: {}, moduleGuides: {}, formulas: {}, formulaRefs: {} };
+  const STUDY_BOOKS = window.UNEB_STUDY_BOOKS || {};
   const STORAGE_KEY = "uneb-prepara-progress-v1";
   const app = document.getElementById("app");
   const breadcrumb = document.getElementById("breadcrumb");
@@ -16,6 +17,7 @@
   let view = "home";
   let selectedSubject = null;
   let selectedTopic = null;
+  let selectedBookPage = 0;
   let quiz = null;
   let searchTerm = "";
   let activeFilter = "Todas";
@@ -177,6 +179,7 @@
     quiz = null;
     selectedTopic = null;
     selectedSubject = null;
+    selectedBookPage = 0;
     searchTerm = "";
     if (searchInput) searchInput.value = "";
     closeSidebarOnMobile();
@@ -188,7 +191,8 @@
     document.querySelectorAll(".nav-item").forEach(button => {
       button.classList.toggle("active", button.dataset.view === view ||
         (view === "subject" && button.dataset.view === "subjects") ||
-        (view === "topic" && button.dataset.view === "subjects"));
+        (view === "topic" && button.dataset.view === "subjects") ||
+        (view === "book" && button.dataset.view === "subjects"));
     });
   }
 
@@ -238,6 +242,7 @@
     else if (view === "subjects") renderSubjects();
     else if (view === "intensive") renderIntensive();
     else if (view === "subject") renderSubject();
+    else if (view === "book") renderStudyBook();
     else if (view === "topic") renderTopic();
     else if (view === "quiz") renderQuiz();
     else if (view === "assessments") renderAssessments();
@@ -451,6 +456,48 @@
     return moduleContext + renderFormulaGuides(item.id);
   }
 
+
+  function findStudyBookPage(subjectId, topicId) {
+    const book = STUDY_BOOKS[subjectId];
+    return book ? book.pages.findIndex(page => page.topics.some(topic => topic.id === topicId)) : -1;
+  }
+  function renderStudyBookPageBody(page, subject, currentTopicId) {
+    const topicLinks = page.topics.length
+      ? '<div class="study-book-topic-list"><strong>Assuntos do edital nesta página</strong><div>' +
+        page.topics.map(topic => topic.id === currentTopicId
+          ? '<span class="study-book-topic current">' + escapeHtml(topic.title) + '</span>'
+          : '<button class="study-book-topic" data-action="open-topic" data-id="' + attr(topic.id) + '">' + escapeHtml(topic.title) + ' ↗</button>'
+        ).join("") + '</div></div>' : "";
+    return '<section class="study-book-page-content">' +
+      '<div class="study-book-page-kicker">Página ' + page.number + ' de 10 · ' + escapeHtml(subject.area) + '</div>' +
+      '<h2>' + escapeHtml(page.title) + '</h2>' +
+      '<section class="study-book-section"><h3>Explicação resumida</h3><p>' + escapeHtml(page.explanation) + '</p></section>' +
+      '<section class="study-book-example"><span>Exemplo comentado</span><p>' + escapeHtml(page.worked) + '</p></section>' +
+      '<section class="study-book-section"><h3>Como pode aparecer na UNEB</h3><p>' + escapeHtml(page.examFocus) + '</p></section>' +
+      '<section class="study-book-attention"><strong>Erro que você deve evitar</strong><p>' + escapeHtml(page.commonError) + '</p></section>' +
+      '<details class="study-book-selfcheck"><summary>Confira se você entendeu</summary><div><strong>' + escapeHtml(page.question) + '</strong><p>' + escapeHtml(page.answer) + '</p></div></details>' +
+      topicLinks + '</section>';
+  }
+  function renderStudyBook() {
+    const subject = findSubject(selectedSubject), book = STUDY_BOOKS[selectedSubject];
+    if (!subject || !book) { setView("subjects"); return; }
+    selectedBookPage = Math.max(0, Math.min(9, Number(selectedBookPage) || 0));
+    const page = book.pages[selectedBookPage];
+    setBreadcrumb("Apostilas / " + subject.name + " / Página " + (selectedBookPage + 1));
+    app.innerHTML = '<div class="study-book-reader">' +
+      '<header class="study-book-heading"><div><div class="eyebrow">APOSTILA DE ESTUDO · EDITAL UNEB 2027</div><h1>' + escapeHtml(subject.name) + '</h1>' +
+      '<p>Material resumido e explicativo em 10 páginas. Leia a explicação, acompanhe o exemplo, observe como o tema pode ser cobrado e abra a checagem de aprendizagem.</p></div>' +
+      '<button class="button outline small" data-action="open-subject" data-id="' + attr(subject.id) + '">Voltar aos assuntos</button></header>' +
+      '<div class="study-book-progress"><span>10 páginas de estudo</span><div class="progress-line"><span style="width:' + ((selectedBookPage + 1) * 10) + '%"></span></div><strong>' + (selectedBookPage + 1) + '/10</strong></div>' +
+      '<nav class="study-book-page-nav" aria-label="Navegação das páginas">' +
+      book.pages.map((item,index) => '<button class="' + (index === selectedBookPage ? "active" : "") + '" data-action="book-page" data-index="' + index + '" aria-label="Abrir página ' + (index + 1) + '">' + (index + 1) + '</button>').join("") +
+      '</nav><article class="study-book-sheet">' + renderStudyBookPageBody(page,subject,null) + '</article>' +
+      '<div class="study-book-bottom-nav"><button class="button secondary" data-action="book-page" data-index="' + Math.max(0,selectedBookPage-1) + '"' + (selectedBookPage===0?" disabled":"") + '>← Página anterior</button>' +
+      '<span>Página ' + (selectedBookPage+1) + ' de 10</span>' +
+      '<button class="button" data-action="book-page" data-index="' + Math.min(9,selectedBookPage+1) + '"' + (selectedBookPage===9?" disabled":"") + '>Próxima página →</button></div>' +
+      '<p class="study-book-note">Os tópicos listados ao final de cada página correspondem ao programa do edital. Ao abrir um tópico, você verá a aula aprofundada existente ou a explicação correspondente desta apostila.</p></div>';
+  }
+
   function renderSubject() {
     const subject = findSubject(selectedSubject);
     if (!subject) { setView("subjects"); return; }
@@ -462,6 +509,7 @@
       '<p>' + escapeHtml(subject.description) + '</p></div>' +
       '<button class="button outline small" data-view="subjects">Todas as matérias</button></header>' +
       '<div class="subject-progress-compact"><span>' + stats.completed + ' de ' + stats.total + ' assuntos dominados</span><div class="progress-line"><span style="width:' + stats.percent + '%"></span></div></div>' +
+      '<section class="study-book-launch"><div><div class="eyebrow">Material organizado</div><strong>Apostila resumida com 10 páginas</strong><p>Explicações, exemplos comentados, foco de prova e assuntos do edital em cada página.</p></div><button class="button" data-action="open-book" data-id="' + attr(subject.id) + '">Abrir apostila →</button></section>' +
       renderSubjectLearning(subject) +
       '<div class="subject-syllabus-heading"><div class="eyebrow">Programa de estudo</div><h2>Conteúdo da matéria</h2><p>Abra um módulo para ver os assuntos. Comece pelo primeiro ou escolha o ponto em que precisa de reforço.</p></div>' +
       '<div class="subject-module-list">' +
@@ -481,10 +529,11 @@
   function topicRow(topic, subject) {
     const progress = state.progress[topic.id] || {};
     const lessonReady = !!DATA.lessons[topic.id];
+    const pageIndex = findStudyBookPage(subject.id, topic.id);
     return '<button class="topic-row topic-row-button" data-action="open-topic" data-id="' + attr(topic.id) + '">' +
       '<span class="topic-row-index ' + (progress.completed ? "is-done" : "") + '">' + (progress.completed ? "✓" : "›") + '</span>' +
       '<span class="topic-copy"><strong>' + escapeHtml(topic.title) + '</strong>' +
-      (lessonReady ? '<small>Aula disponível</small>' : '<small class="topic-in-development">Aprofundamento em preparação</small>') +
+      (lessonReady ? '<small>Aula aprofundada com questões</small>' : '<small class="topic-in-development">Apostila: página ' + (pageIndex >= 0 ? pageIndex + 1 : "—") + '/10</small>') +
       '</span><span class="topic-row-arrow" aria-hidden="true">→</span></button>';
   }
 
@@ -499,19 +548,22 @@
     setBreadcrumb(item.subject.name + " / " + item.title);
 
     if (!lesson) {
-      app.innerHTML = '<div class="reading-page">' + topicHeader(item, fav, progress) +
-        '<article class="reading-article">' +
-        '<p class="lesson-intro">' + escapeHtml(item.summary || "Este assunto está previsto no conteúdo programático e será desenvolvido em uma aula específica.") + '</p>' +
-        renderTopicLearning(item) +
-        '<section class="chapter-section"><h2>Aula específica em preparação</h2>' +
-        '<p>Este tópico já está organizado no programa da matéria, mas ainda não possui uma aula autoral completa e uma avaliação própria. Para não confundir uma orientação geral com uma explicação aprofundada, o site identifica claramente esta etapa.</p>' +
-        '<p>Ao estudar por uma fonte complementar, procure compreender as definições, o contexto, o funcionamento dos processos, os exemplos e as relações com os demais conteúdos do módulo.</p></section>' +
-        '<details class="chapter-collapsible"><summary>Materiais complementares para este assunto</summary><div>' +
-        resourceCards(item.subject.name, item.title, youtubeQuery) + '</div></details>' +
-        '<div class="chapter-end-actions"><button class="button secondary" data-action="mark-studied" data-id="' + attr(item.id) + '">' +
-        (progress.studied ? "Atualizar registro de estudo" : "Registrar que estudei este roteiro") + '</button>' +
-        '<button class="button outline" data-action="open-subject" data-id="' + attr(item.subject.id) + '">Voltar à matéria</button></div>' +
-        '</article></div>';
+      const book = STUDY_BOOKS[item.subject.id];
+      const pageIndex = findStudyBookPage(item.subject.id,item.id);
+      const bookPage = book && pageIndex >= 0 ? book.pages[pageIndex] : null;
+      if (bookPage) {
+        selectedBookPage = pageIndex;
+        app.innerHTML = '<div class="reading-page">' + topicHeader(item,fav,progress) +
+          '<article class="reading-article"><div class="study-book-inline-note">Este tópico está na página ' + (pageIndex+1) + ' da apostila de 10 páginas da disciplina.</div>' +
+          renderStudyBookPageBody(bookPage,item.subject,item.id) +
+          '<div class="chapter-end-actions"><button class="button secondary" data-action="open-book" data-id="' + attr(item.subject.id) + '">Abrir apostila completa</button>' +
+          '<button class="button outline" data-action="mark-studied" data-id="' + attr(item.id) + '">' +
+          (progress.studied ? "Atualizar registro de estudo" : "Registrar que estudei") + '</button></div></article></div>';
+        return;
+      }
+      app.innerHTML = '<div class="reading-page">' + topicHeader(item,fav,progress) +
+        '<article class="reading-article"><p>Não foi possível localizar uma página de apostila para este tópico.</p>' +
+        resourceCards(item.subject.name,item.title,youtubeQuery) + '</article></div>';
       return;
     }
 
@@ -577,7 +629,7 @@
     return '<header class="reading-header">' +
       '<div class="reading-return"><button data-action="open-subject" data-id="' + attr(item.subject.id) + '">← Voltar para ' + escapeHtml(item.subject.name) + '</button>' +
       '<span>' + escapeHtml(item.module.title) + '</span></div>' +
-      '<div class="reading-title-row"><div><div class="chapter-eyebrow">' + escapeHtml(item.subject.area) + ' · ' + (lesson ? "Aula" : "Conteúdo programático") + '</div>' +
+      '<div class="reading-title-row"><div><div class="chapter-eyebrow">' + escapeHtml(item.subject.area) + ' · ' + (lesson ? "Aula aprofundada" : "Apostila resumida") + '</div>' +
       '<h1>' + escapeHtml(item.title) + '</h1></div>' +
       '<button class="reading-favorite" data-action="favorite" data-id="' + attr(item.id) + '">' + (fav ? "★ Salvo" : "☆ Salvar") + '</button></div>' +
       '</header>';
@@ -1131,6 +1183,12 @@
     } else if (action === "reset-intensive") {
       state.intensiveCompleted = [];
       saveState(); renderIntensive();
+    } else if (action === "open-book") {
+      selectedSubject = id; selectedBookPage = 0; view = "book"; quiz = null;
+      closeSidebarOnMobile(); render();
+    } else if (action === "book-page") {
+      selectedBookPage = Math.max(0, Math.min(9, Number(button.dataset.index) || 0));
+      renderStudyBook();
     } else if (action === "open-subject") openSubject(id);
     else if (action === "open-topic") openTopic(id);
     else if (action === "open-subjects") setView("subjects");

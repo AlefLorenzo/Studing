@@ -781,7 +781,65 @@
         { q: "Se a tese anuncia dois argumentos, o desenvolvimento deve:", options: ["Ignorá-los", "Apresentar e explicar esses eixos", "Mudar de tema", "Repetir a introdução sem acrescentar nada"], correct: 1, why: "Os parágrafos precisam demonstrar e desenvolver os argumentos anunciados." },
         { q: "A conclusão deve:", options: ["Contradizer a tese", "Introduzir um tema totalmente diferente", "Fechar o raciocínio de forma coerente", "Apagar os argumentos"], correct: 2, why: "A conclusão deve manter coerência com a tese e com a argumentação construída."}
       ]
-    }
+    },
+
+    "fis-referencial": {
+      title: "Referencial, posição, trajetória, distância e deslocamento",
+      time: "35–45 min",
+      intro: "Este assunto é a base da Cinemática: antes de calcular velocidade ou aceleração, precisamos descrever onde um corpo está e como sua posição muda. Em questões de vestibular, a principal dificuldade costuma ser distinguir distância percorrida de deslocamento e perceber que repouso e movimento dependem do referencial adotado.",
+      simple: "Imagine uma pessoa sentada dentro de um ônibus em movimento. Para quem está ao lado dela, dentro do ônibus, a pessoa está em repouso. Para alguém parado na calçada, ela está em movimento junto com o ônibus. As duas observações estão corretas porque foram feitas a partir de referenciais diferentes.",
+      explanation: [
+        ["1. O que é referencial?", "Referencial é o corpo, ponto ou sistema usado como referência para observar a posição e o movimento de outro corpo. Não existe descrição de movimento sem indicar em relação a quê ele está sendo observado. Uma pessoa sentada pode estar em repouso em relação ao banco, mas em movimento em relação à rua."],
+        ["2. Repouso e movimento", "Um corpo está em repouso quando sua posição não muda ao longo do tempo em relação ao referencial escolhido. Está em movimento quando sua posição muda em relação a esse referencial. Portanto, repouso e movimento são conceitos relativos, não características absolutas do corpo."],
+        ["3. Posição e trajetória", "A posição indica onde o corpo está em determinado instante, normalmente representada por uma coordenada (s). A trajetória é o caminho formado pelas posições sucessivas ocupadas durante o movimento. Um passageiro pode descrever uma trajetória reta em relação ao ônibus, enquanto um observador externo considera também o deslocamento do ônibus."],
+        ["4. Distância percorrida", "É o comprimento total do caminho realizado. Para calculá-la, somamos todos os trechos percorridos, sem considerar se o corpo avançou ou voltou. Distância percorrida é uma grandeza escalar: possui valor, mas não direção."],
+        ["5. Deslocamento escalar", "É a diferença entre a posição final e a posição inicial. Em uma trajetória orientada, usamos Δs = s_f − s_i. O sinal indica o sentido em relação ao eixo escolhido: positivo quando a posição final está no sentido positivo e negativo quando está no sentido oposto. O deslocamento depende apenas das posições inicial e final, não do caminho feito."],
+        ["6. Distância não é deslocamento", "Se alguém anda 8 metros para a frente e depois retorna 3 metros, percorre 11 metros no total. Porém, termina 5 metros à frente do ponto de partida. Assim, a distância é 11 m e o deslocamento é +5 m. Se voltar exatamente ao ponto inicial, o deslocamento será zero, mesmo tendo percorrido uma distância diferente de zero."],
+        ["7. Unidades e leitura de problemas", "Posição, distância e deslocamento podem ser expressos em metro (m), quilômetro (km) ou outras unidades de comprimento. Antes de calcular, confira se todas as medidas estão na mesma unidade e identifique o sentido positivo do eixo. Em mapas e trajetos, não confunda o comprimento das ruas percorridas com a diferença entre os pontos inicial e final."]
+      ],
+      examples: [
+        ["Exemplo 1 — ônibus e passageiro", "Uma passageira está sentada em um ônibus que segue pela estrada. Ela está em repouso ou em movimento?", "Em relação ao banco e aos demais passageiros que permanecem sentados, sua posição não muda: está em repouso. Em relação a uma árvore na margem da estrada, sua posição muda: está em movimento. A resposta depende do referencial."],
+        ["Exemplo 2 — ida e volta", "Uma pessoa parte da posição 2 km de uma estrada, caminha até 8 km e retorna até 5 km. Determine a distância percorrida e o deslocamento.", "Trecho de ida: 8 − 2 = 6 km. Trecho de volta: 8 − 5 = 3 km. Distância total = 6 + 3 = 9 km. Deslocamento = posição final − posição inicial = 5 − 2 = +3 km. Portanto, percorreu 9 km e terminou 3 km à frente do ponto de partida."],
+        ["Exemplo 3 — retorno à origem", "Um atleta dá uma volta completa em uma pista de 400 m e termina exatamente onde começou. Qual é a distância e qual é o deslocamento?", "A distância percorrida é 400 m, pois esse foi o comprimento do caminho. O deslocamento é 0 m, pois posição final e inicial são iguais: Δs = s_f − s_i = 0."],
+        ["Exemplo 4 — sentido negativo", "Um móvel parte de s_i = 12 m e termina em s_f = 4 m. Calcule seu deslocamento.", "Δs = s_f − s_i = 4 − 12 = −8 m. O sinal negativo indica que a posição final ficou 8 m no sentido negativo do eixo escolhido. O módulo do deslocamento é 8 m."],
+        ["Exemplo 5 — ciclista", "Um ciclista parte da posição 10 m, vai até 50 m e retorna até 30 m. Qual foi a distância percorrida e o deslocamento?", "Na ida percorre 50 − 10 = 40 m. Na volta percorre 50 − 30 = 20 m. Distância total = 40 + 20 = 60 m. Deslocamento = 30 − 10 = +20 m."]
+      ],
+      formulas: [
+        {name: "Deslocamento escalar", expression: "Δs = s_f − s_i", meaning: "Δs é o deslocamento; s_f é a posição final; s_i é a posição inicial.", derivation: "Subtraímos a posição inicial da posição final. O resultado pode ser positivo, negativo ou zero."},
+        {name: "Distância em um percurso com trechos", expression: "d = d_1 + d_2 + ... + d_n", meaning: "d é a distância total; cada d_i representa o comprimento de um trecho.", derivation: "Somamos os comprimentos de todos os trechos, inclusive os percorridos no retorno. Não usamos sinais negativos para diminuir a distância."}
+      ],
+      summary: [
+        "Referencial é a referência usada para observar o movimento.",
+        "Repouso e movimento dependem do referencial.",
+        "Posição indica onde o corpo está; trajetória é o caminho descrito.",
+        "Distância percorrida soma todos os trechos do caminho.",
+        "Deslocamento é posição final menos posição inicial: Δs = s_f − s_i.",
+        "Se o corpo retorna ao ponto inicial, o deslocamento é zero, mas a distância pode ser diferente de zero."
+      ],
+      mistakes: [
+        "Afirmar que uma pessoa sentada em um ônibus está sempre em repouso. É preciso indicar o referencial.",
+        "Calcular deslocamento somando todos os trechos, inclusive a volta. Isso calcula a distância percorrida.",
+        "Achar que deslocamento zero significa que o corpo não se moveu. Ele pode ter feito um percurso completo e retornado à origem.",
+        "Ignorar o sinal do deslocamento. O sinal indica o sentido em relação ao eixo escolhido.",
+        "Misturar quilômetros e metros na mesma conta sem converter as unidades."
+      ],
+      examApproach: "Em questões contextualizadas, marque primeiro o referencial. Depois identifique a posição inicial e a final. Se a pergunta pedir distância, some cada trecho do caminho; se pedir deslocamento, faça posição final menos posição inicial. Em mapas, desenhos de trajetos e situações de ida e volta, essa distinção costuma ser decisiva.",
+      flashcards: [
+        ["O que é referencial?", "É a referência em relação à qual observamos a posição e o movimento."],
+        ["Repouso e movimento são absolutos?", "Não. Dependem do referencial adotado."],
+        ["O que é trajetória?", "É o caminho formado pelas posições sucessivas ocupadas pelo corpo."],
+        ["Como calcular deslocamento escalar?", "Δs = s_f − s_i."],
+        ["Como calcular distância em uma ida e volta?", "Somando os comprimentos de todos os trechos, sem subtrair o retorno."],
+        ["Um corpo pode ter distância percorrida positiva e deslocamento zero?", "Sim. Basta terminar na mesma posição em que começou."]
+      ],
+      questions: [
+        {q: "Uma pessoa sentada em um ônibus em movimento está em repouso em relação a qual referencial?", options: ["Uma árvore na calçada", "Um poste da estrada", "O banco do próprio ônibus", "Uma casa à margem da rodovia", "O asfalto"], correct: 2, why: "Em relação ao banco, a posição da pessoa não muda. Em relação aos objetos externos, ela acompanha o movimento do ônibus.", whyOptions: ["A posição da pessoa muda em relação à árvore.", "A posição da pessoa muda em relação ao poste.", "Correto: pessoa e banco mantêm a mesma posição relativa.", "A pessoa se desloca em relação à casa.", "A pessoa se desloca em relação ao asfalto."]},
+        {q: "Um móvel sai da posição 2 km, vai até 8 km e retorna até 5 km. A distância percorrida e o deslocamento são, respectivamente:", options: ["3 km e 9 km", "9 km e +3 km", "6 km e −3 km", "9 km e −3 km", "3 km e +6 km"], correct: 1, why: "A distância é (8−2)+(8−5)=6+3=9 km. O deslocamento é 5−2=+3 km.", whyOptions: ["Inverte os valores e não considera corretamente os trechos.", "Correto: soma dos trechos = 9 km; posição final menos inicial = +3 km.", "Considera apenas um trecho e erra o sinal.", "A distância está certa, mas o deslocamento tem sinal positivo.", "Não representa nem a distância total nem o deslocamento."]},
+        {q: "Um atleta percorre uma volta completa em uma pista de 400 m e termina no ponto de partida. O deslocamento é:", options: ["400 m", "200 m", "800 m", "0 m", "−400 m"], correct: 3, why: "A posição final é igual à inicial. Logo, Δs = s_f − s_i = 0, embora a distância percorrida seja 400 m.", whyOptions: ["400 m é a distância percorrida, não o deslocamento.", "Não há informação que indique metade da pista como deslocamento.", "Não percorreu duas voltas.", "Correto: voltou à posição inicial.", "O deslocamento não é −400 m, pois terminou na origem."]},
+        {q: "Um móvel passa de s_i = 12 m para s_f = 4 m. Seu deslocamento escalar é:", options: ["+16 m", "+8 m", "−8 m", "−16 m", "8 m, sem sinal"], correct: 2, why: "Δs = 4 − 12 = −8 m. O sinal negativo indica movimento no sentido negativo do eixo.", whyOptions: ["Soma as posições, o que não calcula deslocamento.", "O módulo é 8 m, mas o sinal está incorreto.", "Correto: 4−12=−8 m.", "O cálculo não corresponde à diferença entre as posições.", "O sinal é importante para indicar o sentido."]},
+        {q: "Um ciclista parte de 10 m, chega a 50 m e retorna até 30 m. Qual alternativa apresenta corretamente distância e deslocamento?", options: ["60 m e +20 m", "20 m e +60 m", "40 m e −20 m", "60 m e −20 m", "20 m e +20 m"], correct: 0, why: "Percorre 40 m na ida e 20 m na volta: distância de 60 m. O deslocamento é 30−10=+20 m.", whyOptions: ["Correto: distância 40+20=60 m; deslocamento 30−10=+20 m.", "Inverte distância e deslocamento.", "Ignora o trecho de volta e erra o sinal.", "A distância está correta, mas o deslocamento é positivo.", "O deslocamento está correto, mas a distância não é 20 m."]}
+      ]
+    },
   };
 
   const resourceSites = [

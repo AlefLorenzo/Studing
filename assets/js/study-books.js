@@ -438,13 +438,7 @@
         "Memorizar uma tradução isolada e ignorar a lógica entre as orações.",
         "Que relação donc geralmente introduz?",
         "Conclusão ou consequência."),
-      page("Revisão de leitura e gramática funcional",
-        "Reúna os conhecimentos: identifique os referentes, localize conectores, observe tempos verbais e confirme o sentido pelo contexto. A gramática é funcional: ela explica como o texto constrói significado, não deve ser estudada isoladamente da leitura.",
-        "Em um parágrafo, circule pronomes, sublinhe conectores e marque formas verbais; depois explique a sequência de ideias.",
-        "Priorize compreender o texto e justificar a resposta com pistas linguísticas.",
-        "Marcar alternativa só por reconhecer uma regra sem verificar se ela se aplica ao trecho.",
-        "Qual é a melhor forma de usar gramática em uma questão de interpretação?",
-        "Usá-la para explicar uma relação de sentido observada no próprio texto.")
+
     ],
     historia: [
       page("Antiguidade: poder, cultura e economia",
@@ -727,19 +721,13 @@
         "O som precisa de meio material para se propagar?",
         "Sim. É uma onda mecânica."),
       page("Eletricidade e eletromagnetismo",
-        "Carga elétrica é conservada; forças elétricas e campos descrevem interações. Corrente é fluxo ordenado de carga; tensão representa diferença de potencial; resistência limita a corrente. Circuitos podem combinar resistores, geradores e receptores. Magnetismo e indução relacionam campos e cargas em movimento.",
-        "Em resistor ôhmico, V = R·I. Se a resistência é constante, dobrar a tensão dobra a corrente.",
-        "Interprete diagramas de circuitos e identifique ligações em série e paralelo.",
-        "Confundir corrente, tensão e potência ou somar resistências em paralelo como em série.",
-        "O que afirma a Lei de Ohm para resistor ôhmico?",
-        "A tensão é proporcional à corrente, com resistência constante."),
-      page("Física moderna e fenômenos nucleares",
-        "Radioatividade envolve núcleos instáveis que emitem radiação. Meia-vida é o tempo para metade dos núcleos radioativos de uma amostra decair. Fissão divide núcleos pesados; fusão une núcleos leves. O espectro eletromagnético inclui diferentes faixas de radiação.",
-        "Após duas meias-vidas, resta um quarto da quantidade inicial de núcleos radioativos.",
-        "A prova pode trabalhar aplicações, riscos, energia nuclear e interpretação de decaimento.",
-        "Achar que a meia-vida faz a massa total desaparecer ou que fissão e fusão são o mesmo processo.",
-        "Quanto resta após três meias-vidas?",
-        "Um oitavo da quantidade inicial, ou 12,5%.")
+        "Carga elétrica é conservada; forças elétricas e campos descrevem interações. Corrente é fluxo ordenado de carga; tensão representa diferença de potencial; resistência limita a corrente. Circuitos podem combinar resistores, geradores e receptores. Magnetismo e indução relacionam campos e cargas em movimento. A física moderna também estuda o espectro eletromagnético e fenômenos nucleares: radioatividade, meia-vida, fissão de núcleos pesados e fusão de núcleos leves.",
+        "Em resistor ôhmico, V = R·I. Se a resistência é constante, dobrar a tensão dobra a corrente. Para decaimento radioativo, após duas meias-vidas resta 1/4 da quantidade inicial; a fusão une núcleos leves, enquanto a fissão divide núcleos pesados.",
+        "Interprete diagramas de circuitos, ligações em série e paralelo, espectro eletromagnético e gráficos de decaimento radioativo.",
+        "Confundir corrente, tensão e potência; somar resistências em paralelo como em série; trocar fissão por fusão ou calcular meia-vida como redução linear.",
+        "Após duas meias-vidas, que fração da amostra radioativa inicial permanece?",
+        "Um quarto (25%), pois a quantidade é reduzida à metade em cada intervalo de meia-vida."),
+
     ],
     quimica: [
       page("Matéria, energia e propriedades",

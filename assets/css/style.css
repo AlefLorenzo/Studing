@@ -2928,3 +2928,53 @@ p,
     transition-duration: .01ms !important;
   }
 }
+
+/* Reta final: painel de preparação intensiva baseado no edital e nas provas recentes */
+.intensive-page { max-width: 1080px; margin: 0 auto; }
+.intensive-hero {
+  padding: clamp(22px,4vw,38px);
+  border: 1px solid #d9e1d6;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#f3f3e9 0%,#e8eee4 100%);
+}
+.intensive-hero h1 { max-width: 750px; color: #2d4538; font-size: clamp(30px,4vw,42px); }
+.intensive-hero > p { max-width: 780px; color: #56665a; line-height: 1.8; }
+.intensive-progress { max-width: 650px; margin-top: 20px; }
+.intensive-progress > div:first-child { display:flex; justify-content:space-between; gap:10px; margin-bottom:8px; color:#45604b; font-size:11px; }
+.intensive-progress .progress-line { height:9px; background:#d9e1d6; }
+.intensive-progress .progress-line span { background:#6f8a71; transition:width .2s; }
+.intensive-language { margin:14px 0 0!important; font-size:11px; }
+.intensive-exam-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.intensive-exam-grid article { display:flex; flex-direction:column; gap:5px; padding:17px; border:1px solid #dfe3d8; border-radius:13px; background:#f8f7f0; }
+.intensive-exam-grid span { color:#718071; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+.intensive-exam-grid strong { color:#334c3b; font-size:17px; }
+.intensive-exam-grid small { color:#667367; font-size:11px; line-height:1.6; }
+.intensive-warning { margin:14px 0 19px; padding:14px 16px; border-left:3px solid #a58b5c; background:#f3f0e5; color:#635a45; font-size:12px; line-height:1.7; }
+.intensive-block-list { display:grid; gap:13px; }
+.intensive-block { padding:clamp(16px,3vw,23px); border:1px solid #dfe3d9; border-radius:14px; background:#f8f7f0; }
+.intensive-block.is-complete { border-color:#9fb39c; background:#f2f6ee; }
+.intensive-block-top { display:flex; align-items:center; gap:13px; }
+.intensive-number { display:grid; flex:0 0 38px; height:38px; place-items:center; border-radius:11px; background:#e6ece1; color:#536d57; font-size:12px; font-weight:900; }
+.intensive-block-top > div { flex:1; min-width:0; }
+.intensive-time { color:#71856f; font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.08em; }
+.intensive-block h2 { margin:2px 0 1px; color:#304a39; font-size:19px; }
+.intensive-block-top small { color:#7a8378; font-size:10px; }
+.intensive-done { flex:0 0 auto; padding:8px 11px; border:1px solid #d3ddcf; border-radius:8px; background:#eef2e9; color:#536c56; font-size:10px; font-weight:800; cursor:pointer; }
+.intensive-focus { margin:15px 0 10px; color:#44574a; font-size:13px; line-height:1.75; }
+.intensive-two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
+.intensive-two-col > div { padding:12px; border-radius:10px; background:#efefe6; }
+.intensive-two-col strong { display:block; margin-bottom:5px; color:#536c56; font-size:11px; }
+.intensive-two-col p { margin:0; color:#5f6b60; font-size:11px; line-height:1.7; }
+.intensive-block ul { display:grid; gap:6px; margin:13px 0 0; padding-left:19px; }
+.intensive-block li { color:#59675b; font-size:11px; line-height:1.65; }
+.intensive-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:15px; padding-top:13px; border-top:1px solid #e2e5dc; }
+.intensive-last { margin-top:17px; padding:20px; border:1px solid #dfe3d9; border-radius:13px; background:#f5f4ec; }
+.intensive-last h2 { color:#334b3b; }
+.intensive-last p { color:#5b685d; font-size:12px; line-height:1.7; }
+@media(max-width:700px) {
+  .intensive-exam-grid,.intensive-two-col { grid-template-columns:1fr; }
+  .intensive-block-top { align-items:flex-start; flex-wrap:wrap; }
+  .intensive-block-top > div { min-width:calc(100% - 55px); }
+  .intensive-done { margin-left:51px; }
+  .intensive-links .button { flex:1 1 100%; }
+}

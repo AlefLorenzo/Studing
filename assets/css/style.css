@@ -2846,3 +2846,85 @@ h1,h2,h3,h4 { font-family: Manrope, "DM Sans", sans-serif; }
 .essay-integral-paragraph > p {
   text-align: left;
 }
+
+/* Tema de leitura confortável: tons quentes e menos brilho */
+:root {
+  color-scheme: light;
+  --bg: #eae9e2;
+  --surface: #f7f6f0;
+  --surface-soft: #efeee7;
+  --ink: #29352f;
+  --muted: #72796f;
+  --line: #dedfd5;
+  --brand: #3d5a4b;
+  --brand-2: #587763;
+  --accent: #78947b;
+  --accent-soft: #e7eee4;
+  --warning: #a88750;
+  --danger: #a95e58;
+  --shadow: 0 8px 24px rgba(48, 58, 48, .055);
+}
+body { background: var(--bg); color: var(--ink); }
+.sidebar { background: #354b42; }
+.brand-mark { color: #354b42; background: #dce7d9; }
+.topbar { background: rgba(247, 246, 240, .94); }
+.search-wrap input,
+.icon-button,
+.stat-card,
+.panel,
+.subject-card,
+.module-card,
+.resource-card,
+.book-card,
+.filter-chip,
+.essay-review-panel,
+.essay-model-choice,
+.essay-integral-card,
+.essay-model-select {
+  background-color: var(--surface);
+}
+.search-wrap input { background: var(--surface-soft); }
+.icon-button:hover { background: #eeeee6; }
+p,
+.lesson-section p,
+.lesson-section li { color: #566258; }
+.hero {
+  background: linear-gradient(117deg, #354b42 0%, #496657 62%, #718a72 100%);
+}
+.hero .eyebrow { color: #d0dfc9; }
+.hero p { color: #e0e7dc; }
+.hero-stat { background: rgba(247, 246, 240, .10); }
+.hero .button { background: #dce7d9; color: #354b42; }
+.button { background: #3d5a4b; }
+.button:hover { background: #4e6d59; }
+.button.secondary { background: #e3e8df; color: #3d5a4b; }
+.button.secondary:hover { background: #d9e1d5; }
+.button.success { background: #718d75; }
+.subject-intro,
+.module-heading,
+.example-card,
+.formula-reading-equation,
+.essay-before-analysis,
+.essay-analysis-overview,
+.essay-analysis-conclusion,
+.essay-feedback-item,
+.essay-reference-improvement {
+  background-color: #eeefe7;
+}
+.subject-icon,
+.stat-icon { background: #e8ece3; color: #48634f; }
+.progress-line { background: #e2e5dc; }
+.progress-line span { background: #78947b; }
+.filter-chip.active { background: #3d5a4b; border-color: #3d5a4b; }
+.topic-row { border-bottom-color: #e5e5dc; }
+.topic-check.done { background: #78947b; border-color: #78947b; }
+:focus-visible { outline: 2px solid #78947b; outline-offset: 3px; }
+::selection { background: #d4e0ce; color: #29352f; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

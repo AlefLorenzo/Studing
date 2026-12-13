@@ -3021,3 +3021,16 @@ p,
 .study-book-inline-note{margin:0 0 16px;padding:11px 13px;border-left:3px solid #80997a;background:#eef2e9;color:#516850;font-size:11px}
 @media(max-width:650px){.study-book-launch,.study-book-heading{align-items:flex-start;flex-direction:column}.study-book-launch .button{width:100%}.study-book-sheet{min-height:0;padding:19px 15px}.study-book-bottom-nav{flex-wrap:wrap}.study-book-bottom-nav .button{flex:1 1 calc(50% - 5px)}.study-book-bottom-nav>span{display:none}}
 @media print{.sidebar,.topbar,.study-book-page-nav,.study-book-bottom-nav,.study-book-launch,.study-book-note,.study-book-topic-list,.study-book-heading .button{display:none!important}.study-book-sheet{min-height:0;border:0;box-shadow:none;background:#fff}.study-book-reader{max-width:none}.study-book-page-content{break-after:page}}
+
+/* Aulas guiadas da trilha intensiva de cinco horas */
+.intensive-real-lesson{margin-top:22px;padding:22px;border:1px solid var(--line,#dce4df);border-radius:18px;background:var(--surface,#fff)}
+.intensive-real-lesson>h3{margin:20px 0 12px;color:var(--ink,#24342d);font-size:1.08rem}
+.intensive-teach{padding:14px 0;border-bottom:1px solid var(--line,#e5eae7)}
+.intensive-teach h3{margin:0 0 6px;font-size:.98rem;color:var(--ink,#24342d)}
+.intensive-teach p{margin:0;line-height:1.7;color:var(--muted,#59665f)}
+.intensive-check{margin:10px 0;border:1px solid var(--line,#dce4df);border-radius:12px;padding:12px 14px}
+.intensive-check summary{cursor:pointer;font-weight:650;line-height:1.5}
+.intensive-check>div{padding:10px 0 0;line-height:1.65}
+.intensive-check ol{padding-left:24px}
+.intensive-check li{padding:3px 0}
+@media(max-width:700px){.intensive-real-lesson{padding:15px}.intensive-check{padding:10px}}

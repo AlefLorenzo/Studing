@@ -3069,3 +3069,52 @@ p,
 .math-display sub{bottom:-.12em}
 .formula-reading-block .math-display,.formula-lesson .math-display{font-size:clamp(19px,2.1vw,25px)}
 .formula-reading-block .math-line,.formula-lesson .math-line{white-space:normal}
+
+
+/* Tema visual: neutros quentes e lavanda suave, com contraste confortável */
+:root{
+  --bg:#f4f2ef;
+  --surface:#fffdfa;
+  --surface-soft:#eeece8;
+  --ink:#2e2d35;
+  --muted:#777580;
+  --line:#e4e0dc;
+  --brand:#454456;
+  --brand-2:#66647d;
+  --accent:#89839b;
+  --accent-soft:#efedf3;
+  --warning:#b68b55;
+  --danger:#b66f70;
+  --shadow:0 10px 28px rgba(48,44,58,.06);
+}
+body{background:var(--bg);color:var(--ink)}
+.sidebar{background:#343342;color:#f8f6f2}
+.brand-mark{background:#d8d3e1;color:#393747}
+.brand-sub,.sidebar-bottom{color:#c0bdca}
+.nav-label{color:#aaa6b8}
+.nav-item{color:#dedbe5}
+.nav-item:hover,.nav-item.active{background:rgba(225,220,237,.14);color:#fff}
+.nav-icon{border-color:rgba(225,220,237,.22)}
+.topbar{background:rgba(255,253,250,.94)}
+.search-wrap input{background:#f4f1ed}
+.search-wrap input:focus{border-color:#aaa4b8;box-shadow:0 0 0 3px rgba(137,131,155,.12)}
+.icon-button:hover{border-color:#c9c3d0;background:#f5f2f7}
+.button{background:#4b495f}
+.button:hover{background:#625f79}
+.button.secondary{background:#e9e6ed;color:#4b495f}
+.button.secondary:hover{background:#ded9e7}
+.button.success{background:#77718b}
+.hero{background:linear-gradient(117deg,#393847 0%,#55536b 62%,#777187 100%)}
+.hero .eyebrow{color:#d8d2e2}
+.hero .button{background:#e1dce9;color:#403e52}
+.stat-icon,.subject-icon{background:#eeebf1;color:#555269}
+.subject-area{background:#efede9}
+.progress-line span,.activity-dot{background:#89839b}
+.text-link{color:#66647d}
+a{color:#66647d}
+.study-book-topic{border-color:#e2dce8;background:#f1eef4;color:#5c576d}
+.study-book-topic.current{background:#e6e1ec;color:#49445d}
+.study-book-inline-note{border-left-color:#9991a9;background:#f1eef4;color:#5d586b}
+.intensive-formula{border-left-color:#9991a9;background:#f1eef4}
+.intensive-topic-index{background:#eeebf1}
+.filter-chip.active,.nav-item.active{box-shadow:none}

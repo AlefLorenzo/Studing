@@ -40,12 +40,35 @@
     return pieces;
   }
 
+  function renderUnicodeScripts(value) {
+    const superscript = new Set(Array.from("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵗ"));
+    const subscript = new Set(Array.from("₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵦ"));
+    let html = "";
+    let i = 0;
+    while (i < value.length) {
+      const char = value[i];
+      const type = superscript.has(char) ? "sup" : subscript.has(char) ? "sub" : "";
+      if (!type) {
+        html += escapeHtml(char);
+        i++;
+        continue;
+      }
+      let run = "";
+      while (i < value.length && (type === "sup" ? superscript.has(value[i]) : subscript.has(value[i]))) {
+        run += value[i++];
+      }
+      const normalized = run.replace(/⁰/g,"0").replace(/¹/g,"1").replace(/²/g,"2").replace(/³/g,"3").replace(/⁴/g,"4").replace(/⁵/g,"5").replace(/⁶/g,"6").replace(/⁷/g,"7").replace(/⁸/g,"8").replace(/⁹/g,"9").replace(/⁺/g,"+").replace(/⁻/g,"−").replace(/ⁿ/g,"n").replace(/ⁱ/g,"i").replace(/ᵗ/g,"t").replace(/₀/g,"0").replace(/₁/g,"1").replace(/₂/g,"2").replace(/₃/g,"3").replace(/₄/g,"4").replace(/₅/g,"5").replace(/₆/g,"6").replace(/₇/g,"7").replace(/₈/g,"8").replace(/₉/g,"9").replace(/ₐ/g,"a").replace(/ₑ/g,"e").replace(/ₕ/g,"h").replace(/ᵢ/g,"i").replace(/ⱼ/g,"j").replace(/ₖ/g,"k").replace(/ₗ/g,"l").replace(/ₘ/g,"m").replace(/ₙ/g,"n").replace(/ₒ/g,"o").replace(/ₚ/g,"p").replace(/ᵣ/g,"r").replace(/ₛ/g,"s").replace(/ₜ/g,"t").replace(/ᵤ/g,"u").replace(/ᵥ/g,"v").replace(/ₓ/g,"x").replace(/ᵦ/g,"β");
+      html += "<" + type + ">" + escapeHtml(normalized) + "</" + type + ">";
+    }
+    return html;
+  }
+
   function renderGrouped(source) {
     let html = "";
     let plain = "";
     const flush = () => {
       if (plain) {
-        html += escapeHtml(plain);
+        html += renderUnicodeScripts(plain);
         plain = "";
       }
     };

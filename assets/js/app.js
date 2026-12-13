@@ -457,6 +457,33 @@
   }
 
 
+  function renderTopicCoverageGuide(item) {
+    const subjectGuide = LEARNING.subjectGuides[item.subject.id];
+    const moduleGuide = LEARNING.moduleGuides[item.subject.id + "|" + item.module.title];
+    if (!subjectGuide && !moduleGuide) return "";
+    const focus = moduleGuide && Array.isArray(moduleGuide.focus)
+      ? '<ul class="study-focus-list">' + moduleGuide.focus.map(point => '<li>' + escapeHtml(point) + '</li>').join("") + '</ul>'
+      : "";
+    const method = subjectGuide && Array.isArray(subjectGuide.method)
+      ? '<ol class="study-method-list">' + subjectGuide.method.map(point => '<li>' + escapeHtml(point) + '</li>').join("") + '</ol>'
+      : "";
+    const cautions = subjectGuide && Array.isArray(subjectGuide.cautions)
+      ? '<ul class="study-focus-list">' + subjectGuide.cautions.map(point => '<li>' + escapeHtml(point) + '</li>').join("") + '</ul>'
+      : "";
+    return '<section class="chapter-section topic-coverage-guide" id="guia-do-assunto">' +
+      '<div class="chapter-eyebrow">Guia de aprendizagem do tópico</div><h2>' + escapeHtml(item.title) + '</h2>' +
+      (subjectGuide && subjectGuide.lead ? '<p>' + escapeHtml(subjectGuide.lead) + '</p>' : '') +
+      (moduleGuide && moduleGuide.what ? '<h3>O que estudar neste módulo</h3><p>' + escapeHtml(moduleGuide.what) + '</p>' : '') +
+      (moduleGuide && moduleGuide.why ? '<h3>Por que esse conteúdo é estudado</h3><p>' + escapeHtml(moduleGuide.why) + '</p>' : '') +
+      (moduleGuide && moduleGuide.how ? '<h3>Como compreender o conteúdo</h3><p>' + escapeHtml(moduleGuide.how) + '</p>' : '') +
+      (focus ? '<h3>Pontos que merecem atenção</h3>' + focus : '') +
+      (subjectGuide && subjectGuide.how ? '<h3>Como o conhecimento funciona na disciplina</h3><p>' + escapeHtml(subjectGuide.how) + '</p>' : '') +
+      (method ? '<h3>Método para resolver questões</h3>' + method : '') +
+      (cautions ? '<h3>Cuidados e confusões frequentes</h3>' + cautions : '') +
+      '</section>' + renderTopicLearning(item);
+  }
+
+
   function findStudyBookPage(subjectId, topicId) {
     const book = STUDY_BOOKS[subjectId];
     return book ? book.pages.findIndex(page => page.topics.some(topic => topic.id === topicId)) : -1;
@@ -554,7 +581,8 @@
       if (bookPage) {
         selectedBookPage = pageIndex;
         app.innerHTML = '<div class="reading-page">' + topicHeader(item,fav,progress) +
-          '<article class="reading-article"><div class="study-book-inline-note">Este tópico está na página ' + (pageIndex+1) + ' da apostila de 10 páginas da disciplina.</div>' +
+          '<article class="reading-article"><div class="study-book-inline-note">Este assunto do edital tem um guia de aprendizagem, contexto do módulo e material de apoio da disciplina.</div>' +
+          renderTopicCoverageGuide(item) +
           renderStudyBookPageBody(bookPage,item.subject,item.id) +
           '<div class="chapter-end-actions"><button class="button secondary" data-action="open-book" data-id="' + attr(item.subject.id) + '">Abrir apostila completa</button>' +
           '<button class="button outline" data-action="mark-studied" data-id="' + attr(item.id) + '">' +

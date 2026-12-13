@@ -3050,3 +3050,13 @@ p,
 .intensive-equation{font-size:1.08rem;font-weight:750;letter-spacing:.01em;margin:8px 0;overflow-wrap:anywhere}
 .intensive-formula p{margin:6px 0}
 @media(max-width:700px){.intensive-topic-body{padding:0 13px 14px}.intensive-topic-chapter>summary{padding:12px}}
+
+
+/* Fórmulas padronizadas em todas as aulas e trilhas */
+.intensive-equation{display:flex;justify-content:center;overflow-x:auto;padding:7px 4px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:clamp(19px,2vw,24px);font-weight:500;line-height:1.5}
+.intensive-equation .math-display{display:flex;flex-direction:column;align-items:center;gap:7px}
+.intensive-equation .math-line{justify-content:center}
+.math-display sub{font-size:.68em;vertical-align:sub;line-height:0}
+.math-display sup{font-size:.68em;vertical-align:super;line-height:0}
+.formula-reading-equation .math-display,.formula-equation .math-display{flex-wrap:nowrap}
+@media(max-width:560px){.intensive-equation{justify-content:flex-start;font-size:20px}.intensive-equation .math-display{align-items:flex-start}}

@@ -587,11 +587,20 @@
     if (!item) { setView("subjects"); return; }
     markStarted(item.id);
     const lesson = DATA.lessons[item.id];
+    const intensiveLesson = Object.values(window.UNEB_INTENSIVE_TOPICS || {}).flat().find(chapter => chapter.id === item.id);
     const progress = state.progress[item.id] || {};
     const fav = state.favorites.includes(item.id);
     const youtubeQuery = encodeURIComponent(item.subject.name + " " + item.title + " aula vestibular");
     setBreadcrumb(item.subject.name + " / " + item.title);
 
+    if (!lesson && intensiveLesson) {
+      const formulas = (intensiveLesson.formulas || []).map(formula => '<div class="intensive-formula"><h3>' + escapeHtml(formula[0]) + '</h3><div class="intensive-equation">' + escapeHtml(formula[1]) + '</div><p>' + escapeHtml(formula[2]) + '</p><p><strong>Por que funciona:</strong> ' + escapeHtml(formula[3]) + '</p></div>').join("");
+      const concepts = intensiveLesson.explain.map((paragraph,index) => '<section class="concept-block"><div class="concept-number">' + String(index+1).padStart(2,"0") + '</div><div><p>' + escapeHtml(paragraph) + '</p></div></section>').join("");
+      const examples = intensiveLesson.examples.map((example,index) => '<details class="worked-example"' + (index===0?' open':'') + '><summary><span class="worked-example-number">Exemplo ' + String(index+1).padStart(2,"0") + '</span><strong>' + escapeHtml(example[0]) + '</strong><span class="worked-example-open">Ver explicação</span></summary><div class="worked-example-body"><p><strong>Situação</strong> ' + escapeHtml(example[1]) + '</p><p><strong>Resolução explicada</strong> ' + escapeHtml(example[2]) + '</p></div></details>').join("");
+      const questions = intensiveLesson.questions.map((question,index) => '<details class="intensive-check"><summary>Questão ' + (index+1) + ': ' + escapeHtml(question[0]) + '</summary><div><ol type="A">' + question[1].map(option => '<li>' + escapeHtml(option) + '</li>').join("") + '</ol><p><strong>Gabarito: ' + String.fromCharCode(65+question[2]) + '.</strong> ' + escapeHtml(question[3]) + '</p></div></details>').join("");
+      app.innerHTML = '<div class="reading-page">' + topicHeader(item,fav,progress) + '<article class="reading-article"><header class="lesson-opening"><p class="lesson-intro">' + escapeHtml(intensiveLesson.intro) + '</p></header><section class="chapter-section"><h2>Conteúdo explicado</h2>' + concepts + '</section>' + (formulas ? '<section class="chapter-section"><h2>Fórmulas e raciocínio passo a passo</h2>' + formulas + '</section>' : '') + '<section class="chapter-section"><h2>Exemplos resolvidos de diferentes formas</h2>' + examples + '</section><section class="chapter-section"><h2>Questões para praticar</h2>' + questions + '</section></article></div>';
+      return;
+    }
     if (!lesson) {
       const book = STUDY_BOOKS[item.subject.id];
       const pageIndex = findStudyBookPage(item.subject.id,item.id);

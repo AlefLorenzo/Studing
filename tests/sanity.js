@@ -239,7 +239,9 @@ assert(read("sw.js").includes("./assets/js/advanced.js"), "Service worker não e
 assert(read("sw.js").includes("./assets/js/essay-research.js"), "Service worker não está armazenando essay-research.js.");
 assert(read("sw.js").includes("./assets/js/essay-models.js"), "Service worker não está armazenando essay-models.js.");
 assert(read("sw.js").includes("./assets/js/math-render.js"), "Service worker não está armazenando math-render.js.");
-assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v9"'), "Cache PWA não foi atualizado para os 30 modelos integrais.");
+assert(read("sw.js").includes('CACHE_NAME = "uneb-prepara-v10"'), "Cache PWA não foi atualizado para os guias de todos os assuntos.");
+assert(read("sw.js").includes("./assets/js/study-books.js"), "Service worker não está armazenando as apostilas por disciplina.");
+assert(appSource.includes("function renderTopicCoverageGuide") && appSource.includes("renderTopicCoverageGuide(item)"), "Os assuntos sem aula individual precisam exibir o guia de cobertura.");
 
 console.log("UNEB PREPARA — verificação de integridade");
 console.log("Matérias: " + subjectIds.size);

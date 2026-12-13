@@ -63,6 +63,21 @@
           continue;
         }
       }
+      if (char === "_" || char === "^") {
+        flush();
+        const tag = char === "_" ? "sub" : "sup";
+        let value = "";
+        if (source[i + 1] === "{") {
+          const end = matchingClose(source, i + 1);
+          if (end > i + 1) { value = source.slice(i + 2, end); i = end; }
+        } else if (i + 1 < source.length) {
+          value = source[i + 1];
+          i++;
+        }
+        if (value) html += "<" + tag + ">" + renderLevel(value) + "</" + tag + ">";
+        else plain += char;
+        continue;
+      }
       plain += char;
     }
     flush();

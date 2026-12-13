@@ -3060,3 +3060,12 @@ p,
 .math-display sup{font-size:.68em;vertical-align:super;line-height:0}
 .formula-reading-equation .math-display,.formula-equation .math-display{flex-wrap:nowrap}
 @media(max-width:560px){.intensive-equation{justify-content:flex-start;font-size:20px}.intensive-equation .math-display{align-items:flex-start}}
+
+
+/* Notação matemática uniforme em todos os assuntos de Matemática */
+.math-display{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-variant-numeric:lining-nums}
+.math-display sub,.math-display sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+.math-display sup{top:-.48em}
+.math-display sub{bottom:-.12em}
+.formula-reading-block .math-display,.formula-lesson .math-display{font-size:clamp(19px,2.1vw,25px)}
+.formula-reading-block .math-line,.formula-lesson .math-line{white-space:normal}

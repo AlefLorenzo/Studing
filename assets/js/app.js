@@ -560,7 +560,7 @@
     return '<button class="topic-row topic-row-button" data-action="open-topic" data-id="' + attr(topic.id) + '">' +
       '<span class="topic-row-index ' + (progress.completed ? "is-done" : "") + '">' + (progress.completed ? "✓" : "›") + '</span>' +
       '<span class="topic-copy"><strong>' + escapeHtml(topic.title) + '</strong>' +
-      (lessonReady ? '<small>Aula aprofundada com questões</small>' : '<small class="topic-in-development">Apostila: página ' + (pageIndex >= 0 ? pageIndex + 1 : "—") + '/10</small>') +
+      (lessonReady ? '<small>Aula aprofundada com questões</small>' : '<small>Guia do assunto + material de apoio · página ' + (pageIndex >= 0 ? pageIndex + 1 : "—") + '/10</small>') +
       '</span><span class="topic-row-arrow" aria-hidden="true">→</span></button>';
   }
 

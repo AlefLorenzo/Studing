@@ -3034,3 +3034,19 @@ p,
 .intensive-check ol{padding-left:24px}
 .intensive-check li{padding:3px 0}
 @media(max-width:700px){.intensive-real-lesson{padding:15px}.intensive-check{padding:10px}}
+
+/* Conteúdo individualizado por assunto dentro da trilha intensiva */
+.intensive-topic-chapter{margin:12px 0;border:1px solid var(--line,#dce4df);border-radius:14px;background:var(--surface,#fff);overflow:hidden}
+.intensive-topic-chapter>summary{display:flex;gap:12px;align-items:center;cursor:pointer;padding:15px;list-style:none}
+.intensive-topic-chapter>summary::-webkit-details-marker{display:none}
+.intensive-topic-index{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:var(--soft,#eef3ef);font-weight:700}
+.intensive-topic-chapter>summary strong{display:block;line-height:1.4}
+.intensive-topic-chapter>summary small{display:block;margin-top:3px;color:var(--muted,#64716a)}
+.intensive-topic-body{padding:0 18px 18px;line-height:1.72}
+.intensive-topic-body h4{margin:20px 0 8px;font-size:1rem}
+.intensive-topic-intro{font-size:1.02rem;font-weight:550}
+.intensive-formula{margin:10px 0;padding:13px;border-left:3px solid var(--accent,#668875);background:var(--soft,#f4f7f4);border-radius:8px}
+.intensive-formula h4{margin:0 0 6px}
+.intensive-equation{font-size:1.08rem;font-weight:750;letter-spacing:.01em;margin:8px 0;overflow-wrap:anywhere}
+.intensive-formula p{margin:6px 0}
+@media(max-width:700px){.intensive-topic-body{padding:0 13px 14px}.intensive-topic-chapter>summary{padding:12px}}

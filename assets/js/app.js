@@ -339,6 +339,15 @@
         tasks: ["Refaça todas as questões erradas sem consultar a resolução.", "Separe erro de conteúdo, interpretação, conta ou distração.", "Memorize apenas fórmulas e relações que você realmente usou.", "Separe documento, caneta transparente e trajeto da prova."]
       }
     ];
+    const courseContent = window.UNEB_INTENSIVE_CONTENT || {};
+    const renderIntensiveLesson = (block) => {
+      const lesson = courseContent[block.id];
+      if (!lesson) return "";
+      const teach = (lesson.teach || []).map(item => '<section class="intensive-teach"><h3>' + escapeHtml(item[0]) + '</h3><p>' + escapeHtml(item[1]) + '</p></section>').join("");
+      const examples = (lesson.examples || []).map((item,i) => '<details class="worked-example"' + (i===0?' open':'') + '><summary><span class="worked-example-number">Exemplo ' + (i+1) + '</span><strong>' + escapeHtml(item[0]) + '</strong><span class="worked-example-open">Ver explicação</span></summary><div class="worked-example-body"><p><strong>Situação</strong> ' + escapeHtml(item[1]) + '</p><p><strong>Resolução explicada</strong> ' + escapeHtml(item[2]) + '</p></div></details>').join("");
+      const checks = (lesson.check || []).map((item,i) => '<details class="intensive-check"><summary>Questão ' + (i+1) + ': ' + escapeHtml(item[0]) + '</summary><div><ol type="A">' + item[1].map(option => '<li>' + escapeHtml(option) + '</li>').join("") + '</ol><p><strong>Gabarito: ' + String.fromCharCode(65+item[2]) + '.</strong> ' + escapeHtml(item[3]) + '</p></div></details>').join("");
+      return '<section class="intensive-real-lesson"><div class="eyebrow">AULA GUIADA · EXPLICAÇÃO EM CAMADAS</div><h3>' + escapeHtml(lesson.title) + '</h3>' + teach + '<h3>Exemplos resolvidos passo a passo</h3>' + examples + '<h3>Agora tente sem olhar</h3>' + checks + '</section>';
+    };
     const done = state.intensiveCompleted || [];
     const completed = blocks.filter(block => done.includes(block.id)).length;
     const languageName = ({ingles:"Inglês", espanhol:"Espanhol", frances:"Francês"})[state.language] || "Língua estrangeira";
@@ -360,6 +369,7 @@
         '<p class="intensive-focus">' + block.focus + '</p>' +
         '<div class="intensive-two-col"><div><strong>Como estudar</strong><p>' + block.method + '</p></div><div><strong>O que as provas anteriores mostram</strong><p>' + block.evidence + '</p></div></div>' +
         '<ul>' + block.tasks.map(task => '<li>' + task + '</li>').join("") + '</ul>' +
+        renderIntensiveLesson(block) +
         (block.subjects.length ? '<div class="intensive-links">' + block.subjects.map(subjectId => {
           const subject = findSubject(subjectId);
           if (!subject) return "";

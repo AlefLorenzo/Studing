@@ -1,4 +1,4 @@
-const CACHE_NAME = "uneb-prepara-v13";
+const CACHE_NAME = "uneb-prepara-v14";
 const APP_FILES = [
   "./",
   "./index.html",

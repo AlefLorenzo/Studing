@@ -30,7 +30,7 @@ review:{title:"Revisão ativa: lembrar, explicar e corrigir",teach:[["Recuperaç
   const ex=(a,b,c)=>[a,b,c];
   const q=(a,b,c,d)=>[a,b,c,d];
   const make=(id,title,intro,explain,formulas,examples,questions,summary,examApproach)=>({
-    id,title,intro,explain,formulas,examples,questions,summary,mistakes:[
+    id,title,intro,explain,formulas,examples,questions,summary,sources:[["Caderno oficial UNEB 2026 — 2º dia (PDF)","https://vestibular2026.uneb.br/wp-content/uploads/2026/02/28264-VESTIBULAR-UNEB-2026-2-DIA-1-MATRIZ.pdf"],["Caderno oficial UNEB 2024 — 2º dia (PDF)","https://vestibular2024.uneb.br/wp-content/uploads/2023/12/DIA-2-MT-CN-1-MATRIZ-1.pdf"]],mistakes:[
       "Começar a calcular sem identificar o que o enunciado realmente pede.",
       "Substituir valores sem conferir unidades e sinais.",
       "Marcar uma alternativa antes de conferir o resultado e a interpretação."
